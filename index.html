@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="light dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Galaxy A08"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Galaxy A08 · One UI</title></head><body>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="light dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Astra One"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Astra One</title><script>window.APP_VER="0.1";window.APP_NAME="Astra One"</script></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Cairo:wght@400;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Cairo:wght@400;600&display=swap"></noscript>
@@ -8561,6 +8561,11 @@ html.ou-fb body{margin:0!important}
     sc.append(g);
    }};
   window.SETX.push(root0);
+ /* app version row in "About phone" (the version is set by the package builder: window.APP_VER) */
+ window.SETX.push(function(p,sc){ if(p!=='about')return;
+  const v=window.APP_VER||'0.1',n=window.APP_NAME||'Astra One';
+  try{sc.append(grp(row(null,'',T('إصدار التطبيق','App version'),null,null,el('span',{class:'rv'},n+' '+v))))}catch(e){} });
+
   const pick=t=>stash[t]||base[t]||null;const base={};
   const ADV=['المشاركة السريعة','Smart Switch','لوحة الحافة','الحركة والصوت','وضع DeX','وضع سطح المكتب','الودجتات','المنبهات المتقدمة','المؤقتات','الإشعارات المتقدمة','إشعارات التطبيقات','ميزات One UI 9.0','مركز مميزات 9.0'];
   const GEN=['التخزين','المستخدمون','وقت النوم','إعادة ضبط المصنع'];

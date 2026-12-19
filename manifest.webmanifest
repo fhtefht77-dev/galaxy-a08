@@ -1,7 +1,7 @@
 {
- "name": "Galaxy A08 · One UI",
- "short_name": "Galaxy A08",
- "description": "Galaxy A08 One UI phone simulator",
+ "name": "Astra One",
+ "short_name": "Astra One",
+ "description": "Astra One phone simulator",
  "lang": "ar",
  "dir": "rtl",
  "start_url": "index.html",
