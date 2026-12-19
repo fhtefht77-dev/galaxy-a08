@@ -1,8 +1,15 @@
 name: Build APK
 # Builds an installable Android APK straight from the files in the repository root
 # (index.html, manifest.webmanifest, sw.js, offline.html, icons) and publishes it under "Releases".
-# Run it once: Actions tab -> "Build APK" -> Run workflow. After ~6-10 minutes the APK is in Releases.
-on: [workflow_dispatch]
+# Run it: Actions tab -> "Build APK" -> Run workflow -> type the version (0.1, 0.2 ...) -> Run workflow.
+# After ~6-10 minutes a release named "Astra One <version>" with the APK appears under Releases.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version number (for example 0.1)'
+        required: true
+        default: '0.1'
 permissions:
   contents: write
 jobs:
@@ -15,19 +22,22 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 17}
       - name: Prepare the web app and the Capacitor project
+        env:
+          VER: ${{ inputs.version }}
         run: |
           mkdir www
           cp index.html manifest.webmanifest sw.js offline.html icon-192.png icon-512.png icon-maskable-512.png www/
+          sed -i "s/window.APP_VER=\"[^\"]*\"/window.APP_VER=\"$VER\"/" www/index.html
           cat > capacitor.config.json <<'JSON'
           {
-            "appId": "com.example.galaxya08.oneui",
-            "appName": "Galaxy A08",
+            "appId": "com.example.astraone",
+            "appName": "Astra One",
             "webDir": "www"
           }
           JSON
           cat > package.json <<'JSON'
           {
-            "name": "galaxy-a08-apk",
+            "name": "astra-one-apk",
             "version": "1.0.0",
             "private": true,
             "dependencies": {
@@ -57,18 +67,24 @@ jobs:
           node patch-android.js
           npx cap sync android
       - name: Build the APK
+        env:
+          VER: ${{ inputs.version }}
+          RUN_NO: ${{ github.run_number }}
         run: |
           cd android
+          sed -i "s/versionCode 1/versionCode $RUN_NO/; s/versionName \"1.0\"/versionName \"$VER\"/" app/build.gradle
+          grep -n "versionCode\|versionName" app/build.gradle || true
           chmod +x gradlew
           ./gradlew assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk ../Galaxy-A08.apk
+          cp app/build/outputs/apk/debug/app-debug.apk "../Astra-One-$VER.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: Galaxy-A08-apk
-          path: Galaxy-A08.apk
+          name: Astra-One-apk
+          path: Astra-One-*.apk
       - name: Publish to Releases
         env:
           GH_TOKEN: ${{ github.token }}
+          VER: ${{ inputs.version }}
         run: |
-          gh release delete apk-latest --cleanup-tag -y || true
-          gh release create apk-latest Galaxy-A08.apk --title "Galaxy A08 (APK)" --target "${{ github.sha }}" --notes "Android APK. Download Galaxy-A08.apk below, open it on your phone and allow installing from this source."
+          gh release delete "v$VER" --cleanup-tag -y || true
+          gh release create "v$VER" "Astra-One-$VER.apk" --latest --title "Astra One $VER" --target "${{ github.sha }}" --notes "Astra One version $VER. Download Astra-One-$VER.apk below, open it on your phone and allow installing from this source."
