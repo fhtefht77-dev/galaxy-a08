@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="light dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Astra One"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Astra One</title><script>window.APP_VER="0.1";window.APP_NAME="Astra One"</script></head><body>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="light dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Astra One"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Astra One</title><script>window.APP_VER="0.2";window.APP_NAME="Astra One"</script></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Cairo:wght@400;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Cairo:wght@400;600&display=swap"></noscript>
@@ -6100,6 +6100,100 @@ html.ou-fb body{margin:0!important}
 /* system font: on a Samsung phone system-ui resolves to the real One UI font (SamsungOne / One UI Sans) */
 :root{--font:system-ui,-apple-system,'Roboto','Noto Sans Arabic',sans-serif!important}
 .hclock,.wcard .t,.battbig b,.cdisp small,.cdisp b,.keys button{font-family:var(--font)!important}
+/* ===== v0.2 · deeper One UI feel (A08 edition) ===== */
+/* press feedback */
+.ai{position:relative}
+.ai .sq{transition:transform .18s cubic-bezier(.3,.9,.3,1),filter .18s}
+.ai:active .sq{transform:scale(.88);filter:brightness(.92)}
+.row{transition:background-color .15s,transform .14s cubic-bezier(.3,.9,.3,1)}
+.row:active{transform:scale(.985)}
+button:active{transition:transform .1s}
+
+/* icon badges */
+.ai[data-badge]::after{content:attr(data-badge);position:absolute;top:-5px;left:calc(50% + 11px);min-width:19px;height:19px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#ff3b30;color:#fff;font:700 11.5px/19px system-ui,Roboto,sans-serif;text-align:center;box-shadow:0 0 0 2px rgba(0,0,0,.16);z-index:4;animation:ouPop .38s cubic-bezier(.3,1.7,.5,1)}
+@keyframes ouPop{from{transform:scale(0)}to{transform:scale(1)}}
+
+/* big collapsing titles */
+.ou-big{font-size:2em;font-weight:700;line-height:1.18;padding:24px 8px 18px;opacity:calc(1 - var(--tk,0)*1.35);transform:translateY(calc(var(--tk,0)*-10px));transform-origin:right center;overflow-wrap:anywhere}
+.ou-tb h2{opacity:var(--tk,0);transform:translateY(calc((1 - var(--tk,0))*8px))}
+html.ou-nav .app>.scroll{animation:ouPage .34s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes ouPage{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes ouRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Device care */
+.ou-care{background:var(--card);border-radius:28px;padding:18px;margin:2px 0 16px}
+.ou-ch{display:flex;gap:16px;align-items:center}
+.ouc-ring{position:relative;width:118px;height:118px;flex:none}
+.ouc-ring>svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ouc-ring circle{fill:none;stroke-width:9;stroke-linecap:round}
+.ouc-ring .tr{stroke:var(--line)}
+.ouc-ring .pg{stroke:#34c759;stroke-dashoffset:326;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1),stroke .4s}
+.ouc-ring.scan>svg{animation:ouSpin 1s linear infinite}
+.ouc-ring.scan .pg{stroke-dashoffset:240!important;stroke:var(--accent)!important}
+@keyframes ouSpin{to{transform:rotate(270deg)}}
+.ou-sw{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ouc-num{font-size:2.5em;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.ou-sl{color:var(--sub);margin-top:4px;font-size:.8em}
+.ou-cx{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.ou-cx>b{font-size:1.15em}
+.ou-sub{color:var(--sub);font-size:.86em;min-height:1.3em}
+.ou-go{all:unset;box-sizing:border-box;background:var(--accent);color:#fff;font-weight:600;padding:10px 18px;border-radius:22px;font-size:.95em;cursor:pointer;text-align:center;transition:transform .15s,opacity .2s}
+.ou-go:active{transform:scale(.95)}.ou-go:disabled{opacity:.6}
+.ou-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ou-tl{background:color-mix(in srgb,var(--fg) 5%,transparent);border-radius:20px;padding:12px;display:grid;grid-template-columns:auto 1fr;gap:1px 10px;align-items:center}
+.ou-ti{grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.ou-ti svg,.ou-rr svg{fill:#fff}.ou-ti svg{width:19px;height:19px}
+.ou-tl b{font-size:.92em;font-weight:600}.ou-tl small{color:var(--sub);font-size:.8em}
+.ou-tl i{grid-column:1/-1;height:5px;border-radius:3px;background:var(--line);margin-top:9px;overflow:hidden;display:block}
+.ou-tl u{display:block;height:100%;border-radius:3px;text-decoration:none;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.ou-res{display:none;margin-top:14px;flex-direction:column;gap:9px}
+.ou-res.on{display:flex}
+.ou-rr{display:flex;gap:10px;align-items:center;font-size:.92em;animation:ouRise .4s both}
+.ou-rr span{width:22px;height:22px;border-radius:50%;background:#34c759;display:grid;place-items:center;flex:none}
+.ou-rr svg{width:13px;height:13px}
+
+/* Now Bar */
+.ou-nb{position:absolute;left:14px;right:14px;bottom:168px;z-index:6;display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:32px;background:rgba(16,16,20,.78);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);color:#fff;overflow:hidden;opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .3s,transform .45s cubic-bezier(.2,1.15,.3,1);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.ou-nb.on{opacity:1;transform:none;pointer-events:auto}
+.ou-nbi{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ou-nbi svg,.ou-nbc svg,.ou-ci svg{fill:#fff}.ou-nbi svg{width:20px;height:20px}
+.ou-nbt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ou-nbt b{font-size:.95em;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ou-nbt small{color:rgba(255,255,255,.7);font-size:.8em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ou-nbc{all:unset;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;cursor:pointer;flex:none}
+.ou-nbc svg{width:20px;height:20px}
+.ou-nbp{position:absolute;left:0;bottom:0;height:3px;width:var(--p,0%);background:rgba(255,255,255,.85);border-radius:3px;transition:width .8s linear}
+.ou-chip{position:absolute;top:5px;right:58px;z-index:60;height:24px;max-width:104px;display:flex;align-items:center;gap:6px;padding:0 10px 0 3px;border-radius:12px;background:#0b0b0d;color:#fff;font:600 11.5px/1 system-ui,Roboto,sans-serif;opacity:0;transform:scale(.8);pointer-events:none;transition:opacity .25s,transform .35s cubic-bezier(.2,1.2,.3,1)}
+.ou-chip.on{opacity:1;transform:none;pointer-events:auto}
+.ou-ci{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ou-ci svg{width:11px;height:11px}
+.ou-chip b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* swipe actions */
+.ou-swp .grp .row{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ou-sa{direction:ltr;position:absolute;left:0;right:0;z-index:0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;color:#fff;border-radius:4px;box-sizing:border-box}
+.ou-sa.call{background:#34c759}.ou-sa.msg{background:#0a84ff}.ou-sa.mute{background:#ff9f0a}
+.ou-sa span{display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .15s}
+.ou-sa span:empty{display:none}
+.ou-sa svg{width:22px;height:22px;fill:#fff}.ou-sa em{font-style:normal;font-size:.75em;font-weight:600}
+.ou-sa.hit span{transform:scale(1.14)}
+
+/* What's new */
+.ou-wn{position:absolute;inset:0;z-index:90;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;opacity:0;transition:opacity .3s}
+.ou-wn.on{opacity:1}
+.ou-wnb{width:100%;box-sizing:border-box;background:var(--bg);color:var(--fg);border-radius:32px 32px 0 0;padding:22px 20px 30px;transform:translateY(46px);transition:transform .42s cubic-bezier(.2,.9,.3,1);max-height:84%;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.ou-wn.on .ou-wnb{transform:none}
+.ou-wnh b{font-size:1.35em}
+.ou-wnl{display:flex;flex-direction:column;gap:14px}
+.ou-wni{display:flex;gap:14px;align-items:flex-start}
+.ou-wni>span{width:40px;height:40px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}
+.ou-wni svg{width:21px;height:21px;fill:#fff}
+.ou-wni b{display:block;font-size:.98em}.ou-wni small{color:var(--sub);font-size:.85em;line-height:1.4}
+.ou-wnb .ou-go{padding:14px}
+
+/* lock screen: Now Bar replaces the media widget and trims the stack so nothing overlaps */
+#lock.ou-hasnb #lmedia{display:none}
+#lock.ou-hasnb #lnotes>*:nth-child(n+3){display:none}
 </style>
 <script>
 /* ===== Devices (late): frames · legacy Galaxy E7 software · Devices app · ads · purchase ===== */
@@ -8812,6 +8906,208 @@ html.ou-fb body{margin:0!important}
     ...(COARSE&&!STANDALONE&&doc.fullscreenEnabled?[trow('phone2','#64748b',Lg('ملء الشاشة','Full screen'),Lg('إخفاء شريط المتصفح (للهاتف الحقيقي)','Hide the browser bar (on a real phone)'),!!doc.fullscreenElement,v=>{S.fs=v;save();if(v)goFull();else try{doc.exitFullscreen()}catch(e){}})]:[])));
   }
  });
+})();
+</script>
+<script>
+/* ===== v0.2 · deeper One UI feel for the A08 edition =====
+   icon badges · collapsing big titles · Device care (animated optimize) · Now Bar (after One UI 9.0) ·
+   swipe actions in Contacts/Messages · press feedback · "What's new" sheet · double-tap status bar to scroll up */
+(function(){
+ if(window.__EDITION!=='a08')return;
+ const DX16=window.DX16={};
+ const T=(ar,en)=>{try{D[ar]=en}catch(e){}return ar};
+ const H=k=>{try{window.DX15&&DX15.haptic(k)}catch(e){}};
+ const SND=k=>{try{window.DX15&&DX15.snd(k)}catch(e){}};
+ const NEW=()=>(S.sysver||1)>=10;           /* One UI 9.0 features: only after the OTA update */
+ const VER=()=>window.APP_VER||'0.2';
+ const NAME=()=>window.APP_NAME||'Astra One';
+ const raf=f=>requestAnimationFrame(f);
+ try{Object.assign(P,{ou16_storage:'M2 20h20v-4H2v4zm2-3h2v2H4v-2zM2 4v4h20V4H2zm4 3H4V5h2v2zm-4 7h20v-4H2v4zm2-3h2v2H4v-2z',ou16_chip:'M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z'})}catch(e){}
+
+ /* ---------- 1) badges on app icons (unread notifications per app) ---------- */
+ function counts(){const m={};try{NOTIFS.forEach(n=>{if(n.ico&&APPS[n.ico])m[n.ico]=(m[n.ico]||0)+1})}catch(e){}return m}
+ function paintBadges(){
+  const m=counts();
+  document.querySelectorAll('.ai[data-id]').forEach(a=>{
+   const id=a.getAttribute('data-id');let c=m[id]||0;
+   if(id.indexOf('f:')===0){try{const f=S.folders.find(x=>x.id===id);c=f?f.apps.reduce((s,k)=>s+(m[k]||0),0):0}catch(e){c=0}}
+   if(c)a.setAttribute('data-badge',c>9?'9+':String(c));else a.removeAttribute('data-badge')})}
+ try{const _rn=renderNotifs;renderNotifs=function(){const r=_rn.apply(this,arguments);try{paintBadges()}catch(e){}return r}}catch(e){}
+ try{const _oa=openApp;openApp=function(id){const r=_oa.apply(this,arguments);
+   try{if(NOTIFS.some(n=>n.ico===id)){setTimeout(()=>{NOTIFS=NOTIFS.filter(n=>n.ico!==id);renderNotifs()},500)}}catch(e){}return r}}catch(e){}
+ let seedDone=false;
+ function seed(){if(seedDone||S.ou16seed)return;seedDone=true;S.ou16seed=1;
+  try{NOTIFS.push({id:nid++,app:T('الهاتف','Phone'),ico:'phone',g:APPS.phone.g,title:T('مكالمة فائتة','Missed call'),text:T('ماما · 0100 111 2233','Mama · 0100 111 2233'),time:'10:42'});renderNotifs();save()}catch(e){}}
+
+ /* ---------- 2) big collapsing titles (One UI "viewing area") ---------- */
+ function enhanceBig(app){
+  const tb=[...app.children].find(c=>c.classList&&c.classList.contains('topbar'));
+  const sc=tb&&tb.nextElementSibling;
+  if(!tb||!sc||!sc.classList.contains('scroll')||tb.getAttribute('data-ou16'))return;
+  if(app.classList.contains('camapp')||app.classList.contains('split-top')&&0)return;
+  if(sc.querySelector(':scope > .big,:scope > .ou-big'))return;
+  const h=tb.querySelector('h2');if(!h||!h.textContent.trim()||h.textContent.length>34)return;
+  tb.setAttribute('data-ou16','1');tb.classList.add('ou-tb');
+  sc.prepend(el('div',{class:'ou-big'},h.textContent));
+  app.style.setProperty('--tk','0');
+  const upd=()=>{const k=Math.min(1,Math.max(0,(sc.scrollTop-26)/34));app.style.setProperty('--tk',k.toFixed(3))};
+  sc.addEventListener('scroll',upd,{passive:true});
+  const t=h.textContent;
+  if(t==='جهات الاتصال'||t==='الرسائل'){app.classList.add('ou-swp')}
+ }
+ let q=0;
+ const mo=new MutationObserver(()=>{if(q)return;q=raf(()=>{q=0;
+   document.querySelectorAll('#apps > .app').forEach(enhanceBig);paintBadges()})});
+ function observe(){const a=document.getElementById('apps');if(a)mo.observe(a,{childList:true,subtree:true});
+  ['pages','dock'].forEach(i=>{const e=document.getElementById(i);if(e)mo.observe(e,{childList:true})});
+  const d=document.querySelector('.drawer');if(d)mo.observe(d,{childList:true,subtree:true})}
+
+ /* ---------- 3) Device care: score ring + animated "Optimize now" ---------- */
+ const rnd=(a,b)=>Math.round(a+Math.random()*(b-a));
+ const ramUse=()=>Math.min(93,46+((typeof running!=='undefined'?running.length:0)*6));
+ const score=()=>{const bg=Math.max(0,(typeof running!=='undefined'?running.length:0)-3);let s=93-bg*4-(S.bat<20?8:0);if(S.ou16opt&&Date.now()-S.ou16opt<9e5)s+=4;return Math.max(58,Math.min(99,s))};
+ const col=v=>v>=85?'#34c759':v>=70?'#ff9f0a':'#ff453a';
+ const R=52,C=2*Math.PI*R;
+ function careCard(){
+  const ring=el('div',{class:'ouc-ring',html:'<svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="'+R+'"/><circle class="pg" cx="60" cy="60" r="'+R+'" stroke-dasharray="'+C.toFixed(1)+'"/></svg>'}),
+   num=el('b',{class:'ouc-num'},'0'),lab=el('small',{class:'ou-sl'}),
+   sub=el('div',{class:'ou-sub'}),tiles=el('div',{class:'ou-tiles'}),btn=el('button',{class:'ou-go'},T('تحسين الآن','Optimize now')),
+   res=el('div',{class:'ou-res'});
+  ring.append(el('div',{class:'ou-sw'},num,lab));
+  const pg=()=>ring.querySelector('.pg');
+  const setScore=(v,anim)=>{const p=pg();p.style.stroke=col(v);p.style.strokeDashoffset=(C*(1-v/100)).toFixed(1);
+   if(!anim){num.textContent=v}else{const from=+num.textContent||0,t0=performance.now();const st=n=>{const k=Math.min(1,(n-t0)/900);num.textContent=Math.round(from+(v-from)*k);if(k<1)raf(st)};raf(st)}
+   lab.textContent=v>=85?T('ممتاز','Excellent'):v>=70?T('جيد','Good'):T('يحتاج تحسين','Needs care')};
+  const tile=(ic,c,t,v,s)=>el('div',{class:'ou-tl'},el('span',{class:'ou-ti',style:'background:'+c,html:svg(ic)}),el('b',{},t),el('small',{},s),el('i',{},el('u',{style:'width:'+v+'%;background:'+c})));
+  const drawTiles=()=>{tiles.innerHTML='';
+   tiles.append(tile('bat','#34c759',T('البطارية','Battery'),S.bat,S.bat+'%'),
+    tile('ou16_storage','#5e5ce6',T('التخزين','Storage'),61,'61%'),
+    tile('ou16_chip','#0a84ff',T('الذاكرة','Memory'),ramUse(),ramUse()+'%'),
+    tile('shield','#ff9f0a',T('الحماية','Security'),100,T('آمن','Safe')))};
+  const when=()=>S.ou16opt?T('آخر تحسين: ','Last optimized: ')+new Date(S.ou16opt).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):T('الجهاز جاهز للتحسين','Ready to optimize');
+  setScore(score(),false);sub.textContent=when();drawTiles();
+  const steps=[T('بفحص الذاكرة…','Checking memory…'),T('بفحص التخزين…','Checking storage…'),T('بفحص البطارية…','Checking battery…'),T('بفحص الحماية…','Checking security…')];
+  btn.onclick=()=>{
+   if(btn.disabled)return;btn.disabled=true;ring.classList.add('scan');res.innerHTML='';res.classList.remove('on');H('click');
+   let i=0;const tick=()=>{sub.textContent=steps[i%steps.length];if(NEW())DX16.live.set('care',{k:'care',icon:'ou16_chip',col:'#0a84ff',title:T('العناية بالجهاز','Device care'),sub:steps[i%steps.length],prog:(i+1)/5});i++};
+   tick();const iv=setInterval(()=>{if(i<4)tick()},760);
+   setTimeout(()=>{clearInterval(iv);
+    let closed=0;try{[...running].forEach(r=>{if(!cur||r!==cur){closeApp(r);closed++}})}catch(e){}
+    const freed=rnd(140,260)+closed*64,junk=rnd(38,96);
+    ring.classList.remove('scan');S.ou16opt=Date.now();save();
+    setScore(Math.min(99,score()+3),true);drawTiles();sub.textContent=when();
+    res.innerHTML='';
+    [[T('تم تحرير ','Freed ')+freed+T(' ميجا من الذاكرة',' MB of memory')],[T('تم مسح ','Cleared ')+junk+T(' ميجا من الملفات المؤقتة',' MB of temporary files')],[T('تم إغلاق ','Closed ')+closed+T(' تطبيق في الخلفية',' background apps')],[T('الجهاز آمن ولا توجد تهديدات','No threats found')]].forEach(([t],k)=>res.append(el('div',{class:'ou-rr',style:'animation-delay:'+(k*140)+'ms'},el('span',{html:svg('check')}),t)));
+    res.classList.add('on');H('ok');SND('on');btn.disabled=false;btn.textContent=T('تم · حسّن مرة تانية','Done · optimize again');
+    if(NEW())DX16.live.del('care');
+   },3500)};
+  return el('div',{class:'ou-care'},el('div',{class:'ou-ch'},ring,el('div',{class:'ou-cx'},el('b',{},T('العناية بالجهاز','Device care')),sub,btn)),tiles,res)}
+ DX16.care=careCard;
+ function careHook(){
+  try{SETX.push((p,sc)=>{if(p!=='battery')return;try{sc.insertBefore(careCard(),sc.firstChild)}catch(e){}})}catch(e){}
+  T('العناية بالجهاز','Device care');T('البطارية','Battery');T('التخزين','Storage');T('الذاكرة','Memory');T('الحماية','Security');T('آمن','Safe')}
+
+ /* ---------- 4) Now Bar: live capsule on the lock screen + chip in the status bar (One UI 9.0) ---------- */
+ const live={};let nbEl=null,chip=null,cur_k='';
+ DX16.live={set(k,o){live[k]=o;nbDraw()},del(k){delete live[k];nbDraw()}};
+ function nbPick(){
+  if(!NEW())return null;
+  if(live.care)return live.care;
+  try{if(typeof MU!=='undefined'&&MU.play){const t=MU.T[MU.i];return{k:'music',icon:'music',col:t[5][0],title:t[0],sub:t[1],prog:MU.pos/t[2],ctl:1,open:'music'}}}catch(e){}
+  if(S.charging)return{k:'chg',icon:'bat',col:'#34c759',title:T('جارٍ الشحن','Charging'),sub:S.bat+'%',prog:S.bat/100,open:'settings'};
+  return null}
+ function nbBuild(){
+  const lk=document.getElementById('lock'),scr=document.getElementById('screen');if(!lk||!scr||nbEl)return;
+  nbEl=el('div',{class:'ou-nb'},el('span',{class:'ou-nbi'}),el('div',{class:'ou-nbt'},el('b'),el('small')),
+   el('button',{class:'ou-nbc','aria-label':'play/pause',html:svg('pause'),onclick:e=>{e.stopPropagation();try{mPlay()}catch(x){};H('click')}}),el('i',{class:'ou-nbp'}));
+  nbEl.addEventListener('click',()=>{const it=nbPick();if(!it||!it.open)return;try{if(locked)unlock()}catch(e){}setTimeout(()=>{if(!locked)openApp(it.open)},520)});
+  lk.append(nbEl);
+  chip=el('div',{class:'ou-chip'},el('span',{class:'ou-ci'}),el('b'));
+  chip.addEventListener('click',()=>{const it=nbPick();if(it&&it.open)openApp(it.open)});
+  scr.append(chip)}
+ function fill(node,it){
+  const ic=node.querySelector('.ou-nbi,.ou-ci');ic.style.background=it.col;ic.innerHTML=svg(it.icon)}
+ function nbDraw(){
+  nbBuild();if(!nbEl)return;
+  const it=nbPick();
+  if(!it){nbEl.classList.remove('on');chip.classList.remove('on');cur_k='';const lk=document.getElementById('lock');if(lk)lk.classList.remove('ou-hasnb');return}
+  if(cur_k!==it.k){cur_k=it.k;fill(nbEl,it);fill(chip,it);
+   nbEl.querySelector('.ou-nbc').style.display=it.ctl?'':'none'}
+  nbEl.querySelector('b').textContent=it.title;nbEl.querySelector('small').textContent=it.sub||'';
+  nbEl.style.setProperty('--p',Math.round((it.prog||0)*100)+'%');
+  const pb=nbEl.querySelector('.ou-nbc');if(it.ctl)pb.innerHTML=svg(typeof MU!=='undefined'&&MU.play?'pause':'play');
+  chip.querySelector('b').textContent=it.k==='music'?it.title.slice(0,12):it.k==='chg'?it.sub:it.title.slice(0,12);
+  const onLock=typeof locked!=='undefined'&&locked,inApp=typeof cur!=='undefined'&&cur&&cur.id===it.open;
+  nbEl.classList.toggle('on',onLock);chip.classList.toggle('on',!onLock&&!inApp&&it.k!=='care');const lk=document.getElementById('lock');if(lk)lk.classList.toggle('ou-hasnb',onLock)}
+
+ /* ---------- 5) swipe actions in Contacts / Messages ---------- */
+ let st=null,sw=null,noClick=0;
+ const rowName=r=>{const b=r.querySelector('.rt b');return b?b.textContent:''};
+ function swBegin(){const row=st.row,g=row.parentElement;if(getComputedStyle(g).position==='static')g.style.position='relative';
+  const bg=el('div',{class:'ou-sa'},el('span',{class:'l'}),el('span',{class:'r'}));
+  bg.style.top=row.offsetTop+'px';bg.style.height=row.offsetHeight+'px';g.insertBefore(bg,row);
+  row.style.transition='none';row.style.position='relative';row.style.zIndex='1';sw={row,bg,hit:false,msgs:row.closest('.app').querySelector('.topbar h2')&&row.closest('.app').querySelector('.topbar h2').textContent==='الرسائل'}}
+ function swMove(dx){if(!sw)return;const m=Math.max(-150,Math.min(150,dx)),a=Math.abs(m);
+  sw.row.style.transform='translateX('+m+'px)';
+  const right=m>0;sw.bg.className='ou-sa '+(right?'call':(sw.msgs?'mute':'msg'));
+  const l=sw.bg.querySelector('.l'),r=sw.bg.querySelector('.r');
+  l.innerHTML=right?svg('phone')+'<em>'+T('اتصال','Call')+'</em>':'';r.innerHTML=right?'':svg(sw.msgs?'bell':'msg')+'<em>'+(sw.msgs?T('كتم','Mute'):T('رسالة','Message'))+'</em>';
+  const hit=a>84;if(hit&&!sw.hit)H('tick');sw.hit=hit;sw.bg.classList.toggle('hit',hit)}
+ function swEnd(){if(!sw)return;const {row,bg,hit}=sw,right=parseFloat(row.style.transform.replace(/[^\d.-]/g,''))>0,name=rowName(row);
+  row.style.transition='transform .3s cubic-bezier(.2,.9,.25,1)';row.style.transform='';
+  setTimeout(()=>{bg.remove();row.style.transition='';row.style.zIndex=''},320);
+  if(hit){noClick=Date.now()+350;
+   if(right){toast(T('بيتصل بـ ','Calling ')+name+'…');SND('tick');setTimeout(()=>openApp('phone'),250)}
+   else if(sw.msgs){toast(T('تم كتم محادثة ','Muted ')+name)}
+   else{setTimeout(()=>openApp('msg'),200)}}
+  else if(Math.abs(parseFloat(row.style.transform)||0)>6)noClick=Date.now()+200;
+  sw=null}
+ function swInit(){
+  addEventListener('pointerdown',e=>{const r=e.target&&e.target.closest&&e.target.closest('.ou-swp .grp .row');if(!r||(e.pointerType==='mouse'&&e.button!==0))return;st={row:r,x:e.clientX,y:e.clientY,on:false}},true);
+  addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
+   if(!st.on){if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)){st=null;return}
+    if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.3){st.on=true;swBegin()}else return}
+   swMove(dx)},true);
+  const end=()=>{if(st&&st.on)swEnd();st=null};
+  addEventListener('pointerup',end,true);addEventListener('pointercancel',end,true);
+  addEventListener('click',e=>{if(Date.now()<noClick){e.stopPropagation();e.preventDefault()}},true)}
+
+ /* ---------- 6) double tap the status bar: scroll the open app to the top ---------- */
+ function sbInit(){const sb=document.getElementById('sb');if(!sb)return;let t0=0;
+  sb.addEventListener('click',()=>{const n=Date.now();if(n-t0<340&&typeof cur!=='undefined'&&cur){const s=cur.root.querySelector('.scroll');if(s){s.scrollTo({top:0,behavior:'smooth'});H('tick')}}t0=n})}
+
+ /* ---------- 7) "What's new" sheet (shown once per version) ---------- */
+ const NOTES=()=>[
+  ['bell',T('شارات الإشعارات','Notification badges'),T('عدد الإشعارات الجديدة بيظهر على أيقونة كل تطبيق.','Unread counts appear on each app icon.')],
+  ['sparkle',T('عناوين كبيرة','Big titles'),T('عناوين التطبيقات والإعدادات كبيرة وبتتقلص وانت بتسحب.','App and Settings titles are big and collapse as you scroll.')],
+  ['ou16_chip',T('العناية بالجهاز','Device care'),T('درجة الجهاز وزر «تحسين الآن» بفحص متحرك: الإعدادات ← البطارية والعناية بالجهاز.','Device score and an animated "Optimize now": Settings → Battery and device care.')],
+  ['music',T('Now Bar','Now Bar'),T('كبسولة حيّة على شاشة القفل وفي شريط الحالة للموسيقى والشحن (بعد تحديث One UI 9.0).','A live capsule on the lock screen and status bar for music and charging (after the One UI 9.0 update).')],
+  ['phone',T('اسحب الصف','Swipe rows'),T('في جهات الاتصال والرسائل: يمين اتصال، شمال رسالة أو كتم.','In Contacts and Messages: swipe right to call, left to message or mute.')],
+  ['check',T('لمسات وحركات','Touches and motion'),T('ضغطة أنعم على الأيقونات والصفوف، وانتقال أسلس بين الصفحات.','Softer press feedback and smoother page transitions.')]];
+ function whatsNew(){
+  if(S.ou16ver===VER())return;
+  const fresh=!(S.unboxed&&S.setupDone); /* a brand-new user does not need a changelog */
+  S.ou16ver=VER();save();if(fresh)return;
+  const sheet=el('div',{class:'ou-wn'},el('div',{class:'ou-wnb'},
+   el('div',{class:'ou-wnh'},el('b',{},T('ما الجديد في ','What\'s new in ')+NAME()+' '+VER())),
+   el('div',{class:'ou-wnl'},...NOTES().map(([ic,t,s])=>el('div',{class:'ou-wni'},el('span',{html:svg(ic)}),el('div',{},el('b',{},t),el('small',{},s))))),
+   el('button',{class:'ou-go',onclick:()=>{sheet.classList.remove('on');setTimeout(()=>sheet.remove(),300)}},T('تمام','Got it'))));
+  document.getElementById('screen').append(sheet);try{trTree(sheet)}catch(e){}raf(()=>raf(()=>sheet.classList.add('on')))}
+ DX16.whatsNew=whatsNew;
+
+ /* ---------- boot ---------- */
+ let navT=0;
+ function start(){
+  careHook();swInit();sbInit();observe();seed();
+  addEventListener('pointerdown',e=>{const t=e.target;if(!t||!t.closest)return;const r=t.closest('.row'),b=t.closest('.topbar .ib');
+   if((r&&!r.querySelector('.sw,.seg,input'))||b){const h=document.documentElement;h.classList.add('ou-nav');clearTimeout(navT);navT=setTimeout(()=>h.classList.remove('ou-nav'),700)}},true);
+  setInterval(()=>{try{nbDraw()}catch(e){}},900);
+  document.addEventListener('music',()=>{try{nbDraw()}catch(e){}});document.addEventListener('mtick',()=>{try{nbDraw()}catch(e){}});
+  setTimeout(()=>{try{paintBadges();nbDraw();if(!locked)whatsNew()}catch(e){}},1600);
+  /* show the sheet right after the first unlock of this session */
+  try{const _ul=unlock;unlock=function(){const r=_ul.apply(this,arguments);setTimeout(()=>{try{if(!locked)whatsNew();nbDraw()}catch(e){}},900);return r}}catch(e){}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start,0));else setTimeout(start,0);
 })();
 </script>
 <script>
