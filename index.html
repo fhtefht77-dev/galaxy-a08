@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="light dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Astra One"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Astra One</title><script>window.APP_VER="0.2";window.APP_NAME="Astra One"</script></head><body>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="light dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Astra One"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Astra One</title><script>window.APP_VER="0.3";window.APP_NAME="Astra One"</script></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Cairo:wght@400;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Cairo:wght@400;600&display=swap"></noscript>
@@ -6194,6 +6194,120 @@ html.ou-nav .app>.scroll{animation:ouPage .34s cubic-bezier(.2,.8,.2,1) backward
 /* lock screen: Now Bar replaces the media widget and trims the stack so nothing overlaps */
 #lock.ou-hasnb #lmedia{display:none}
 #lock.ou-hasnb #lnotes>*:nth-child(n+3){display:none}
+/* ===== v0.3 · One UI 9.5 beta layer + polish (A08 edition) ===== */
+/* shared buttons */
+.ou17-go{all:unset;box-sizing:border-box;background:var(--accent);color:#fff;font-weight:600;padding:12px 22px;border-radius:24px;font-size:.95em;cursor:pointer;text-align:center;transition:transform .15s,opacity .2s}
+.ou17-go:active{transform:scale(.95)}.ou17-go[disabled]{opacity:.45;pointer-events:none}
+.ou17-ghost{all:unset;box-sizing:border-box;padding:12px 18px;border-radius:24px;font-size:.95em;cursor:pointer;color:var(--accent);font-weight:600;text-align:center}
+.ou17-lnk{all:unset;cursor:pointer;color:#fff;opacity:.9;font-size:.92em;padding:6px 10px;border-radius:14px}.ou17-lnk.dim{opacity:.6}
+.ou17-bt{display:flex;gap:10px;justify-content:flex-end;align-items:center}
+/* settings */
+.ou17-hero{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 0 6px}
+.ou17-hero b{font:300 2.3em Roboto,system-ui,sans-serif;letter-spacing:.02em}
+.ou17-hero span{background:#ff6b35;color:#fff;font-size:.7em;font-weight:700;padding:3px 9px;border-radius:10px;letter-spacing:.08em}
+/* bottom sheet (beta join) */
+.ou17-sh{position:absolute;inset:0;z-index:92;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;opacity:0;transition:opacity .3s}
+.ou17-sh.on{opacity:1}
+.ou17-shb{width:100%;box-sizing:border-box;background:var(--bg);color:var(--fg);border-radius:32px 32px 0 0;padding:22px 20px 28px;display:flex;flex-direction:column;gap:14px;transform:translateY(46px);transition:transform .42s cubic-bezier(.2,.9,.3,1)}
+.ou17-sh.on .ou17-shb{transform:none}
+.ou17-shh{display:flex;gap:12px;align-items:center}.ou17-shh span{width:42px;height:42px;border-radius:50%;background:#ff6b35;display:grid;place-items:center;flex:none}
+.ou17-shh svg{width:22px;height:22px;fill:#fff}.ou17-shh b{font-size:1.2em}
+.ou17-shb>small{color:var(--sub);line-height:1.5}
+.ou17-ck{display:flex;align-items:center;gap:10px;font-size:.95em}.ou17-ck input{width:20px;height:20px;accent-color:var(--accent)}
+/* overlays: app lock, pause, forms, document viewer */
+.ou17-ov{position:absolute;inset:0;z-index:88;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;opacity:0;transition:opacity .25s}
+.ou17-ov.on{opacity:1}
+.ou17-al{background:rgba(8,8,12,.78);-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);padding:30px 24px}
+.ou17-ai{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;box-shadow:0 8px 26px rgba(0,0,0,.35)}.ou17-ai svg{width:40px;height:40px;fill:#fff}
+.ou17-al>b,.ou17-ps>b{font-size:1.25em;text-align:center}
+.ou17-sub{opacity:.7;font-size:.9em}.ou17-al small{opacity:.85;text-align:center}
+.ou17-fp{all:unset;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;cursor:pointer;margin-top:16px;position:relative;transition:transform .15s,background .3s}
+.ou17-fp:active{transform:scale(.94)}.ou17-fp svg{width:44px;height:44px;fill:#fff}
+.ou17-fp.scan{background:rgba(52,199,89,.35)}
+.ou17-fp.scan::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid #34c759;border-top-color:transparent;animation:ou17spin .8s linear infinite}
+@keyframes ou17spin{to{transform:rotate(360deg)}}
+.ou17-dots{display:flex;gap:14px;margin:10px 0 4px}.ou17-dots i{width:13px;height:13px;border-radius:50%;border:2px solid #fff;opacity:.7}.ou17-dots i.on{background:#fff;opacity:1}
+.ou17-pad{direction:ltr;display:none;grid-template-columns:repeat(3,64px);gap:14px 22px;margin-top:6px}
+.ou17-pad button{all:unset;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:1.5em;cursor:pointer;transition:background .12s}
+.ou17-pad button:active{background:rgba(255,255,255,.3)}.ou17-pad button.nil{background:none;pointer-events:none}
+.ou17-ov.shake .ou17-dots{animation:ou17shake .42s}
+@keyframes ou17shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.ou17-ps{background:radial-gradient(circle at 50% 38%,#0f4c5c,#0a1f2b 70%);padding:30px 24px}
+.ou17-breath{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;position:relative;margin:14px 0 6px}
+.ou17-breath i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(125,230,215,.55),rgba(125,230,215,.12));animation:ou17br 5s ease-in-out infinite}
+@keyframes ou17br{0%,100%{transform:scale(.62)}50%{transform:scale(1)}}
+.ou17-cn{position:relative;font:300 3.2em Roboto,system-ui,sans-serif}
+.ou17-ps small{opacity:.85}
+.ou17-fm2{background:var(--bg);color:var(--fg);justify-content:flex-start;align-items:stretch;padding:80px 22px 22px;gap:14px}
+.ou17-fm2>b{font-size:1.5em;margin-bottom:6px}
+.ou17-fl{display:flex;flex-direction:column;gap:6px}.ou17-fl small{color:var(--sub)}
+.ou17-fl input{all:unset;box-sizing:border-box;background:var(--card);border-radius:18px;padding:14px 16px;font-size:1em;color:var(--fg)}
+.ou17-fm2 .ou17-bt{margin-top:10px}
+/* documents */
+.ou17-dv{background:var(--bg);color:var(--fg);justify-content:flex-start;align-items:stretch;gap:0;padding-top:42px;z-index:86}
+.ou17-dv .topbar{position:relative;flex:none}
+.ou17-dvb{flex:1;overflow:auto;padding:14px 16px 28px;display:flex;flex-direction:column;gap:14px}
+.ou17-paper{background:#fff;color:#1c1c1e;border-radius:6px;padding:26px 22px;box-shadow:0 4px 22px rgba(0,0,0,.18);min-height:420px}
+.ou17-paper h3{margin:0 0 14px;font-size:1.3em;border-bottom:2px solid #2b7cd3;padding-bottom:8px}.ou17-paper p{line-height:1.8;margin:0 0 12px;font-size:.95em}
+.ou17-slide{aspect-ratio:16/9;border-radius:14px;padding:22px;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:8px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.ou17-slide.s0{background:linear-gradient(135deg,#2b7cd3,#6d4aff)}.ou17-slide.s1{background:linear-gradient(135deg,#ff6b35,#ff2d55)}.ou17-slide.s2{background:linear-gradient(135deg,#1db954,#0a84ff)}
+.ou17-slide h3{margin:0;font-size:1.5em}.ou17-slide p{margin:0;font-size:1.1em;opacity:.92}
+.ou17-sn{display:flex;align-items:center;justify-content:center;gap:18px}
+.ou17-sn button{all:unset;width:42px;height:42px;border-radius:50%;background:var(--card);display:grid;place-items:center;cursor:pointer}.ou17-sn button[disabled]{opacity:.35}
+.ou17-sn svg{width:22px;height:22px}
+.ou17-ft{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:.62em;font-weight:700;flex:none;letter-spacing:.03em}
+.ou17-ft.docx{background:#2b7cd3}.ou17-ft.pptx{background:#d6532b}
+/* cards inside Health / Files */
+.ou17-card{background:var(--card);border-radius:24px;padding:16px;margin:14px 0;display:flex;flex-direction:column;gap:12px}
+.ou17-ch{display:flex;gap:12px;align-items:center}.ou17-ch>div{flex:1;min-width:0}.ou17-ch b{display:block}.ou17-ch small{color:var(--sub);font-size:.82em}
+.ou17-ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none}.ou17-ic svg{width:21px;height:21px;fill:#fff}
+.ou17-plus{all:unset;width:38px;height:38px;border-radius:50%;background:var(--accent);display:grid;place-items:center;cursor:pointer;flex:none}.ou17-plus svg{width:22px;height:22px;fill:#fff}.ou17-plus:active{transform:scale(.92)}
+.ou17-bar{height:6px;border-radius:3px;background:var(--line,#0002);overflow:hidden}.ou17-bar i{display:block;height:100%;background:#34c759;border-radius:3px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.ou17-mr{display:flex;gap:12px;align-items:center;padding:4px 0}.ou17-mr[role=button]{cursor:pointer}
+.ou17-mt{flex:1;min-width:0}.ou17-mt b{display:block}.ou17-mt small{color:var(--sub);font-size:.82em}
+.ou17-mr.done .ou17-mt b{text-decoration:line-through;opacity:.55}
+.ou17-tick{all:unset;width:30px;height:30px;border-radius:50%;border:2px solid var(--sub);display:grid;place-items:center;cursor:pointer;flex:none;transition:background .2s,border-color .2s}
+.ou17-mr.done .ou17-tick{background:#34c759;border-color:#34c759}.ou17-tick svg{width:18px;height:18px;fill:#fff}
+.ou17-del{all:unset;width:32px;height:32px;display:grid;place-items:center;opacity:.5;cursor:pointer}.ou17-del svg{width:19px;height:19px;fill:var(--fg)}
+.ou17-moods{display:flex;gap:8px;justify-content:space-between}
+.ou17-moods button{all:unset;flex:1;text-align:center;font-size:1.7em;padding:8px 0;border-radius:18px;cursor:pointer;transition:background .2s,transform .2s}
+.ou17-moods button.on{background:color-mix(in srgb,var(--accent) 22%,transparent);transform:scale(1.08)}
+.ou17-card textarea{all:unset;box-sizing:border-box;width:100%;min-height:78px;background:color-mix(in srgb,var(--fg) 6%,transparent);border-radius:18px;padding:12px 14px;line-height:1.6;color:var(--fg);white-space:pre-wrap}
+.ou17-nr{display:flex;gap:12px;align-items:flex-start;padding-top:8px;border-top:1px solid var(--line,#0002)}.ou17-nr>span{font-size:1.5em}.ou17-nr small{color:var(--sub)}.ou17-nr p{margin:2px 0 0;line-height:1.5}
+/* quick-panel search */
+.ou17-qs{position:absolute;inset:0;z-index:30;background:var(--sheet,var(--bg));padding:44px 14px 16px;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(-10px);transition:opacity .22s,transform .28s cubic-bezier(.2,.9,.3,1)}
+.ou17-qs.on{opacity:1;transform:none}
+.ou17-qh{display:flex;gap:8px;align-items:center}
+.ou17-qi{all:unset;box-sizing:border-box;flex:1;background:var(--card);border-radius:26px;padding:13px 18px;font-size:1em;color:var(--fg)}
+.ou17-ql{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.ou17-qr{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:26px;padding:8px 14px 8px 10px;cursor:pointer;transition:background .2s}
+.ou17-qr .ci{width:42px;height:42px;border-radius:50%;background:var(--chip,#0001);display:grid;place-items:center;flex:none}.ou17-qr .ci svg{width:22px;height:22px}
+.ou17-qr b{display:block;font-size:.95em}.ou17-qr small{opacity:.7;font-size:.8em}
+.ou17-qr.on{background:var(--accent);color:#fff}.ou17-qr.on .ci{background:#ffffff33}
+.ou17-empty{text-align:center;color:var(--sub);padding:30px 0}
+/* floating accessibility button */
+.ou17-fab{all:unset;position:absolute;z-index:70;width:48px;height:48px;border-radius:50%;background:rgba(28,28,32,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:0 4px 16px rgba(0,0,0,.35);touch-action:none;cursor:grab;transition:left .25s cubic-bezier(.2,.9,.3,1),opacity .2s}
+.ou17-fab svg{width:26px;height:26px;fill:#fff}.ou17-fab.hide{opacity:0;pointer-events:none}
+.ou17-fm{position:absolute;z-index:71;width:212px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:10px;border-radius:26px;background:rgba(28,28,32,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:#fff;opacity:0;transform:scale(.88);transform-origin:bottom center;transition:opacity .2s,transform .3s cubic-bezier(.2,1.2,.3,1)}
+.ou17-fm.on{opacity:1;transform:none}
+.ou17-fm button{all:unset;position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;border-radius:16px;cursor:pointer}.ou17-fm button:active{background:rgba(255,255,255,.14)}
+.ou17-fm svg{width:24px;height:24px;fill:#fff}.ou17-fm small{font-size:.68em;opacity:.85}
+.ou17-fm i{position:absolute;top:6px;right:14px;width:8px;height:8px;border-radius:50%;background:#8e8e93}.ou17-fm i.on{background:#34c759}
+/* lock screen extras */
+.ou17-ss{font-size:.3em;font-weight:500;opacity:.8;margin-inline-start:.2em;letter-spacing:0;vertical-align:.42em;font-variant-numeric:tabular-nums}
+.ou17-chg{display:none;margin-top:6px;font-size:.88em;color:#fffe;letter-spacing:.01em}.ou17-chg.on{display:block;animation:ouRise .4s both}
+#lock.ou17-depth{background-size:118% 118%;background-position:calc(50% + var(--dx,0)*-8%) calc(50% + var(--dy,0)*-8%);transition:background-position .22s ease-out}
+#lock.ou17-depth #lClock,#lock.ou17-depth #lDate{transform:translate(calc(var(--dx,0)*12px),calc(var(--dy,0)*9px));transition:transform .22s ease-out}
+.ou17-hid .b p{opacity:.65;font-style:italic}
+/* goal animation inside the Now Bar */
+.ou17-goal{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+.ou17-goal i{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--c);opacity:0;animation:ou17conf 1.6s ease-out forwards}
+@keyframes ou17conf{0%{opacity:1;transform:rotate(var(--a)) translateX(0)}100%{opacity:0;transform:rotate(var(--a)) translateX(150px) scale(.4)}}
+.ou17-goal b{position:relative;font-size:1.5em;color:#ffd60a;text-shadow:0 2px 10px #000a;animation:ou17pop 2.2s ease-out forwards;letter-spacing:.06em}
+@keyframes ou17pop{0%{transform:scale(.3);opacity:0}15%{transform:scale(1.25);opacity:1}30%{transform:scale(1)}85%{opacity:1}100%{opacity:0}}
+.ou17-sn small{direction:ltr;font-variant-numeric:tabular-nums}
+.ou17-mt b{direction:ltr;text-align:start;unicode-bidi:plaintext}
+.ou-nb.ou17-gm>*:not(.ou17-goal){opacity:.22;transition:opacity .2s}
 </style>
 <script>
 /* ===== Devices (late): frames · legacy Galaxy E7 software · Devices app · ads · purchase ===== */
@@ -9012,7 +9126,7 @@ html.ou-nav .app>.scroll{animation:ouPage .34s cubic-bezier(.2,.8,.2,1) backward
  DX16.live={set(k,o){live[k]=o;nbDraw()},del(k){delete live[k];nbDraw()}};
  function nbPick(){
   if(!NEW())return null;
-  if(live.care)return live.care;
+  if(live.care)return live.care;if(live.sport)return live.sport;
   try{if(typeof MU!=='undefined'&&MU.play){const t=MU.T[MU.i];return{k:'music',icon:'music',col:t[5][0],title:t[0],sub:t[1],prog:MU.pos/t[2],ctl:1,open:'music'}}}catch(e){}
   if(S.charging)return{k:'chg',icon:'bat',col:'#34c759',title:T('جارٍ الشحن','Charging'),sub:S.bat+'%',prog:S.bat/100,open:'settings'};
   return null}
@@ -9077,13 +9191,14 @@ html.ou-nav .app>.scroll{animation:ouPage .34s cubic-bezier(.2,.8,.2,1) backward
   sb.addEventListener('click',()=>{const n=Date.now();if(n-t0<340&&typeof cur!=='undefined'&&cur){const s=cur.root.querySelector('.scroll');if(s){s.scrollTo({top:0,behavior:'smooth'});H('tick')}}t0=n})}
 
  /* ---------- 7) "What's new" sheet (shown once per version) ---------- */
- const NOTES=()=>[
+ const NOTES16=()=>[
   ['bell',T('شارات الإشعارات','Notification badges'),T('عدد الإشعارات الجديدة بيظهر على أيقونة كل تطبيق.','Unread counts appear on each app icon.')],
   ['sparkle',T('عناوين كبيرة','Big titles'),T('عناوين التطبيقات والإعدادات كبيرة وبتتقلص وانت بتسحب.','App and Settings titles are big and collapse as you scroll.')],
   ['ou16_chip',T('العناية بالجهاز','Device care'),T('درجة الجهاز وزر «تحسين الآن» بفحص متحرك: الإعدادات ← البطارية والعناية بالجهاز.','Device score and an animated "Optimize now": Settings → Battery and device care.')],
   ['music',T('Now Bar','Now Bar'),T('كبسولة حيّة على شاشة القفل وفي شريط الحالة للموسيقى والشحن (بعد تحديث One UI 9.0).','A live capsule on the lock screen and status bar for music and charging (after the One UI 9.0 update).')],
   ['phone',T('اسحب الصف','Swipe rows'),T('في جهات الاتصال والرسائل: يمين اتصال، شمال رسالة أو كتم.','In Contacts and Messages: swipe right to call, left to message or mute.')],
   ['check',T('لمسات وحركات','Touches and motion'),T('ضغطة أنعم على الأيقونات والصفوف، وانتقال أسلس بين الصفحات.','Softer press feedback and smoother page transitions.')]];
+ const NOTES=()=>(window.DX17&&DX17.notes&&VER()!=='0.2')?DX17.notes():NOTES16();
  function whatsNew(){
   if(S.ou16ver===VER())return;
   const fresh=!(S.unboxed&&S.setupDone); /* a brand-new user does not need a changelog */
@@ -9106,6 +9221,346 @@ html.ou-nav .app>.scroll{animation:ouPage .34s cubic-bezier(.2,.8,.2,1) backward
   setTimeout(()=>{try{paintBadges();nbDraw();if(!locked)whatsNew()}catch(e){}},1600);
   /* show the sheet right after the first unlock of this session */
   try{const _ul=unlock;unlock=function(){const r=_ul.apply(this,arguments);setTimeout(()=>{try{if(!locked)whatsNew();nbDraw()}catch(e){}},900);return r}}catch(e){}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start,0));else setTimeout(start,0);
+})();
+</script>
+<script>
+/* ===== v0.3 · One UI 9.5 (beta) stage + closer-to-Samsung polish for the A08 edition =====
+   Beta enrolment + OTA (sysver 11) · App lock · lock-screen seconds & depth effect · quick-panel search ·
+   pause before opening an app · floating accessibility button · medications & mind note · Office documents in My Files ·
+   sports Now Bar · charging info on the lock screen · original notification tones */
+(function(){
+ if(window.__EDITION!=='a08')return;
+ const DX17=window.DX17={};
+ const T=(ar,en)=>{try{D[ar]=en}catch(e){}return ar};
+ const H=k=>{try{window.DX15&&DX15.haptic(k)}catch(e){}};
+ const SND=k=>{try{window.DX15&&DX15.snd(k)}catch(e){}};
+ const NEW9=()=>(S.sysver||1)>=10;
+ const NEW95=()=>(S.sysver||1)>=11;           /* One UI 9.5 beta features: only after the beta OTA */
+ const raf=f=>requestAnimationFrame(f);
+ const clampv=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const scr=()=>document.getElementById('screen');
+ const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+ const hhmm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+ const st=(k,def)=>{if(!S[k]||typeof S[k]!=='object')S[k]=def;return S[k]};
+ try{Object.assign(P,{
+  ou17_pill:'M17 3a5 5 0 0 1 3.54 8.54l-9 9A5 5 0 0 1 4.46 13.46l9-9A5 5 0 0 1 17 3zm-2.12 5.46-6.42 6.42a2 2 0 0 0 2.83 2.83l6.42-6.42a2 2 0 0 0-2.83-2.83z',
+  ou17_face:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM8.5 9a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM12 18c-2.2 0-4-1.2-4.8-3h9.6c-.8 1.8-2.6 3-4.8 3z'})}catch(e){}
+ Object.assign(window.SETT=window.SETT||{},{f95:T('One UI 9.5 (بيتا)','One UI 9.5 (Beta)'),al17:T('قفل التطبيقات','App lock'),lk17:T('شاشة القفل','Lock screen'),ps17:T('التوقف قبل فتح التطبيق','Pause before opening'),tn17:T('نغمات الإشعارات','Notification tones'),bt17:T('برنامج البيتا','Beta program')});
+
+ /* ---------- 1) beta programme + OTA stage (One UI 9.5 Beta = sysver 11) ---------- */
+ const NOTES95=[
+  T('قفل التطبيقات بالبصمة أو الرقم مع إخفاء محتوى الإشعارات','App lock with fingerprint or PIN, hiding notification content'),
+  T('تأثير العمق على شاشة القفل وثواني الساعة (10 ثوانٍ حتى 10 دقائق)','Lock-screen depth effect and clock seconds (10 seconds to 10 minutes)'),
+  T('البحث في اللوحة السريعة بالاسم','Search the quick panel by name'),
+  T('توقف 10 ثوانٍ قبل فتح التطبيقات التي تختارها','A 10-second pause before the apps you choose'),
+  T('زر عائم لاختصارات سهولة الاستخدام','A floating button for accessibility shortcuts'),
+  T('الأدوية وملاحظة المزاج في تطبيق الصحة','Medications and Mind Note in Health'),
+  T('فتح ملفات DOCX وPPTX وتنظيف التخزين من ملفاتي','Open DOCX and PPTX files and clean up storage in My Files'),
+  T('أنيميشن الأهداف في Now Bar','Goal animations in Now Bar')];
+ function addUpdate(){if(UPDATES.some(u=>u.v===11))return;
+  UPDATES.push({v:11,name:'One UI 9.5 Beta',size:'1.3 GB',date:T('ديسمبر 2026','December 2026'),notes:NOTES95,init(){try{DX17.on()}catch(e){}}})}
+ if(S.beta95||(S.sysver||1)>=11)addUpdate();
+ window.OSVER=()=>(S.sysver||1)>=11?'9.5 Beta':(S.sysver||1)>=10?'9.0':'8.5';
+ function joinBeta(render){
+  let agree=false,sheet;
+  const close=()=>{sheet.classList.remove('on');setTimeout(()=>sheet.remove(),280)};
+  const joinBtn=el('button',{class:'ou17-go',disabled:true,onclick:()=>{if(!agree)return;S.beta95=1;save();addUpdate();close();H('ok');SND('on');
+    try{pushNotif({app:T('الإعدادات','Settings'),ico:'gear',g:APPS.settings.g,title:T('تم قبولك في البيتا','You are in the beta'),text:T('تحديث One UI 9.5 Beta جاهز للتنزيل','One UI 9.5 Beta is ready to download')})}catch(e){}
+    try{render()}catch(e){}setTimeout(()=>{const b=[...document.querySelectorAll('.app .upill')].find(x=>/التحقق من وجود تحديثات|Check for updates/.test(x.textContent));if(b)b.click()},350)}},T('انضم','Join'));
+  const cb=el('input',{type:'checkbox',id:'ou17ag','aria-label':'agree',onchange:e=>{agree=e.target.checked;if(agree)joinBtn.removeAttribute('disabled');else joinBtn.setAttribute('disabled','')}});
+  sheet=el('div',{class:'ou17-sh'},el('div',{class:'ou17-shb'},
+   el('div',{class:'ou17-shh'},el('span',{html:svg('sparkle')}),el('b',{},T('انضم إلى برنامج One UI 9.5 بيتا','Join the One UI 9.5 beta'))),
+   el('small',{},T('نسخة تجريبية قد تحتوي على أخطاء. بعد التثبيت لا يمكن الرجوع في المحاكي إلا بمسح البيانات.','A pre-release build that may contain bugs. In the simulator you can only go back by erasing data.')),
+   el('label',{class:'ou17-ck'},cb,el('span',{},T('أوافق على الشروط','I agree to the terms'))),
+   el('div',{class:'ou17-bt'},el('button',{class:'ou17-ghost',onclick:close},T('ليس الآن','Not now')),joinBtn)));
+  scr().append(sheet);try{trTree(sheet)}catch(e){}raf(()=>raf(()=>sheet.classList.add('on')))}
+
+ /* ---------- 2) settings: hub page + sub pages ---------- */
+ const appIds=()=>Object.keys(APPS).filter(id=>id!=='settings');
+ const appRows=(listKey,render)=>{const o=st(listKey,{on:false,ids:[]});if(!Array.isArray(o.ids))o.ids=[];
+  return grp(...appIds().map(id=>trow(APPS[id].i,APPS[id].g,APPS[id].n,'',o.ids.includes(id),v=>{o.ids=o.ids.filter(x=>x!==id);if(v)o.ids.push(id);save();try{renderNotifs()}catch(e){}})))};
+ const TONES=[['def',T('افتراضي','Default'),null],
+  ['fajr',T('فجر','Dawn'),[[523,0,.3],[659,.16,.3],[784,.32,.5],[1047,.5,.7]]],
+  ['naseem',T('نسيم','Breeze'),[[880,0,.4],[784,.22,.4],[659,.44,.7]]],
+  ['crystal',T('بلّور','Crystal'),[[1568,0,.18],[2093,.1,.18],[1568,.2,.18],[2349,.3,.6]]],
+  ['beat',T('إيقاع','Beat'),[[330,0,.1,'square'],[330,.18,.1,'square'],[494,.36,.22,'square']]],
+  ['wave',T('موجة','Wave'),[[392,0,.5],[440,.16,.5],[523,.32,.5],[440,.5,.6]]],
+  ['light',T('ضوء','Light'),[[1175,0,.25],[1397,.12,.25],[1760,.24,.6]]],
+  ['star',T('نجمة','Star'),[[988,0,.14],[1319,.1,.14],[1976,.2,.14],[1319,.3,.14],[2637,.4,.6]]]];
+ let ac=null;
+ function playSeq(seq,vol){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t0=ac.currentTime+.02,v=vol||.12;
+  seq.forEach(([f,t,d,ty])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0+t);g.gain.linearRampToValueAtTime(v,t0+t+.012);g.gain.exponentialRampToValueAtTime(.0008,t0+t+d);o.connect(g);g.connect(ac.destination);o.start(t0+t);o.stop(t0+t+d+.05);
+   const o2=ac.createOscillator(),g2=ac.createGain();o2.frequency.value=f*2.003;g2.gain.setValueAtTime(0,t0+t);g2.gain.linearRampToValueAtTime(v*.3,t0+t+.01);g2.gain.exponentialRampToValueAtTime(.0008,t0+t+d*.55);o2.connect(g2);g2.connect(ac.destination);o2.start(t0+t);o2.stop(t0+t+d)})}catch(e){}}
+ const toneVol=()=>Math.max(.02,((S.vol&&S.vol[3]!=null?S.vol[3]:70)/100)*.16);
+ try{const _s=DX15.snd;DX15.snd=function(k){try{if(k==='notif'&&S.tone17&&S.tone17!=='def'&&S.sound==='sound'){const t=TONES.find(x=>x[0]===S.tone17);if(t&&t[2]){playSeq(t[2],toneVol());return}}}catch(e){}return _s.apply(this,arguments)}}catch(e){}
+
+ window.SETX.push((p,sc,render,push)=>{
+  /* polish for everyone: tone picker in Sound settings */
+  if(p==='sound'){const cur=TONES.find(x=>x[0]===(S.tone17||'def'))||TONES[0];
+   sc.append(el('div',{class:'sec'},T('نغمة الإشعارات','Notification tone')),grp(go('music','#ff9f0a',T('نغمة الإشعارات','Notification tone'),cur[1],()=>push('tn17'))))}
+  if(p==='tn17'){
+   sc.append(grp(...TONES.map(([k,n,seq])=>row('music',k===(S.tone17||'def')?'var(--accent)':'#8e8e93',n,k==='def'?T('نغمة النظام','System tone'):'',()=>{S.tone17=k;save();if(seq&&S.sound!=='mute')playSeq(seq,toneVol());else if(!seq)SND('notif');H('tick');render()},
+    k===(S.tone17||'def')?el('span',{class:'chev',style:'color:var(--accent)',html:svg('check')}):null))));
+   if(S.sound!=='sound')sc.append(el('div',{class:'note-s'},T('وضع الصوت الحالي لا يشغّل النغمات، غيّره من اللوحة السريعة.','Your sound mode is not ringing. Change it from the quick panel.')))}
+  if(p==='root'&&NEW95())setTimeout(()=>{ /* the root page is rebuilt right after this handler, so add the row once it exists */
+   const body=sc.querySelector('.ou-sbody');if(!body||body.querySelector('.ou17-rootrow'))return;
+   const g=grp(go('sparkle','#ff6b35',T('One UI 9.5 (بيتا)','One UI 9.5 (Beta)'),T('قفل التطبيقات · عمق الخلفية · الأدوية','App lock · depth effect · medications'),()=>push('f95')));g.classList.add('ou17-rootrow');
+   const acct=body.querySelector('.ou-acct');body.insertBefore(g,acct?acct.nextSibling:body.firstChild);try{trTree(g)}catch(e){}},80);
+  if(p==='update'&&NEW9()&&!NEW95()&&!S.beta95){
+   sc.append(el('div',{class:'updcard'},el('h3',{},T('برنامج One UI 9.5 بيتا','One UI 9.5 beta program')),el('div',{class:'rv'},T('جرّب المميزات قبل الجميع','Try features before everyone')),
+    el('button',{class:'pbtn2',style:'width:100%;padding:14px;margin-top:12px',onclick:()=>joinBeta(render)},T('انضم إلى البيتا','Join the beta'))))}
+  if(p==='f95'){
+   const al=st('al17',{on:false,ids:[],hide:true}),ps=st('ps17',{on:false,ids:[]}),lk=st('lk17',{sec:0,dur:60,depth:false});
+   sc.append(el('div',{class:'ou17-hero'},el('b',{},'One UI 9.5'),el('span',{},'BETA')));
+   sc.append(el('div',{class:'sec'},T('الخصوصية والأمان','Privacy and security')),grp(go('lock','#5856d6',T('قفل التطبيقات','App lock'),al.on?T('مفعّل · ','On · ')+al.ids.length+T(' تطبيق',' apps'):T('غير مفعّل','Off'),()=>push('al17'))));
+   sc.append(el('div',{class:'sec'},T('الشاشة','Display')),grp(
+    go('display','#0a84ff',T('شاشة القفل','Lock screen'),T('ثواني الساعة · تأثير العمق','Clock seconds · depth effect'),()=>push('lk17')),
+    trow('trophy','#ff9500',T('Now Bar رياضي','Sports Now Bar'),T('نتيجة مباراة حيّة مع أنيميشن الأهداف','A live match score with goal animations'),!!S.sport17,v=>{S.sport17=v;save();DX17.sport()})));
+   sc.append(el('div',{class:'sec'},T('الرفاهية الرقمية','Digital Wellbeing')),grp(go('timer','#34c759',T('التوقف قبل فتح التطبيق','Pause before opening'),ps.on?T('مفعّل · ','On · ')+ps.ids.length+T(' تطبيق',' apps'):T('10 ثوانٍ قبل فتح تطبيقات تختارها','10 seconds before the apps you pick'),()=>push('ps17'))));
+   sc.append(el('div',{class:'sec'},T('سهولة الاستخدام','Accessibility')),grp(trow('person','#af52de',T('الزر العائم','Floating button'),T('اختصارات سهولة الاستخدام في متناول إصبعك','Accessibility shortcuts within reach'),!!S.fab17,v=>{S.fab17=v;save();fabSync()})));
+   sc.append(el('div',{class:'sec'},'Samsung Health'),grp(
+    go('ou17_pill','#ff453a',T('الأدوية','Medications'),T('تذكير ومتابعة الالتزام','Reminders and adherence'),()=>{goHome();setTimeout(()=>openApp('health'),250)}),
+    go('note','#ff9f0a',T('ملاحظة المزاج','Mind Note'),T('كتابة حرّة أو أسئلة موجّهة','Free writing or guided prompts'),()=>{goHome();setTimeout(()=>openApp('health'),250)})));
+   sc.append(el('div',{class:'sec'},T('ملفاتي','My Files')),grp(go('folder','#0ea5e9',T('مستندات Office','Office documents'),T('فتح DOCX وPPTX من غير برنامج خارجي','Open DOCX and PPTX with no extra app'),()=>{goHome();setTimeout(()=>openApp('files'),250)})));
+   sc.append(el('div',{class:'sec'},T('الأصوات','Sounds')),grp(go('music','#ff9f0a',T('نغمات الإشعارات','Notification tones'),T('8 نغمات أصلية','8 original tones'),()=>push('tn17'))))}
+  if(p==='al17'){const al=st('al17',{on:false,ids:[],hide:true});
+   sc.append(grp(trow('lock','#5856d6',T('قفل التطبيقات','App lock'),T('الفتح بالبصمة أو الرقم السري','Open with fingerprint or PIN'),al.on,v=>{al.on=v;save();render();try{renderNotifs()}catch(e){}})));
+   if(al.on){sc.append(grp(trow('shield','#34c759',T('إخفاء محتوى الإشعارات','Hide notification content'),T('إشعارات التطبيقات المقفولة تظهر بدون نص','Locked apps show notifications with no text'),al.hide!==false,v=>{al.hide=v;save();try{renderNotifs()}catch(e){}})));
+    sc.append(el('div',{class:'sec'},T('اختر التطبيقات','Choose apps')),appRows('al17',render))}}
+  if(p==='ps17'){const ps=st('ps17',{on:false,ids:[]});
+   sc.append(grp(trow('timer','#34c759',T('التوقف قبل الفتح','Pause before opening'),T('شاشة تنفّس لمدة 10 ثوانٍ قبل فتح التطبيق','A 10-second breathing screen before the app opens'),ps.on,v=>{ps.on=v;save();render()})));
+   if(ps.on)sc.append(el('div',{class:'sec'},T('اختر التطبيقات','Choose apps')),appRows('ps17',render))}
+  if(p==='lk17'){const lk=st('lk17',{sec:0,dur:60,depth:false});
+   sc.append(grp(trow('clock','#0a84ff',T('إظهار الثواني','Show seconds'),T('على ساعة شاشة القفل','On the lock-screen clock'),!!lk.sec,v=>{lk.sec=v?1:0;lkAt=Date.now();save();render()}),
+    trow('sparkle','#ff2d55',T('تأثير العمق','Depth effect'),T('الخلفية والساعة تتحرك مع ميلان الهاتف (أو اسحب بإصبعك)','Wallpaper and clock shift as you tilt the phone (or drag)'),!!lk.depth,v=>{lk.depth=v;save();depthSync()})));
+   if(lk.sec){sc.append(el('div',{class:'sec'},T('مدة إظهار الثواني','How long seconds stay visible')),seg([['10',T('10 ثوانٍ','10 s')],['60',T('دقيقة','1 min')],['600',T('10 دقائق','10 min')]],String(lk.dur||60),k=>{lk.dur=+k;lkAt=Date.now();save()}))}}
+  try{trTree(sc)}catch(e){}
+ });
+
+ /* ---------- 3) app lock + pause before opening ---------- */
+ const unlocked=new Set();let passing=false;
+ const ICO2ID={gear:'settings',hrt:'health',heart:'health',note:'notes',img:'gal',photo:'gal',globe:'web',person:'contacts'};
+ const idOf=n=>n?(ICO2ID[n.ico]||n.ico):'';
+ const inList=(k,id)=>{const o=S[k];return !!(o&&o.on&&Array.isArray(o.ids)&&o.ids.includes(id))};
+ function overlay(cls,...kids){const ov=el('div',{class:'ou17-ov '+cls},...kids);scr().append(ov);raf(()=>raf(()=>ov.classList.add('on')));
+  ov.close=()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),260)};return ov}
+ function lockSheet(id,ok){
+  const a=APPS[id],pin=S.pinOn&&S.pin?String(S.pin):'';let buf='';
+  const msg=el('small',{},T('المس مستشعر البصمة للفتح','Touch the fingerprint sensor to open')),dots=el('div',{class:'ou17-dots'}),pad=el('div',{class:'ou17-pad'});
+  let ov;
+  const done=()=>{unlocked.add(id);H('ok');ov.close();setTimeout(ok,160)};
+  const fp=el('button',{class:'ou17-fp','aria-label':'fingerprint',html:svg('fp'),onclick:()=>{if(fp.classList.contains('scan'))return;fp.classList.add('scan');H('tick');setTimeout(()=>{fp.classList.remove('scan');done()},window.__FP_MS||800)}});
+  const draw=()=>{dots.innerHTML='';for(let i=0;i<pin.length;i++)dots.append(el('i',{class:i<buf.length?'on':''}))};
+  if(pin){draw();
+   [1,2,3,4,5,6,7,8,9,'',0,'⌫'].forEach(k=>pad.append(el('button',{class:k===''?'nil':'','aria-label':String(k),onclick:()=>{if(k==='')return;H('tick');
+     if(k==='⌫')buf=buf.slice(0,-1);else if(buf.length<pin.length)buf+=k;draw();
+     if(buf.length===pin.length){if(buf===pin)done();else{H('err');SND('err');buf='';ov.classList.add('shake');setTimeout(()=>{ov.classList.remove('shake');draw()},420)}}}},String(k))));
+   pad.style.display='none'}
+  ov=overlay('ou17-al',
+   el('span',{class:'ou17-ai',style:'background:'+a.g,html:svg(a.i)}),el('b',{},a.n),el('div',{class:'ou17-sub'},T('التطبيق مقفول','This app is locked')),msg,fp,
+   pin?el('button',{class:'ou17-lnk',onclick:e=>{pad.style.display='grid';dots.style.display='flex';fp.style.display='none';e.currentTarget.style.display='none';msg.textContent=T('أدخل الرقم السري','Enter your PIN')}},T('استخدام الرقم السري','Use PIN')):null,
+   dots,pad,el('button',{class:'ou17-lnk dim',onclick:()=>ov.close()},T('إلغاء','Cancel')));
+  if(pin)dots.style.display='none';
+  try{trTree(ov)}catch(e){}}
+ function pauseSheet(id,ok){
+  const a=APPS[id];let n=Math.round((window.__PAUSE_MS||10000)/1000),ov,tm;
+  const cnt=el('b',{class:'ou17-cn'},String(n)),txt=el('small',{},T('خذ نفساً عميقاً… ','Take a deep breath… ')),
+   open=el('button',{class:'ou17-go',disabled:true,onclick:()=>{clearInterval(tm);ov.close();setTimeout(ok,160)}},T('فتح التطبيق','Open app')),
+   close=el('button',{class:'ou17-lnk',onclick:()=>{clearInterval(tm);ov.close()}},T('ليس الآن','Not now'));
+  ov=overlay('ou17-ps',el('span',{class:'ou17-ai',style:'background:'+a.g,html:svg(a.i)}),el('b',{},T('هل تريد فتح ','Open ')+a.n+'؟'),
+   el('div',{class:'ou17-breath'},el('i'),cnt),txt,open,close);
+  tm=setInterval(()=>{n--;cnt.textContent=String(Math.max(n,0));if(n<=0){clearInterval(tm);open.disabled=false;cnt.textContent='✓';txt.textContent=T('جاهز عندما تريد','Ready when you are')}},1000);
+  try{trTree(ov)}catch(e){}}
+ try{const _oa=openApp;openApp=function(id,from){
+   if(!NEW95()||passing||(typeof locked!=='undefined'&&locked)||!APPS[id])return _oa.apply(this,arguments);
+   const args=arguments,doOpen=()=>{passing=true;try{_oa.apply(null,args)}finally{passing=false}};
+   const needLock=inList('al17',id)&&!unlocked.has(id),needPause=inList('ps17',id)&&!(typeof cur!=='undefined'&&cur&&cur.id===id);
+   if(!needLock&&!needPause)return _oa.apply(this,arguments);
+   const next=()=>needPause?pauseSheet(id,doOpen):doOpen();
+   if(needLock)lockSheet(id,next);else next()}}catch(e){}
+ try{const _nc=ncard;ncard=function(n){const c=_nc.apply(this,arguments);try{
+   if(NEW95()&&S.al17&&S.al17.on&&S.al17.hide!==false&&n&&inList('al17',idOf(n))){const b=c.querySelector('.b'),d=b&&b.querySelector('div'),p=b&&b.querySelector('p');
+    if(d)d.textContent=T('محتوى مخفي','Content hidden');if(p)p.textContent=T('افتح التطبيق لعرض الإشعار','Open the app to view this notification');c.classList.add('ou17-hid')}}catch(e){}return c}}catch(e){}
+
+ /* ---------- 4) lock screen: seconds, depth effect, charging line ---------- */
+ let lkAt=Date.now();
+ const lockEl=()=>document.getElementById('lock');
+ function secTick(){
+  const lc=document.getElementById('lClock');if(!lc)return;const lk=S.lk17||{};
+  const want=NEW95()&&lk.sec&&typeof locked!=='undefined'&&locked&&(Date.now()-lkAt<(lk.dur||60)*1000);
+  let sp=lc.querySelector('.ou17-ss');
+  if(want){if(!sp){sp=el('span',{class:'ou17-ss'});lc.append(sp)}sp.textContent=':'+String(new Date().getSeconds()).padStart(2,'0')}else if(sp)sp.remove()}
+ function chgTick(){
+  const L=lockEl();if(!L)return;let c=L.querySelector('.ou17-chg');
+  const on=!!S.charging&&typeof locked!=='undefined'&&locked;
+  if(!on){if(c)c.classList.remove('on');return}
+  if(!c){c=el('div',{class:'ou17-chg'});const d=document.getElementById('lDate');d&&d.after(c)}
+  const b=Math.round(S.bat||0),mins=Math.max(1,Math.round((100-b)*(b<80?.7:1.6))),h=Math.floor(mins/60),m=mins%60;
+  c.innerHTML='<span>⚡</span> '+(b<80?T('شحن سريع · 25 واط','Fast charging · 25 W'):T('شحن · 7 واط','Charging · 7 W'))+' · '+b+'%'+(b<100?' · '+T('يتبقى ','')+(h?h+T(' س ','h '):'')+m+T(' د',' m'):'');
+  c.classList.add('on')}
+ function depthSync(){const L=lockEl();if(L)L.classList.toggle('ou17-depth',!!(NEW95()&&S.lk17&&S.lk17.depth))}
+ function depthSet(x,y){const L=lockEl();if(!L)return;L.style.setProperty('--dx',x.toFixed(3));L.style.setProperty('--dy',y.toFixed(3))}
+ function depthInit(){
+  const L=lockEl();if(!L)return;
+  L.addEventListener('pointermove',e=>{if(!L.classList.contains('ou17-depth'))return;const r=L.getBoundingClientRect();depthSet(clampv(((e.clientX-r.left)/r.width-.5)*2,-1,1),clampv(((e.clientY-r.top)/r.height-.5)*2,-1,1))});
+  ['pointerup','pointercancel','pointerleave'].forEach(t=>L.addEventListener(t,()=>{if(L.classList.contains('ou17-depth'))depthSet(0,0)}));
+  L.addEventListener('pointerdown',()=>{lkAt=Date.now()});
+  window.addEventListener('deviceorientation',e=>{if(!L.classList.contains('ou17-depth')||e.gamma==null)return;depthSet(clampv(e.gamma/25,-1,1),clampv(((e.beta||45)-45)/25,-1,1))});
+  try{const _ls=lockScreen;lockScreen=function(){lkAt=Date.now();unlocked.clear();const r=_ls.apply(this,arguments);setTimeout(()=>{depthSync();secTick();chgTick()},60);return r}}catch(e){}
+  depthSync();
+  try{const lc=document.getElementById('lClock');if(lc)new MutationObserver(()=>secTick()).observe(lc,{childList:true})}catch(e){}}
+ DX17.depthSync=depthSync;
+
+ /* ---------- 5) quick-panel search (by control or app name) ---------- */
+ const QCTL=[['wifi','Wi‑Fi','Wi-Fi','wifi'],['bt','Bluetooth','Bluetooth','bt'],['sound',T('الصوت','Sound'),'Sound','vol'],['flash',T('الكشاف','Flashlight'),'Flashlight','flash'],['air',T('وضع الطيران','Airplane mode'),'Airplane mode','plane'],
+  ['dark',T('الوضع الداكن','Dark mode'),'Dark mode','moon'],['rotate',T('التدوير التلقائي','Auto rotate'),'Auto rotate','rot'],['saver',T('توفير الطاقة','Power saving'),'Power saving','bat'],['dnd',T('عدم الإزعاج','Do not disturb'),'Do not disturb','moon'],
+  ['eye',T('حماية العين','Eye comfort'),'Eye comfort','sun'],['adapt',T('سطوع تلقائي','Adaptive brightness'),'Adaptive brightness','sun'],['hotspot',T('نقطة اتصال','Hotspot'),'Hotspot','wifi']];
+ const qOnK=k=>k==='wifi'?!!S.wifi&&!S.air:k==='sound'?S.sound==='sound':!!S[k];
+ function qTog(k){try{if(k==='sound')set('sound',{sound:'vib',vib:'mute',mute:'sound'}[S.sound]);else if(k==='wifi'){set('wifi',!S.wifi);if(S.wifi&&S.air)set('air',false,true)}else set(k,!S[k])}catch(e){}}
+ function openQS(){
+  const pn=document.getElementById('panel');if(!pn||pn.querySelector('.ou17-qs'))return;
+  const inp=el('input',{type:'search',placeholder:T('ابحث عن زر أو تطبيق','Search controls or apps'),'aria-label':'search',class:'ou17-qi'}),list=el('div',{class:'ou17-ql'});
+  const box=el('div',{class:'ou17-qs'},el('div',{class:'ou17-qh'},el('button',{class:'ib','aria-label':'back',html:svg('back'),style:'transform:scaleX(-1)',onclick:()=>{box.classList.remove('on');setTimeout(()=>box.remove(),220)}}),inp),list);
+  function draw(){const q=inp.value.trim().toLowerCase();list.innerHTML='';
+   const c=QCTL.filter(x=>!q||x[1].toLowerCase().includes(q)||x[2].toLowerCase().includes(q)),a=q?appIds().filter(id=>(APPS[id].n||'').toLowerCase().includes(q)):[];
+   if(c.length)list.append(el('div',{class:'sec'},T('أزرار سريعة','Quick controls')));
+   c.forEach(([k,ar,en,ic])=>{const on=qOnK(k);list.append(el('div',{class:'ou17-qr'+(on?' on':''),role:'button',tabindex:0,onclick:()=>{qTog(k);H('tick');draw()}},el('span',{class:'ci',html:svg(ic)}),el('div',{},el('b',{},ar),el('small',{},on?T('شغّال','On'):T('مطفأ','Off')))))});
+   if(a.length){list.append(el('div',{class:'sec'},T('التطبيقات','Apps')));
+    a.forEach(id=>list.append(el('div',{class:'ou17-qr',role:'button',tabindex:0,onclick:()=>{box.remove();try{closePanel()}catch(e){}setTimeout(()=>openApp(id),200)}},el('span',{class:'ci',style:'background:'+APPS[id].g,html:svg(APPS[id].i)}),el('div',{},el('b',{},APPS[id].n)))))}
+   if(!c.length&&!a.length)list.append(el('div',{class:'ou17-empty'},T('لا نتائج','No results')));
+   try{trTree(list)}catch(e){}}
+  inp.addEventListener('input',draw);draw();pn.append(box);raf(()=>raf(()=>{box.classList.add('on');inp.focus()}))}
+ document.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('.sph .bt .ib:first-child');
+  if(b&&NEW95()){e.stopPropagation();e.preventDefault();openQS()}},true);
+
+ /* ---------- 6) floating accessibility button ---------- */
+ let fab=null,fm=null;
+ function fabMenu(){
+  if(fm){fm.remove();fm=null;return}
+  const items=[['home',T('الرئيسية','Home'),()=>goHome()],['back',T('رجوع','Back'),()=>goBack()],['apps',T('الأخيرة','Recents'),()=>openRecents()],['bell',T('الإشعارات','Notifications'),()=>openPanel()],
+   ['shot',T('لقطة','Screenshot'),()=>{try{goHome();setTimeout(()=>DX9.shot(),400)}catch(e){}}],['moon',T('الداكن','Dark'),()=>{set('dark',!S.dark)},()=>!!S.dark]];
+  fm=el('div',{class:'ou17-fm'},...items.map(([ic,n,f,st2])=>el('button',{onclick:()=>{H('click');fm&&fm.remove();fm=null;try{f()}catch(e){}}},el('span',{html:svg(ic)}),el('small',{},n),st2?el('i',{class:st2()?'on':''}):null)));
+  scr().append(fm);try{trTree(fm)}catch(e){}raf(()=>raf(()=>fm&&fm.classList.add('on')));
+  const r=fab.getBoundingClientRect(),sr=scr().getBoundingClientRect();
+  fm.style.top=clampv(r.top-sr.top-150,70,sr.height-260)+'px';fm.style.left=clampv(r.left-sr.left-60,10,sr.width-220)+'px'}
+ function fabSync(){
+  const on=NEW95()&&!!S.fab17;
+  if(!on){if(fab){fab.remove();fab=null}if(fm){fm.remove();fm=null}return}
+  if(fab)return;
+  fab=el('button',{class:'ou17-fab','aria-label':'accessibility',html:svg('person')});
+  const pos=S.fab17pos||{x:.84,y:.62};fab.style.left=(pos.x*100)+'%';fab.style.top=(pos.y*100)+'%';
+  let sx,sy,moved=false,dn=false;
+  fab.addEventListener('pointerdown',e=>{dn=true;moved=false;sx=e.clientX;sy=e.clientY;fab.setPointerCapture(e.pointerId)});
+  fab.addEventListener('pointermove',e=>{if(!dn)return;if(Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy)>8)moved=true;if(!moved)return;
+   const r=scr().getBoundingClientRect();pos.x=clampv((e.clientX-r.left)/r.width,.06,.94);pos.y=clampv((e.clientY-r.top)/r.height,.1,.86);fab.style.left=(pos.x*100)+'%';fab.style.top=(pos.y*100)+'%'});
+  fab.addEventListener('pointerup',()=>{if(!dn)return;dn=false;if(moved){pos.x=pos.x>.5?.9:.1;fab.style.left=(pos.x*100)+'%';S.fab17pos=pos;save()}else{H('tick');fabMenu()}});
+  scr().append(fab)}
+ DX17.fab=fabSync;
+ function fabVis(){if(fab){const l=typeof locked!=='undefined'&&locked;fab.classList.toggle('hide',l);if(l&&fm){fm.remove();fm=null}}}
+
+ /* ---------- 7) Health: medications + mind note · My Files: Office documents + cleanup ---------- */
+ const MOODS=['😄','🙂','😐','🙁','😞'];
+ const PROMPTS=[T('ما الشيء الذي تشعر بالامتنان له اليوم؟','What are you grateful for today?'),T('ما الذي أرهقك اليوم، وما الذي ساعدك؟','What drained you today, and what helped?'),T('اكتب عن لحظة صغيرة أسعدتك.','Write about a small moment that made you happy.')];
+ function sheetForm(title,fields,onSave){
+  const ins=fields.map(f=>el('input',{type:f.type||'text',placeholder:f.ph||'','aria-label':f.ph||f.type||'field',value:f.val||''}));
+  let ov;ov=overlay('ou17-fm2',el('b',{},title),...ins.map((i,k)=>el('label',{class:'ou17-fl'},el('small',{},fields[k].lab),i)),
+   el('div',{class:'ou17-bt'},el('button',{class:'ou17-ghost',onclick:()=>ov.close()},T('إلغاء','Cancel')),el('button',{class:'ou17-go',onclick:()=>{const v=ins.map(i=>i.value.trim());if(!v[0]){H('err');return}ov.close();onSave(v)}},T('حفظ','Save'))));
+  try{trTree(ov)}catch(e){}raf(()=>ins[0].focus())}
+ function medsCard(){
+  const card=el('div',{class:'ou17-card ou17-hl'}),meds=()=>{if(!Array.isArray(S.meds17))S.meds17=[];return S.meds17},log=()=>{if(!S.medlog17||typeof S.medlog17!=='object')S.medlog17={};return S.medlog17};
+  function draw(){card.innerHTML='';const m=meds(),lg=log(),d=today(),took=m.filter(x=>lg[d+'|'+x.id]).length;
+   card.append(el('div',{class:'ou17-ch'},el('span',{class:'ou17-ic',style:'background:#ff453a',html:svg('ou17_pill')}),el('div',{},el('b',{},T('الأدوية','Medications')),el('small',{},m.length?T('أخذت ','Taken ')+took+T(' من ',' of ')+m.length+T(' اليوم',' today'):T('أضف دواءك الأول وسنذكّرك به','Add your first medication and we will remind you'))),
+    el('button',{class:'ou17-plus','aria-label':'add',html:svg('plus'),onclick:()=>sheetForm(T('إضافة دواء','Add medication'),[{lab:T('الاسم','Name'),ph:T('مثال: فيتامين د','e.g. Vitamin D')},{lab:T('الجرعة','Dose'),ph:T('مثال: قرص واحد','e.g. one tablet')},{lab:T('الموعد','Time'),type:'time',val:'08:00'}],v=>{meds().push({id:Date.now()%1e9,n:v[0],dose:v[1]||'',t:v[2]||'08:00'});save();H('ok');draw()})})));
+   if(m.length){card.append(el('div',{class:'ou17-bar'},el('i',{style:'width:'+Math.round(took/m.length*100)+'%'})));
+    m.slice().sort((a,b)=>a.t.localeCompare(b.t)).forEach(x=>{const dn=!!lg[d+'|'+x.id];
+     card.append(el('div',{class:'ou17-mr'+(dn?' done':'')},el('button',{class:'ou17-tick','aria-label':'taken',html:dn?svg('check'):'',onclick:()=>{if(dn)delete lg[d+'|'+x.id];else lg[d+'|'+x.id]=1;save();H(dn?'click':'ok');draw()}}),
+      el('div',{class:'ou17-mt'},el('b',{},x.n),el('small',{},(x.dose?x.dose+' · ':'')+x.t)),
+      el('button',{class:'ou17-del','aria-label':'delete',html:svg('trash'),onclick:()=>{S.meds17=meds().filter(y=>y.id!==x.id);save();draw()}})))})}
+   try{trTree(card)}catch(e){}}
+  draw();return card}
+ function mindCard(){
+  const card=el('div',{class:'ou17-card ou17-hl'});let mood=1;
+  const notes=()=>{if(!Array.isArray(S.mind17))S.mind17=[];return S.mind17};
+  function draw(){card.innerHTML='';const pr=PROMPTS[new Date().getDate()%PROMPTS.length],ta=el('textarea',{placeholder:pr,'aria-label':'mind note',rows:3});
+   card.append(el('div',{class:'ou17-ch'},el('span',{class:'ou17-ic',style:'background:#ff9f0a',html:svg('note')}),el('div',{},el('b',{},T('ملاحظة المزاج','Mind Note')),el('small',{},T('كيف تشعر الآن؟','How are you feeling?')))),
+    el('div',{class:'ou17-moods'},...MOODS.map((e,i)=>el('button',{class:i===mood?'on':'','aria-label':'mood '+i,onclick:()=>{mood=i;H('tick');draw()}},e))),ta,
+    el('button',{class:'ou17-go',onclick:()=>{const t=ta.value.trim();if(!t){H('err');toast(T('اكتب ملاحظة أولاً','Write a note first'));return}notes().unshift({t:Date.now(),mood,txt:t});if(notes().length>20)notes().length=20;save();H('ok');draw()}},T('حفظ الملاحظة','Save note')));
+   notes().slice(0,3).forEach(n=>card.append(el('div',{class:'ou17-nr'},el('span',{},MOODS[n.mood]||'🙂'),el('div',{},el('small',{},new Date(n.t).toLocaleDateString('ar-EG',{day:'numeric',month:'short'})),el('p',{},n.txt)))));
+   try{trTree(card)}catch(e){}}
+  draw();return card}
+ /* sample Office documents (original text, rendered in the viewer) */
+ const DOCS=[{k:'docx',n:'Project-report.docx',sz:'86 KB',
+   pages:[[T('تقرير سير المشروع','Project progress report'),[T('الملخص: أُنجز 72% من المهام المخططة هذا الشهر، وتم تسليم النسخة التجريبية للفريق.','Summary: 72% of planned tasks were completed this month, and the beta was handed to the team.'),T('أبرز الإنجازات: تحسين زمن التشغيل، وتجهيز واجهة الإعدادات، وإضافة اختبارات تلقائية.','Highlights: faster startup, a refreshed settings screen, and automated tests.'),T('الخطوة التالية: مراجعة الملاحظات ثم إصدار النسخة النهائية.','Next step: review the feedback and ship the final version.')]]]},
+  {k:'pptx',n:'Team-deck.pptx',sz:'1.2 MB',
+   pages:[[T('رؤية الفريق','Team vision'),[T('نبني تجارب بسيطة وسريعة.','We build simple, fast experiences.')]],[T('الأرقام','The numbers'),['72%  ·  12  ·  4.8']],[T('شكراً','Thank you'),[T('أسئلتكم؟','Questions?')]]]}];
+ function viewer(f){
+  let i=0;const body=el('div',{class:'ou17-dvb'});let ov;
+  const draw=()=>{body.innerHTML='';const pg=f.pages[i];
+   if(f.k==='docx')body.append(el('div',{class:'ou17-paper'},el('h3',{},pg[0]),...pg[1].map(t=>el('p',{},t))));
+   else body.append(el('div',{class:'ou17-slide s'+(i%3)},el('h3',{},pg[0]),...pg[1].map(t=>el('p',{},t))),
+    el('div',{class:'ou17-sn'},el('button',{'aria-label':'prev',disabled:i===0,html:svg('chev'),onclick:()=>{i--;draw()}}),el('small',{},(i+1)+' / '+f.pages.length),el('button',{'aria-label':'next',disabled:i===f.pages.length-1,html:svg('chev'),onclick:()=>{i++;draw()},style:'transform:scaleX(-1)'})));
+   try{trTree(body)}catch(e){}};
+  ov=overlay('ou17-dv',el('div',{class:'topbar'},el('button',{class:'ib','aria-label':'back',html:svg('back'),style:'transform:scaleX(-1)',onclick:()=>ov.close()}),el('h2',{},f.n)),body);draw()}
+ function filesCards(){
+  const wrap=el('div',{class:'ou17-hl'});let cleaned=!!S.clean17;
+  const docs=el('div',{class:'ou17-card'},el('div',{class:'ou17-ch'},el('span',{class:'ou17-ic',style:'background:#2b7cd3',html:svg('doc')}),el('div',{},el('b',{},T('مستندات Office','Office documents')),el('small',{},T('تُفتح مباشرة بدون برامج إضافية','Open directly with no extra apps')))),
+   ...DOCS.map(f=>el('div',{class:'ou17-mr',role:'button',tabindex:0,onclick:()=>{H('tick');viewer(f)}},el('span',{class:'ou17-ft '+f.k},f.k.toUpperCase()),el('div',{class:'ou17-mt'},el('b',{},f.n),el('small',{},f.sz)))));
+  const cl=el('div',{class:'ou17-card'});
+  const drawCl=()=>{cl.innerHTML='';
+   cl.append(el('div',{class:'ou17-ch'},el('span',{class:'ou17-ic',style:'background:#34c759',html:svg('trash')}),el('div',{},el('b',{},T('تنظيف التخزين','Storage cleanup')),el('small',{},cleaned?T('لا توجد ملفات للتنظيف','Nothing to clean'):T('ملفات غير مصنفة: 312 MB','Uncategorized files: 312 MB')))),
+    ...(cleaned?[]:[el('button',{class:'ou17-go',onclick:e=>{const b=e.currentTarget;b.disabled=true;b.textContent=T('جارٍ التنظيف…','Cleaning…');setTimeout(()=>{cleaned=true;S.clean17=1;save();H('ok');SND('on');toast(T('تم تحرير 312 MB','Freed 312 MB'));drawCl()},1400)}},T('تنظيف الآن','Clean now'))]));
+   try{trTree(cl)}catch(e){}};
+  drawCl();wrap.append(docs,cl);return wrap}
+ const titleOf=r=>{const h=r.querySelector('.topbar h2');return h?h.textContent.trim():''};
+ function decorate(root){
+  if(!NEW95()||!root||!root.matches||!root.matches('.app'))return;const t=titleOf(root),sc=root.querySelector('.scroll');if(!sc||sc.querySelector('.ou17-hl'))return;
+  if(t==='الصحة'||t==='Health'){sc.append(medsCard(),mindCard())}
+  else if(t==='الملفات'||t==='Files'){const f=filesCards();const g=sc.children[1];sc.insertBefore(f,g||null)}}
+ function observe(){
+  const apps=document.getElementById('apps');if(!apps)return;
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&n.matches('.app'))setTimeout(()=>decorate(n),200)}))).observe(apps,{childList:true,subtree:false})}
+ /* medication reminders */
+ let notified={};
+ function medTick(){if(!NEW95()||!Array.isArray(S.meds17))return;const h=hhmm(),d=today();
+  S.meds17.forEach(m=>{const key=d+'|'+m.id;if(m.t===h&&!notified[key]&&!(S.medlog17&&S.medlog17[key])){notified[key]=1;
+   try{pushNotif({app:T('الصحة','Health'),ico:'hrt',g:APPS.health.g,title:T('موعد الدواء','Medication time'),text:m.n+(m.dose?' · '+m.dose:''),time:h});SND('notif')}catch(e){}}})}
+
+ /* ---------- 8) sports Now Bar (live score with goal animation) ---------- */
+ let sp=null;
+ DX17.sport=function(){
+  const on=NEW95()&&!!S.sport17;
+  if(!on){if(sp){clearInterval(sp.tm);sp=null}try{DX16.live.del('sport')}catch(e){}return}
+  if(sp)return;sp={a:0,b:0,min:58,tm:0};
+  const push=()=>{try{DX16.live.set('sport',{k:'sport',icon:'trophy',col:'#ff9500',title:T('النسور ','Eagles ')+sp.a+' - '+sp.b+T(' الصقور',' Falcons'),sub:T('الدقيقة ','Minute ')+sp.min+"'",prog:sp.min/90,open:'web'})}catch(e){}};
+  push();
+  sp.tm=setInterval(()=>{if(!sp)return;sp.min=Math.min(90,sp.min+2);
+   if(Math.random()<.22){if(Math.random()<.5)sp.a++;else sp.b++;goalFx()}
+   push();if(sp.min>=90){clearInterval(sp.tm);setTimeout(()=>{sp=null;try{DX16.live.del('sport')}catch(e){}},4000)}},window.__SPORT_MS||3000)};
+ function goalFx(){H('double');SND('notif');
+  const nb=document.querySelector('.ou-nb');if(!nb||!nb.classList.contains('on'))return;
+  const fx=el('div',{class:'ou17-goal'},...Array.from({length:14},(_,i)=>el('i',{style:'--a:'+(i*26)+'deg;--c:'+['#ff9500','#ffd60a','#34c759','#0a84ff','#ff2d55'][i%5]})),el('b',{},T('هدف!','GOAL!')));
+  nb.append(fx);nb.classList.add('ou17-gm');setTimeout(()=>{fx.remove();nb.classList.remove('ou17-gm')},2300)}
+ DX17.goal=goalFx;
+
+ /* ---------- what's new (shown once by dev16's sheet) ---------- */
+ DX17.notes=()=>[
+  ['sparkle',T('One UI 9.5 بيتا','One UI 9.5 beta'),T('انضم من الإعدادات ← تحديث البرنامج، ثم نزّل التحديث.','Join from Settings > Software update, then download it.')],
+  ['lock',T('قفل التطبيقات والتوقف قبل الفتح','App lock and pause before opening'),T('بالبصمة أو الرقم، مع إخفاء محتوى الإشعارات (بعد 9.5).','Fingerprint or PIN, with hidden notification content (after 9.5).')],
+  ['display',T('شاشة القفل أقرب لسامسونج','A lock screen closer to the real thing'),T('ثواني الساعة، تأثير العمق، وسطر الشحن السريع.','Clock seconds, depth effect and a fast-charging line.')],
+  ['search',T('بحث اللوحة السريعة','Quick-panel search'),T('ابحث عن أي زر أو تطبيق بالاسم (بعد 9.5).','Find any control or app by name (after 9.5).')],
+  ['ou17_pill',T('الأدوية وملاحظة المزاج','Medications and Mind Note'),T('تذكير بالأدوية وكتابة المزاج في تطبيق الصحة (بعد 9.5).','Medication reminders and mood notes in Health (after 9.5).')],
+  ['music',T('نغمات الإشعارات','Notification tones'),T('8 نغمات أصلية: الإعدادات ← الأصوات والاهتزاز.','8 original tones: Settings > Sounds and vibration.')]];
+
+ /* ---------- boot ---------- */
+ DX17.on=function(){fabSync();depthSync();DX17.sport()};
+ function start(){
+  depthInit();observe();
+  try{fabSync();DX17.sport()}catch(e){}
+  setInterval(()=>{try{secTick();chgTick();fabVis();medTick()}catch(e){}},1000);
+  document.addEventListener('state',()=>{try{chgTick()}catch(e){}});
+  try{const _ul=unlock;unlock=function(){const r=_ul.apply(this,arguments);setTimeout(()=>{try{fabVis();depthSync()}catch(e){}},50);return r}}catch(e){}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(start,0));else setTimeout(start,0);
 })();
