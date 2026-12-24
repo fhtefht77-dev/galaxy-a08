@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="light dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Astra One"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Astra One</title><script>window.APP_VER="0.4";window.APP_NAME="Astra One"</script></head><body>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="light dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Astra One"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Astra One</title><script>window.APP_VER="0.5";window.APP_NAME="Astra One"</script></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Cairo:wght@400;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Cairo:wght@400;600&display=swap"></noscript>
@@ -320,7 +320,7 @@ button:focus-visible,.row:focus-visible{outline:2px solid var(--accent);outline-
   {id:'s7',  name:'Galaxy S7',         year:2016,fps:30, ui:'lg', era:'lp', os:'Android 6.0.1',tier:'جهاز قديم قوي',     unlock:{t:'ads',n:20},ord:7.2,grp:'old',andv:6.0},
   {id:'e7',  name:'Galaxy E7',        year:2015,fps:20, ui:'lg', era:'lp', os:'Android 5.1.1',tier:'جهاز قديم',          unlock:{t:'free'},ord:7,grp:'old',andv:5.1},
   /* ---- modern phones ---- */
-  {id:'a08', name:'Galaxy A08',                 fps:30, ui:'one',os:'One UI 8.5',   tier:'اقتصادي',            unlock:{t:'ads',n:5},ord:10},
+  {id:'a08', name:'Galaxy S26 Ultra',           fps:120,ui:'one',os:'One UI 8.5',   tier:'الفلاجشيب',            unlock:{t:'ads',n:5},ord:10},
   {id:'a37', name:'Galaxy A37',                 fps:60, ui:'one',os:'One UI 8.5',   tier:'متوسط',              unlock:{t:'ads',n:20},ord:11},
   {id:'a57', name:'Galaxy A57',                 fps:90, ui:'one',os:'One UI 8.5',   tier:'متوسط عالي',         unlock:{t:'ads',n:50},ord:12},
   {id:'a56',name:'Galaxy A56',                 fps:120,ui:'one',os:'One UI 8.5',   tier:'متوسط عالي',         unlock:{t:'ads',n:40},like:'a57',ord:12.5},
@@ -338,7 +338,7 @@ button:focus-visible,.row:focus-visible{outline:2px solid var(--accent);outline-
   {id:'old', name:'جهازك السابق',               fps:60, ui:'one',os:'One UI',       tier:'بياناتك قبل نظام الأجهزة',unlock:{t:'free'},hidden:1,ord:99}
  ];
  DEVS.sort(function(a,b){return a.ord-b.ord});
- if('a08'==='a08'){DEVS=DEVS.filter(function(d){return d.id==='a08'});DEVS[0].unlock={t:'free'};DEVS[0].tier='Galaxy A08';delete DEVS[0].ord}
+ if('a08'==='a08'){DEVS=DEVS.filter(function(d){return d.id==='a08'});DEVS[0].unlock={t:'free'};DEVS[0].tier='Galaxy S26 Ultra';delete DEVS[0].ord}
  var D0='a08'==='a08'?'a08':'e7';
  var RK='dev9reg',SK='dev9snap:',LS=null,_si=Storage.prototype.setItem,_ri=Storage.prototype.removeItem;
  try{LS=window.localStorage;LS.getItem('x')}catch(e){LS=null}
@@ -6448,7 +6448,7 @@ html.ou-nav .app>.scroll{animation:ouPage .34s cubic-bezier(.2,.8,.2,1) backward
 
  /* ---------- Settings hooks: "Devices" row, About rows, developer mode (tap build number 7×) ---------- */
  let taps=0,tapT=0;
- const buildNo=()=>LG?(DEV.id==='e7'?'LMY47X (محاكاة)':'محاكاة · '+DEV.id.toUpperCase()):'محاكاة · '+DEV.id.toUpperCase();
+ const buildNo=()=>LG?(DEV.id==='e7'?'LMY47X (محاكاة)':'محاكاة · '+(DEV.id==='a08'?'S948':DEV.id.toUpperCase())):'محاكاة · '+(DEV.id==='a08'?'S948':DEV.id.toUpperCase());
  const tapBuild=()=>{const r=REG();if(r.dev){toast('وضع المطوّر مفعّل بالفعل');return}
   const now=Date.now();if(now-tapT>2500)taps=0;tapT=now;taps++;
   if(taps>=7){r.dev=1;SAVE(r);taps=0;toast(window.__EDITION==='a08'?'بقيت مطوّر! (خيارات المطوّر متفعّلة)':'بقيت مطوّر! اتفعّل وضع المطوّر في تطبيق الأجهزة')}
@@ -6539,7 +6539,7 @@ html.ou-nav .app>.scroll{animation:ouPage .34s cubic-bezier(.2,.8,.2,1) backward
  /* approximate, simulated hardware (generic wording, no real chip brands) */
  const SPEC={
   e7:  {ram:2, stor:16, sys:6.4,bat:2950,cam:13, fcam:5, cpu:'4 أنوية · 1.2GHz',disp:'5.5" HD',     hz:60,cold:650,bg:3, maxW:1280,q:.62},
-  a08: {ram:4, stor:64, sys:9.5,bat:5000,cam:50, fcam:8, cpu:'8 أنوية · 2.0GHz',disp:'6.7" HD+',     hz:60,cold:320,bg:5, maxW:1600,q:.72},
+  a08: {ram:12,stor:256,sys:19, bat:5000,cam:200,fcam:12,cpu:'8 أنوية · 4.7GHz',disp:'6.9" QHD+ AMOLED',hz:120,cold:0,bg:14,maxW:3200,q:.92},
   a37: {ram:8, stor:128,sys:14, bat:5000,cam:50, fcam:12,cpu:'8 أنوية · 2.4GHz',disp:'6.6" FHD+',    hz:60,cold:110,bg:7, maxW:2000,q:.8},
   a57: {ram:12,stor:256,sys:15.5,bat:5000,cam:64,fcam:12,cpu:'8 أنوية · 2.8GHz',disp:'6.7" AMOLED',  hz:90,cold:35, bg:9, maxW:2400,q:.88},
   s26u:{ram:16,stor:512,sys:19, bat:5500,cam:200,fcam:12,cpu:'8 أنوية · 3.3GHz',disp:'6.9" QHD+ AMOLED',hz:120,cold:0,bg:14,maxW:3200,q:.92},
@@ -7238,7 +7238,7 @@ html.ou-nav .app>.scroll{animation:ouPage .34s cubic-bezier(.2,.8,.2,1) backward
  window.__BATENG=1;
  /* ---------- numbers per device ---------- */
  /* d = seconds per 1% of battery at normal use · c = seconds per 1% while charging · w = charger watts · heat = how fast it warms · thr = throttling temperature (°C) */
- const BP={e7:{d:60,c:12,w:10,heat:1.5,thr:41},a08:{d:100,c:7,w:15,heat:1.3,thr:42},a37:{d:110,c:5,w:25,heat:1.1,thr:43},a57:{d:120,c:3.2,w:45,heat:.95,thr:44},
+ const BP={e7:{d:60,c:12,w:10,heat:1.5,thr:41},a08:{d:105,c:2,w:60,heat:.8,thr:45},a37:{d:110,c:5,w:25,heat:1.1,thr:43},a57:{d:120,c:3.2,w:45,heat:.95,thr:44},
   s26u:{d:105,c:2,w:60,heat:.8,thr:45},zf:{d:100,c:2.4,w:50,heat:.9,thr:44},zp:{d:95,c:2.6,w:25,heat:.95,thr:44},tab:{d:200,c:4,w:45,heat:.7,thr:45},old:{d:110,c:5,w:25,heat:1.1,thr:43},
   kp:{d:900,c:30,w:5,heat:.3,thr:45},gs:{d:70,c:14,w:5,heat:1.4,thr:41},gy:{d:90,c:15,w:5,heat:1.0,thr:41},s2:{d:75,c:12,w:5,heat:1.3,thr:41},nt:{d:80,c:12,w:5,heat:1.3,thr:41},s3:{d:65,c:11,w:7,heat:1.4,thr:41},
   n2:{d:80,c:11,w:5,heat:1.3,thr:41},s4:{d:75,c:11,w:7,heat:1.3,thr:41},s5:{d:85,c:10,w:10,heat:1.2,thr:42},s6:{d:90,c:9,w:15,heat:1.2,thr:42},s7:{d:95,c:8,w:15,heat:1.1,thr:42},
@@ -7709,7 +7709,7 @@ html.ou-nav .app>.scroll{animation:ouPage .34s cubic-bezier(.2,.8,.2,1) backward
  const X=(a,e)=>{try{D[a]=e}catch(_){}return a};            /* static string + its English twin */
  const L=(a,e)=>{try{return S.lang==='en'?e:a}catch(_){return a}};   /* dynamic string, picked when it is built */
  /* what THIS phone can run (relative, simulated numbers — not benchmark data) */
- const GPUS={e7:1,a08:1.6,a37:2.6,a57:3.6,s26u:5,zf:5,zp:4.6,tab:4,old:2.6,kp:.02,gs:.35,gy:.15,s2:.5,nt:.55,s3:.75,f8u:5.5,f8:5.3,fl8:5.2,tri:5.6,n2:.7,s4:1,s5:1.2,s6:1.9,s7:2.2,a56:3.4,s25u:5.8,zf7:5.6,zp7:5.4};
+ const GPUS={e7:1,a08:5,a37:2.6,a57:3.6,s26u:5,zf:5,zp:4.6,tab:4,old:2.6,kp:.02,gs:.35,gy:.15,s2:.5,nt:.55,s3:.75,f8u:5.5,f8:5.3,fl8:5.2,tri:5.6,n2:.7,s4:1,s5:1.2,s6:1.9,s7:2.2,a56:3.4,s25u:5.8,zf7:5.6,zp7:5.4};
  const HW={ram:SPEC.ram||4,gpu:GPUS[DEV.id]||2.6,and:DEV.andv!=null?DEV.andv:(LG?5.1:16)};
  const mbOf=sz=>{const m=/([0-9.]+)\s*(GB|MB)/i.exec(sz||'');return m?(m[2].toUpperCase()==='GB'?+m[1]*1024:+m[1]):5};
  /* requirements of the store items that already existed (E7 keeps the ten it could always install) */
@@ -9198,7 +9198,7 @@ html.ou-nav .app>.scroll{animation:ouPage .34s cubic-bezier(.2,.8,.2,1) backward
   ['music',T('Now Bar','Now Bar'),T('كبسولة حيّة على شاشة القفل وفي شريط الحالة للموسيقى والشحن (بعد تحديث One UI 9.0).','A live capsule on the lock screen and status bar for music and charging (after the One UI 9.0 update).')],
   ['phone',T('اسحب الصف','Swipe rows'),T('في جهات الاتصال والرسائل: يمين اتصال، شمال رسالة أو كتم.','In Contacts and Messages: swipe right to call, left to message or mute.')],
   ['check',T('لمسات وحركات','Touches and motion'),T('ضغطة أنعم على الأيقونات والصفوف، وانتقال أسلس بين الصفحات.','Softer press feedback and smoother page transitions.')]];
- const NOTES=()=>(window.DX19&&DX19.notes&&parseFloat(VER())>=0.4)?DX19.notes():(window.DX17&&DX17.notes&&VER()!=='0.2')?DX17.notes():NOTES16();
+ const NOTES=()=>(window.DX21&&DX21.notes&&parseFloat(VER())>=0.5)?DX21.notes():(window.DX19&&DX19.notes&&parseFloat(VER())>=0.4)?DX19.notes():(window.DX17&&DX17.notes&&VER()!=='0.2')?DX17.notes():NOTES16();
  function whatsNew(){
   if(S.ou16ver===VER())return;
   const fresh=!(S.unboxed&&S.setupDone); /* a brand-new user does not need a changelog */
@@ -9748,6 +9748,183 @@ body:has(.u3) .ou-edge,body:has(.u3) .aod,body:has(.u3) .toast,body:has(.u3) .hu
 .c2-cancel,.c2-save{flex:1;padding:13px;border-radius:20px;font-weight:700}
 .c2-cancel{background:var(--chip);color:var(--fg)}.c2-save{background:var(--accent);color:#fff}
 .phone:has(.kbd.on) .c2-sc2{padding-bottom:300px}
+/* ===== dev21 (Astra One 0.5): S26 Ultra look · new home page · One UI settings pages ===== */
+/* ---- device frame: punch-hole camera, titanium edge (was the A08 notch) ---- */
+.phone.dv-a08{border-radius:46px;box-shadow:0 0 0 4px #14151a,0 0 0 7px #9094a0,0 0 0 8px #3b3d44,0 30px 80px #0006}
+.phone.dv-a08 .punch{top:8px;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2.5px #121a2c}
+@media (max-width:440px){.phone.dv-a08{border-radius:38px;box-shadow:0 0 0 3px #6d717c}}
+.bootov.dvb-a08{background:radial-gradient(90% 55% at 50% 50%,#0b2e5e 0,#02060f 72%)}
+.bootov.dvb-a08 b{background:linear-gradient(100deg,#7dd3fc,#fff,#fde68a,#7dd3fc);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:e7sw 2.4s linear infinite;letter-spacing:.12em}
+.bootov.dvb-a08 .bring{border-color:#7dd3fc33;border-top-color:#7dd3fc;box-shadow:0 0 18px #38bdf866}
+.bootov.dvb-a08 .bparts{display:block}
+
+/* ---- home (page 1 of the home screen, laid out on the 852-unit grid of a real phone) ---- */
+html.s26 .home{container-type:inline-size;--q:calc(100cqw/852);padding-top:0}
+html.s26 .hwid{display:none!important}
+html.s26 .pg{padding-top:calc(var(--q)*118)}
+html.s26 .pg.s26p{display:flex;flex-direction:column;padding:calc(var(--q)*150) calc(var(--q)*38) 0;gap:0;grid-auto-rows:unset;overflow:hidden}
+html.s26 .s26row{display:flex;gap:calc(var(--q)*36);flex:none;direction:ltr}
+html.s26 .s26row .tx,html.s26 .s26row .lb,html.s26 .s26sr .ph{direction:rtl}
+html.s26 #sb .ic{flex-direction:row-reverse}
+html.s26 #sb .bat{display:inline-flex;flex-direction:row-reverse;gap:3px;align-items:center}
+html.s26 .s26w{flex:1;min-width:0;border-radius:calc(var(--q)*68);border:calc(var(--q)*2.4) solid #ffffff3d;position:relative;overflow:hidden;color:#fff;box-shadow:0 calc(var(--q)*14) calc(var(--q)*40) #0b1a6a40}
+html.s26 .s26w.wx{height:calc(var(--q)*330);background:linear-gradient(165deg,#3f6df0 0%,#2a52dc 55%,#2146c8 100%)}
+html.s26 .s26w.wx::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:radial-gradient(120% 90% at 30% 120%,#ffffff55 0,#ffffff00 70%)}
+html.s26 .s26w.wx svg.ill{position:absolute;left:calc(var(--q)*18);top:calc(var(--q)*46);width:calc(var(--q)*150);height:calc(var(--q)*114);z-index:1}
+html.s26 .s26w.wx .tx{position:absolute;right:calc(var(--q)*36);top:calc(var(--q)*26);text-align:right;z-index:2;display:flex;flex-direction:column;align-items:flex-end}
+html.s26 .s26w.wx .tx b{font-size:calc(var(--q)*112);line-height:1.05;font-weight:500;letter-spacing:-.02em;direction:ltr}
+html.s26 .s26w.wx .tx .cty{font-size:calc(var(--q)*36);font-weight:500;display:flex;align-items:center;gap:calc(var(--q)*8);margin-top:calc(var(--q)*6)}
+html.s26 .s26w.wx .tx .cty svg{width:calc(var(--q)*34);height:calc(var(--q)*34)}
+html.s26 .s26w.wx .tx .cnd{font-size:calc(var(--q)*36);font-weight:500;margin-top:calc(var(--q)*4)}
+html.s26 .s26w.wx .tx .hl{font-size:calc(var(--q)*34);margin-top:calc(var(--q)*8);direction:ltr;display:flex;gap:calc(var(--q)*14);opacity:.96}
+html.s26 .s26w.ck{height:calc(var(--q)*330);background:linear-gradient(165deg,#0f1f78e6,#0a1552ee);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html.s26 .s26w.ck .tx{position:absolute;right:calc(var(--q)*44);top:calc(var(--q)*32);text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+html.s26 .s26w.ck .tx .d1,html.s26 .s26w.ck .tx .d2{font-size:calc(var(--q)*36);font-weight:600;line-height:1.35}
+html.s26 .s26w.ck .tx .tm{font-size:calc(var(--q)*108);font-weight:500;letter-spacing:-.03em;line-height:1;margin-top:calc(var(--q)*20);direction:ltr}
+html.s26 .s26fr{margin-top:calc(var(--q)*50)}
+html.s26 .s26fo{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:calc(var(--q)*18);cursor:pointer}
+html.s26 .s26fo .box{width:100%;height:calc(var(--q)*218);border-radius:calc(var(--q)*62);background:#ffffff38;border:calc(var(--q)*2.4) solid #ffffff4a;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:grid;grid-template-columns:repeat(3,calc(var(--q)*78));grid-template-rows:repeat(2,calc(var(--q)*78));gap:calc(var(--q)*24) calc(var(--q)*24);justify-content:center;align-content:center}
+html.s26 .s26fo .box i{display:block;border-radius:calc(var(--q)*26);position:relative;overflow:hidden}
+html.s26 .s26fo .box i svg{width:100%;height:100%;display:block;padding:14%}
+html.s26 .s26fo span.lb{font-size:calc(var(--q)*32);font-weight:500;color:#fff;text-shadow:0 1px 6px #0006}
+html.s26 .s26ai{margin-top:calc(var(--q)*8)}
+html.s26 .s26a{flex:1;min-width:0;height:calc(var(--q)*184);border-radius:calc(var(--q)*58);position:relative;overflow:hidden;cursor:pointer;border:calc(var(--q)*2.4) solid #ffffff30;color:#fff}
+html.s26 .s26a.a1{background:linear-gradient(160deg,#0b1560f0,#101d86e8)}
+html.s26 .s26a.a2{background:linear-gradient(150deg,#6a5ff0b8,#7a74f4a0);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+html.s26 .s26a svg.sp{position:absolute}
+html.s26 .s26a.a2 svg.sp{left:calc(var(--q)*18);top:calc(var(--q)*54);width:calc(var(--q)*88);height:calc(var(--q)*88)}
+html.s26 .s26a.a1 svg.sp{left:calc(var(--q)*32);top:calc(var(--q)*46);width:calc(var(--q)*92);height:calc(var(--q)*92)}
+
+html.s26 .s26a .tx{position:absolute;right:calc(var(--q)*34);top:calc(var(--q)*40);text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+html.s26 .s26a.a1 .tx b{font-size:calc(var(--q)*40);font-weight:600;direction:ltr;letter-spacing:-.01em}
+html.s26 .s26a.a1 .tx small{font-size:calc(var(--q)*31);opacity:.9;margin-top:calc(var(--q)*8);display:flex;align-items:center;gap:calc(var(--q)*12)}
+html.s26 .s26a.a1 .tx small svg{width:calc(var(--q)*22);height:calc(var(--q)*22);transform:scaleX(-1)}
+html.s26 .s26a.a2 .tx{top:calc(var(--q)*30);right:calc(var(--q)*78)}
+
+html.s26 .s26a.a2 .tx b{font-size:calc(var(--q)*40);font-weight:600}
+html.s26 .s26a.a2 .tx small{font-size:calc(var(--q)*23);opacity:.92;margin-top:calc(var(--q)*8);line-height:1.4;white-space:nowrap}
+html.s26 .s26a.a2 .mic{position:absolute;right:calc(var(--q)*26);top:calc(var(--q)*100);width:calc(var(--q)*58);height:calc(var(--q)*58);border-radius:50%;background:#ffffff40;display:grid;place-items:center}
+html.s26 .s26a.a2 .mic svg{width:55%;height:55%}
+html.s26 .s26ap{margin-top:calc(var(--q)*58)}
+html.s26 .s26ap .ai{flex:1;min-width:0}
+html.s26 .s26ap .ai .sq,html.s26 .dock .ai .sq{width:calc(var(--q)*142);height:calc(var(--q)*142);border-radius:calc(var(--q)*46);margin:0 auto}
+html.s26 .s26ap .ai span,html.s26 .dock .ai span{display:block!important;font-size:calc(var(--q)*32);margin-top:calc(var(--q)*14);color:#fff;text-shadow:0 1px 6px #0006;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.s26 .s26ap .ai{display:flex;flex-direction:column;align-items:center}
+html.s26 .s26sr{margin-top:calc(var(--q)*52);height:calc(var(--q)*100);border-radius:calc(var(--q)*50);background:#e6e9f6c4;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;gap:calc(var(--q)*26);padding:0 calc(var(--q)*34);color:#4b5063;cursor:pointer;direction:ltr}
+html.s26 .s26sr .lg{width:calc(var(--q)*56);height:calc(var(--q)*56);flex:none}
+html.s26 .s26sr .ph{flex:1;text-align:right;direction:rtl;font-size:calc(var(--q)*32);color:#5d6275}
+html.s26 .s26sr .ic{width:calc(var(--q)*50);height:calc(var(--q)*50);flex:none}
+html.s26 .dots{gap:calc(var(--q)*24);padding:calc(var(--q)*8) 0 calc(var(--q)*18)}
+html.s26 .dots i{width:calc(var(--q)*20);height:calc(var(--q)*20);background:#ffffff55}
+html.s26 .dots i.on{background:#fff}
+html.s26 .dock{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;margin:0 calc(var(--q)*38) calc(var(--q)*112);padding:0}
+html.s26 .dock .ai{display:flex;flex-direction:column;align-items:center}
+/* the live widget of page 2 keeps working; the old top widget is hidden */
+html.s26 .home .pages{scroll-snap-type:x mandatory}
+
+/* ---- settings pages (One UI look on the same 852-unit grid) ---- */
+.app:has(.set21mark){container-type:inline-size;--q:calc(100cqw/852);--s21t:#0f1220;--s21s:#6b7080;--s21c:#fff;--s21bg:#f3f4fa;--s21ln:#0000001a;--s21hero:#dbe3fc;background:var(--s21bg)}
+html[data-theme=dark] .app:has(.set21mark){--s21t:#f2f3f8;--s21s:#a3a8b8;--s21c:#1b1c21;--s21bg:#000;--s21ln:#ffffff1c;--s21hero:#242a4a}
+.app.blue21{background:linear-gradient(180deg,#cdd5f8 0%,#dfe3fb 22%,#eceefb 55%,#f1f2fb 100%)}
+html[data-theme=dark] .app.blue21{background:linear-gradient(180deg,#1b2147 0%,#0d1020 40%,#000 100%)}
+.app:has(.set21mark) .scroll{padding-bottom:calc(var(--q)*60)}
+.app:has(.set21mark) .grp{background:var(--s21c);border-radius:calc(var(--q)*62);margin:0 calc(var(--q)*10) calc(var(--q)*30);overflow:hidden;box-shadow:none;border:0}
+.app:has(.set21mark) .row{min-height:calc(var(--q)*148);padding:0 calc(var(--q)*42);gap:calc(var(--q)*34)}
+.app:has(.set21mark) .row .ri{width:calc(var(--q)*80);height:calc(var(--q)*80);border-radius:50%}
+.app:has(.set21mark) .row .rt b{font-size:calc(var(--q)*40);font-weight:600;color:var(--s21t)}
+.app:has(.set21mark) .row .rt small{font-size:calc(var(--q)*31);color:var(--s21s)}
+.app:has(.s21hd,.s21hd2) .topbar{display:none}
+.set21mark{display:none}
+.s21hd{display:flex;align-items:center;justify-content:space-between;padding:calc(var(--q)*26) calc(var(--q)*40) calc(var(--q)*22);direction:ltr}
+.s21hd h1{font-size:calc(var(--q)*70);font-weight:700;margin:0;direction:rtl;color:var(--s21t)}
+.s21hd .ib,.s21hd2 .ib{width:calc(var(--q)*84);height:calc(var(--q)*84);display:grid;place-items:center;border:0;background:none;color:var(--s21t);flex:none;cursor:pointer}
+.s21hd .ib svg,.s21hd2 .ib svg{width:calc(var(--q)*50);height:calc(var(--q)*50)}
+.s21hd2{display:flex;align-items:center;gap:calc(var(--q)*8);padding:calc(var(--q)*16) calc(var(--q)*26) calc(var(--q)*14);direction:rtl}
+.s21hd2 h1{flex:1;font-size:calc(var(--q)*50);font-weight:700;margin:0;color:var(--s21t);text-align:right}
+.s21sbox{margin:0 calc(var(--q)*16) calc(var(--q)*24);background:var(--s21c);border-radius:calc(var(--q)*50);padding:0 calc(var(--q)*40);height:calc(var(--q)*100);display:flex;align-items:center}
+.s21sbox input{flex:1;border:0;background:none;outline:0;font:inherit;font-size:calc(var(--q)*36);color:var(--s21t);direction:rtl}
+.s21acct{background:var(--s21c);border-radius:calc(var(--q)*64);margin:calc(var(--q)*14) calc(var(--q)*10) calc(var(--q)*40);padding:calc(var(--q)*38) calc(var(--q)*50);display:flex;align-items:center;gap:calc(var(--q)*34);direction:rtl;cursor:pointer}
+.s21acct .av{width:calc(var(--q)*140);height:calc(var(--q)*140);border-radius:50%;background:#8ea8f2;display:grid;place-items:center;flex:none}
+.s21acct .av svg{width:56%;height:56%}
+.s21acct .t{flex:1;min-width:0}
+.s21acct .t b{display:block;font-size:calc(var(--q)*42);font-weight:700;color:var(--s21t)}
+.s21acct .t small{display:block;font-size:calc(var(--q)*32);color:var(--s21s);line-height:1.5;margin-top:calc(var(--q)*8)}
+.s21g{background:var(--s21c);border-radius:calc(var(--q)*62);margin:0 calc(var(--q)*10) calc(var(--q)*30);overflow:hidden}
+.s21r{display:flex;align-items:center;gap:calc(var(--q)*34);padding:0 calc(var(--q)*42);min-height:calc(var(--q)*148);position:relative;cursor:pointer;direction:rtl}
+.s21r+.s21r::before{content:"";position:absolute;top:0;right:calc(var(--q)*42);left:calc(var(--q)*42);height:1px;background:var(--s21ln)}
+.s21r .ic{width:calc(var(--q)*80);height:calc(var(--q)*80);border-radius:50%;display:grid;place-items:center;flex:none}
+.s21r .ic.sq{border-radius:calc(var(--q)*26)}
+.s21r .ic svg{width:58%;height:58%}
+.s21r .ic.plain{background:none!important;border-radius:0}
+.s21r .ic.plain svg{width:100%;height:100%}
+.s21r .tt{flex:1;min-width:0;text-align:right}
+.s21r .tt b{display:block;font-size:calc(var(--q)*40);font-weight:600;color:var(--s21t);line-height:1.3}
+.s21r .tt small{display:block;font-size:calc(var(--q)*31);color:var(--s21s);margin-top:calc(var(--q)*4);line-height:1.4}
+.s21r .tt small.ac{color:#2c63e6}
+.s21r .tg{display:flex;align-items:center;gap:calc(var(--q)*30);flex:none}
+.s21r .tg .vl{width:1px;height:calc(var(--q)*74);background:var(--s21ln)}
+.s21sw{width:calc(var(--q)*104);height:calc(var(--q)*60);border-radius:calc(var(--q)*30);background:#8b90a0;position:relative;transition:background .2s;flex:none;cursor:pointer}
+.s21sw::after{content:"";position:absolute;top:calc(var(--q)*6);left:calc(var(--q)*6);width:calc(var(--q)*48);height:calc(var(--q)*48);border-radius:50%;background:#fff;transition:transform .2s}
+.s21sw.on{background:#2f6cf6}
+.s21sw.on::after{transform:translateX(calc(var(--q)*44))}
+.s21more{background:var(--s21hero);border-radius:calc(var(--q)*56);padding:calc(var(--q)*36) calc(var(--q)*46);margin:calc(var(--q)*12) calc(var(--q)*10) calc(var(--q)*30);text-align:right;direction:rtl}
+.s21more h4{margin:0 0 calc(var(--q)*18);font-size:calc(var(--q)*36);font-weight:600;color:var(--s21t)}
+.s21more a{display:block;font-size:calc(var(--q)*37);font-weight:600;color:#2457e3;padding:calc(var(--q)*14) 0;cursor:pointer}
+.s21hero{border-radius:calc(var(--q)*62);margin:calc(var(--q)*14) calc(var(--q)*10) calc(var(--q)*30);background:linear-gradient(100deg,#c6d4fb,#dbe3fc 60%,#e8edfd);position:relative;overflow:hidden;min-height:calc(var(--q)*214);display:flex;align-items:center;justify-content:flex-start;padding:0 calc(var(--q)*44);direction:rtl;gap:calc(var(--q)*22)}
+html[data-theme=dark] .s21hero,html[data-theme=dark] .s21mh{background:linear-gradient(100deg,#232a55,#1a2040)}
+.s21hero .htx{min-width:0;flex:1}
+.s21hero .htx b{display:block;font-size:calc(var(--q)*44);font-weight:700;color:var(--s21t);direction:ltr;text-align:right}
+.s21hero .htx small{display:block;font-size:calc(var(--q)*34);color:#38406a;margin-top:calc(var(--q)*8)}
+html[data-theme=dark] .s21hero .htx small{color:#aab2dd}
+.s21hero .ck{width:calc(var(--q)*88);height:calc(var(--q)*88);border-radius:50%;background:#2f6cf6;display:grid;place-items:center;flex:none}
+.s21hero .ck svg{width:56%;height:56%}
+.s21hero .ilw{position:absolute;left:calc(var(--q)*16);top:50%;transform:translateY(-50%);width:calc(var(--q)*290);height:calc(var(--q)*183)}
+.s21btn{display:flex;width:calc(100% - var(--q)*20);margin:0 calc(var(--q)*10) calc(var(--q)*30);border:0;border-radius:calc(var(--q)*52);background:#d9defa;color:#0f1220;font:inherit;font-size:calc(var(--q)*38);font-weight:600;padding:calc(var(--q)*34) 0;cursor:pointer;align-items:center;justify-content:center;gap:calc(var(--q)*20)}
+html[data-theme=dark] .s21btn{background:#262c52;color:#fff}
+.s21btn svg{width:calc(var(--q)*46);height:calc(var(--q)*46)}
+.s21pill{border:0;border-radius:calc(var(--q)*44);background:#e5e8f6;color:#2457e3;font:inherit;font-size:calc(var(--q)*38);font-weight:700;padding:calc(var(--q)*26) calc(var(--q)*50);cursor:pointer;flex:none}
+html[data-theme=dark] .s21pill{background:#262c52;color:#8fb0ff}
+.s21sec{font-size:calc(var(--q)*38);font-weight:600;color:var(--s21t);padding:calc(var(--q)*18) calc(var(--q)*44) calc(var(--q)*16);text-align:right;direction:rtl}
+.s21mh{border-radius:calc(var(--q)*62);margin:calc(var(--q)*14) calc(var(--q)*10) calc(var(--q)*30);background:linear-gradient(100deg,#c9d3fb,#dde3fc 60%,#e8ecfd);padding:calc(var(--q)*40) calc(var(--q)*44);display:flex;align-items:center;gap:calc(var(--q)*30);direction:rtl;min-height:calc(var(--q)*262)}
+.s21mh .htx{flex:1;text-align:right}
+.s21mh .htx b{display:block;font-size:calc(var(--q)*52);font-weight:700;color:var(--s21t)}
+.s21mh .htx small{display:block;font-size:calc(var(--q)*33);color:#2f3558;margin-top:calc(var(--q)*10);line-height:1.5}
+html[data-theme=dark] .s21mh .htx small{color:#aab2dd}
+.s21mh svg.mi{width:calc(var(--q)*340);height:calc(var(--q)*200);flex:none;direction:ltr}
+.s21r .kb{width:calc(var(--q)*70);height:calc(var(--q)*70);display:grid;place-items:center;border:0;background:none;color:var(--s21t);flex:none;cursor:pointer}
+.s21r .kb svg{width:60%;height:60%}
+.s21rt{display:flex;align-items:center;gap:calc(var(--q)*30);padding:calc(var(--q)*36) calc(var(--q)*40);direction:rtl}
+.s21rt .im{width:calc(var(--q)*270);height:calc(var(--q)*190);border-radius:calc(var(--q)*40);background:#e6e9fb;display:grid;place-items:center;flex:none}
+html[data-theme=dark] .s21rt .im{background:#222850}
+.s21rt .im svg{width:70%;height:70%}
+.s21rt .htx{flex:1;text-align:right}
+.s21rt .htx b{display:block;font-size:calc(var(--q)*46);font-weight:700;color:var(--s21t)}
+.s21rt .htx small{display:block;font-size:calc(var(--q)*33);color:var(--s21s);margin-top:calc(var(--q)*10);line-height:1.5}
+
+.app:has(.s21hd2) .ou-big{display:none}
+.s21r .tt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.s21r .tt b{overflow-wrap:anywhere}
+
+.s21buds{display:flex;direction:ltr;align-items:center;gap:calc(var(--q)*34);padding:calc(var(--q)*28) calc(var(--q)*34);min-height:calc(var(--q)*190)}
+.s21buds .bi{width:calc(var(--q)*130);height:calc(var(--q)*130);flex:none}
+.s21buds .bi svg{width:100%;height:100%}
+.s21buds .vl{width:1px;height:calc(var(--q)*110);background:var(--s21ln);flex:none}
+.s21buds .tt{flex:1;min-width:0;text-align:left;direction:ltr}
+.s21buds .tt b{display:block;font-size:calc(var(--q)*44);font-weight:600;color:var(--s21t)}
+.s21buds .tt small{display:block;font-size:calc(var(--q)*34);color:var(--s21s);direction:rtl;text-align:left}
+.s21r .tt b{font-size:calc(var(--q)*38)}
+.s21r .tg{gap:calc(var(--q)*24)}
+
+.s21buds .s21pill{padding:calc(var(--q)*24) calc(var(--q)*36);font-size:calc(var(--q)*36)}
+.s21buds .tt b{font-size:calc(var(--q)*40);white-space:nowrap}
+
+html[data-theme=dark] .s21more a{color:#8fb0ff}
+
+html.s26 .dock .ai span{font-size:calc(var(--q)*26);text-overflow:clip;overflow:visible}
+html.s26 .s26w.ck .tx{left:0;right:0;align-items:center;text-align:center}
+
+.s21r .tt small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:clip}
+.s21r .tt b,.s21r .tt small,.s21hero .htx small,.s21mh .htx small,.s21mh .htx b,.s21rt .htx small,.s21rt .htx b,.s21acct .t small{unicode-bidi:plaintext}
 </style>
 <script>
 /* ===== dev18 (Astra One 0.4): a real PHONE unboxing (table-top scene): seal → lid → phone → accessories → film → power key ===== */
@@ -10056,7 +10233,7 @@ body:has(.u3) .ou-edge,body:has(.u3) .aod,body:has(.u3) .toast,body:has(.u3) .hu
    const grid=el('div',{class:'p2-cg'},tgl('mute','mic',T('كتم','Mute')),kb,tgl('spk','vol',T('مكبر الصوت','Speaker')),
      tgl('add','plus',T('إضافة مكالمة','Add call'),()=>{toast(T('غير متاح في المحاكي','Not available in the simulator'))}),tgl('hold','pause',T('انتظار','Hold')),tgl('bt','bt','Bluetooth'));
    const endb=el('button',{class:'p2-end','aria-label':T('إنهاء المكالمة','End call'),html:svg('phone'),onclick:()=>endCall()});
-   callEl.append(el('div',{class:'p2-cn'},nm||n),nm?el('div',{class:'p2-cp',dir:'ltr'},n):null,status,avatar(nm,n,112,'big pulse'),grid,padPane,endb);
+   callEl.append(...[el('div',{class:'p2-cn'},nm||n),nm?el('div',{class:'p2-cp',dir:'ltr'},n):null,status,avatar(nm,n,112,'big pulse'),grid,padPane,endb].filter(Boolean));
    callEl.classList.add('on');tr(callEl);hap('click');
    const bad=digits(n).length<3;
    let ring=null;if(!bad){const rg=()=>{try{getAC();tone(425,0,.9,.03)}catch(e){}};rg();ring=setInterval(rg,3000)}
@@ -10222,6 +10399,323 @@ body:has(.u3) .ou-edge,body:has(.u3) .aod,body:has(.u3) .toast,body:has(.u3) .hu
   return{back(){const s=root.querySelector('.c2-sheet');if(s){s.remove();return true}return false}}}
  APPS.cal.b=CalendarApp2;
  DX20.events=()=>{ensure();return S.events};
+})();
+</script>
+<script>
+/* ===== dev21 (Astra One 0.5): S26 Ultra look · new home page · One UI settings pages ===== */
+(()=>{
+ if(window.__EDITION!=='a08')return;
+ const Lg=(a,e)=>(S.lang==='en'?e:a);
+ const tr=n=>{try{trTree(n)}catch(e){}};
+ const hap=k=>{try{DX15.haptic(k)}catch(e){}};
+ const DX21=window.DX21={};
+ document.documentElement.classList.add('s26');
+
+ /* ---------- original artwork ---------- */
+ const SPARK='M12 0C12.9 6.6 17.4 11.1 24 12 17.4 12.9 12.9 17.4 12 24 11.1 17.4 6.6 12.9 0 12 6.6 11.1 11.1 6.6 12 0z';
+ const sparkSvg=(cls,id)=>`<svg class="sp ${cls||''}" viewBox="0 0 48 48"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ee7ff"/><stop offset="1" stop-color="#3b82ff"/></linearGradient></defs><g fill="url(#${id})"><path transform="translate(6 6) scale(1.5)" d="${SPARK}"/><path transform="translate(1 31) scale(.55)" d="${SPARK}"/><path transform="translate(34 2) scale(.5)" d="${SPARK}"/></g></svg>`;
+ const sparkBig=`<svg class="sp" viewBox="0 0 48 48"><defs><radialGradient id="sg21" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#9fd2ff"/><stop offset="1" stop-color="#4f7dff"/></radialGradient></defs><path transform="translate(4 4) scale(1.83)" d="${SPARK}" fill="url(#sg21)"/></svg>`;
+ const SUNCLOUD=`<svg class="ill" viewBox="0 0 150 114"><defs><radialGradient id="su21" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffb12e"/></radialGradient><linearGradient id="cl21" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d9e4fb"/></linearGradient></defs><circle cx="92" cy="40" r="32" fill="url(#su21)"/><path d="M34 100c-14 0-24-9-24-21 0-11 8-20 19-21 3-14 15-23 30-23 15 0 27 9 30 23 11 1 19 9 19 20 0 12-10 22-24 22z" fill="url(#cl21)"/></svg>`;
+ const PIN=`<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.4A2.4 2.4 0 1 1 12 6.6a2.4 2.4 0 0 1 0 4.8z"/></svg>`;
+ const CHEV=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>`;
+ const MIC=c=>`<svg viewBox="0 0 24 24"><rect x="8.6" y="2.6" width="6.8" height="12" rx="3.4" fill="${c}"/><path d="M5.4 11.6a6.6 6.6 0 0 0 13.2 0M12 18.2v3.2" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"/></svg>`;
+ const SRCH=`<svg class="lg" viewBox="0 0 48 48"><defs><linearGradient id="sr21" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset=".55" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f0508c"/></linearGradient></defs><circle cx="21" cy="21" r="13" fill="none" stroke="url(#sr21)" stroke-width="7"/><path d="M31 31l11 11" stroke="url(#sr21)" stroke-width="7" stroke-linecap="round"/></svg>`;
+ const SCAN=`<svg class="ic" viewBox="0 0 48 48"><path d="M8 17V11a3 3 0 0 1 3-3h6M31 8h6a3 3 0 0 1 3 3v6M40 31v6a3 3 0 0 1-3 3h-6M17 40h-6a3 3 0 0 1-3-3v-6" fill="none" stroke="#3b9d6a" stroke-width="4.2" stroke-linecap="round"/><circle cx="24" cy="24" r="7.6" fill="#f0508c"/><circle cx="24" cy="24" r="3.2" fill="#fff"/></svg>`;
+ const FLOWER=`<circle cx="12" cy="12" r="2.6" fill="#ff6a3d"/><g fill="#fff"><ellipse cx="12" cy="6.2" rx="3.2" ry="4.4"/><ellipse cx="12" cy="6.2" rx="3.2" ry="4.4" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.2" rx="3.2" ry="4.4" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.2" rx="3.2" ry="4.4" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.2" rx="3.2" ry="4.4" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="2.4" fill="#ff5a8f"/>`;
+ const BAG=`<path d="M5.6 8.6h12.8l1 11a1.8 1.8 0 0 1-1.8 2H6.4a1.8 1.8 0 0 1-1.8-2z" fill="#fff"/><path d="M8.6 8.6V7.4a3.4 3.4 0 0 1 6.8 0v1.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M9.2 12.2l2.8 5.6 2.8-5.6" fill="none" stroke="#e0457b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const SETG=`<path fill="#fff" d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zm8.2 5.5-1.6-.9a6.9 6.9 0 0 0 0-2.4l1.6-.9a.8.8 0 0 0 .3-1.1l-1.5-2.6a.8.8 0 0 0-1-.3l-1.6.9a7.4 7.4 0 0 0-2.1-1.2l-.2-1.8a.8.8 0 0 0-.8-.7h-3a.8.8 0 0 0-.8.7l-.2 1.8a7.4 7.4 0 0 0-2.1 1.2l-1.6-.9a.8.8 0 0 0-1 .3L3.5 9.8a.8.8 0 0 0 .3 1.1l1.6.9a6.9 6.9 0 0 0 0 2.4l-1.6.9a.8.8 0 0 0-.3 1.1l1.5 2.6c.2.4.7.5 1 .3l1.6-.9a7.4 7.4 0 0 0 2.1 1.2l.2 1.8c0 .4.4.7.8.7h3c.4 0 .8-.3.8-.7l.2-1.8a7.4 7.4 0 0 0 2.1-1.2l1.6.9c.4.2.9.1 1-.3l1.5-2.6a.8.8 0 0 0-.3-1.1z"/><circle cx="12" cy="12" r="1.6" fill="#243258"/>`;
+ /* apply the S26 look to a few launcher icons (same trick the skin uses: the markup replaces the 24x24 path) */
+ function restyleIcons(){
+  try{
+   const sk=DX14&&DX14.SK;if(sk){
+    sk.gal=[Lg('الاستوديو','Studio'),'Studio',['#ff4fa3','#d6208a']];
+    sk.contacts=[Lg('جهات الاتصال','Contacts'),'Contacts',['#ff6b86','#ee2f55']];
+    sk.settings=[Lg('الضبط','Settings'),'Settings',['#41507a','#1d2850']];
+   }
+   const put=(id,art,name,grad)=>{const a=APPS[id];if(!a)return;P['s26_'+id]='"/>'+art+'<path d="';a.i='s26_'+id;if(name)a.n=name;if(grad)a.g=grad};
+   const gx=(a,b)=>`linear-gradient(160deg,${a},${b})`;
+   put('gal',FLOWER,Lg('الاستوديو','Studio'),gx('#ff4fa3','#d6208a'));
+   put('settings',SETG,Lg('الضبط','Settings'),gx('#41507a','#1d2850'));
+   if(APPS.contacts)APPS.contacts.g=gx('#ff6b86','#ee2f55');
+   if(APPS.play){put('play',BAG,Lg('المتجر','Store'),gx('#ff6aa8','#e0386f'))}
+  }catch(e){console.error('s26 icons',e)}
+ }
+ restyleIcons();
+
+ /* ---------- wallpaper (original abstract ribbons, drawn from scratch) ---------- */
+ const WP_SVG="url(\"data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 860' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#9aa6ff' stop-opacity='.95'/><stop offset='1' stop-color='#5b6df0' stop-opacity='.2'/></linearGradient><linearGradient id='b' x1='1' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#7d8bff' stop-opacity='.85'/><stop offset='1' stop-color='#1c2fc4' stop-opacity='0'/></linearGradient></defs><path d='M250 0C270 120 360 190 400 230V0z' fill='url(#a)'/><path d='M0 330C120 300 190 420 260 560S380 800 400 860H0z' fill='#0a1578' opacity='.55'/><path d='M400 250C300 330 250 420 300 560S330 760 260 860H400z' fill='url(#b)'/><path d='M0 120C80 200 90 320 170 420' stroke='#a9b4ff' stroke-opacity='.35' stroke-width='3' fill='none'/></svg>`)+"\")";
+ const WALL21="radial-gradient(90% 55% at 15% 78%,#0b1fa8 0,transparent 70%),"+WP_SVG+" center/cover no-repeat,linear-gradient(170deg,#2f46e0 0%,#1b2fc2 45%,#0e1c8f 100%)";
+ let wallIdx=WALLS.indexOf(WALL21);if(wallIdx<0){WALLS.push(WALL21);wallIdx=WALLS.length-1}
+ DX21.wall=wallIdx;
+
+ /* ---------- navigation bar glyphs ---------- */
+ function navGlyphs(){const g={nRec:'<path d="M6 5v14M12 5v14M18 5v14"/>',nHome:'<rect x="4.4" y="4.4" width="15.2" height="15.2" rx="5"/>',nBack:'<path d="M15.4 4.8 8.2 12l7.2 7.2"/>'};Object.keys(g).forEach(id=>{const b=document.getElementById(id);if(b)b.innerHTML='<svg viewBox="0 0 24 24">'+g[id]+'</svg>'})}
+ navGlyphs();
+ /* ---------- one-time arrangement for the new home ---------- */
+ const SAMF='f:oneui-samsung',TOOLF='f:oneui-tools';
+ function arrange21(){
+  if(S.ou21)return;
+  const have=id=>!!APPS[id];
+  S.dock=['contacts','web','msg','phone'].filter(have);DOCK.splice(0,DOCK.length,...S.dock);
+  const sam=(S.folders||[]).find(f=>f.id===SAMF);
+  const samApps=[...(sam?sam.apps:['notes','health','wallet','sswitch','asst','swatch','vault','find','music']).filter(a=>a!=='play'&&have(a)),...['studio','themes'].filter(have)];
+  const tools=['calc','files','recorder','qr','wclock','tasks'].filter(have);
+  S.folders=[{id:TOOLF,n:Lg('الأدوات','Tools'),apps:tools},{id:SAMF,n:'Samsung',apps:samApps}];
+  S.order=['cal','clock','weather','tube','secure','well','expenses','boost'].filter(have);
+  const keep=new Set([...S.order,...samApps,...tools,...S.dock]);
+  S.hidden=Object.keys(APPS).filter(id=>!keep.has(id)&&!id.startsWith('f:'));
+  S.wall=wallIdx;S.nav='buttons';
+  S.ou21=1;save();
+ }
+ /* one-time fix for builds that already ran arrange21 without Good Lock / Themes in the Samsung folder */
+ function mig21b(){
+  if(S.ou21b)return;
+  if(S.ou21){
+   const sam=(S.folders||[]).find(f=>f.id===SAMF);
+   if(sam){['studio','themes'].forEach(a=>{if(APPS[a]&&!sam.apps.includes(a))sam.apps.push(a)});
+    S.order=(S.order||[]).filter(a=>a!=='studio'&&a!=='themes');
+    S.hidden=(S.hidden||[]).filter(a=>a!=='studio'&&a!=='themes')}
+  }
+  S.ou21b=1;save()}
+ try{arrange21();mig21b()}catch(e){console.error(e)}
+ try{apply()}catch(e){}
+
+ /* ---------- home page 1 ---------- */
+ const days=()=>new Date().toLocaleDateString(Lg('ar-EG','en-US'),{weekday:'long'});
+ const dmon=()=>new Date().toLocaleDateString(Lg('ar-EG','en-US'),{day:'numeric',month:'long'}).replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-1632);
+ const hm=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+ function wxBox(){
+  let x;try{x=wx(S.city||'cairo')}catch(e){x={t:22,n:Lg('القاهرة','Cairo'),cn:Lg('مشمس','Sunny')}}
+  const cn=x.cn==='مشمس'?Lg('مشمس غالباً','Mostly sunny'):x.cn;
+  const lo=x.t-8,hi=x.t+2;
+  const b=el('div',{class:'s26w wx',role:'button',tabindex:0,onclick:()=>openApp('weather')});
+  b.innerHTML=SUNCLOUD+`<div class="tx"><b>${x.t}°</b><span class="cty">${PIN}<span>${x.n}</span></span><span class="cnd">${cn}</span><span class="hl"><span>↓ ${lo}°</span><span>↑ ${hi}°</span></span></div>`;
+  return b}
+ function ckBox(){
+  const b=el('div',{class:'s26w ck',role:'button',tabindex:0,onclick:()=>openApp('clock')});
+  b.innerHTML=`<div class="tx"><span class="d1">${days()}</span><span class="d2">${dmon()}</span><span class="tm">${hm()}</span></div>`;return b}
+ function folderBox(fid){
+  const f=(S.folders||[]).find(x=>x.id===fid);if(!f)return null;
+  const box=el('div',{class:'box'});
+  f.apps.slice(0,6).forEach(a=>{const A=APPS[a];if(!A)return;const i=el('i',{style:`background:${A.g}`,html:svg(A.i)});box.append(i)});
+  const o=el('div',{class:'s26fo',role:'button',tabindex:0,onclick:()=>{try{openFolder(fid)}catch(e){}}},box,el('span',{class:'lb'},f.n));
+  return o}
+ function aiBox(kind){
+  const go=()=>{if(APPS.asst&&APPS.asst.b)openApp('asst');else toast(Lg('مساعد Galaxy AI تجريبي في المحاكاة','Galaxy AI is a preview in this simulation'))};
+  if(kind==='a1'){const b=el('div',{class:'s26a a1',role:'button',tabindex:0,onclick:go});
+   b.innerHTML=sparkSvg('','ga21')+`<div class="tx"><b>Galaxy AI</b><small>${Lg('اكتشف المزيد','Discover more')}${CHEV}</small></div>`;return b}
+  const b=el('div',{class:'s26a a2',role:'button',tabindex:0,onclick:go});
+  b.innerHTML=sparkBig+`<div class="tx"><b>${Lg('مساعد ذكي','Smart assistant')}</b><small>${Lg('اسأل Galaxy AI<br>أو اكتب ما تريد','Ask Galaxy AI<br>or type anything')}</small></div><span class="mic">${MIC('#fff')}</span>`;return b}
+ function appsRow(){
+  const r=el('div',{class:'s26row s26ap'});
+  ['gal','cam','play','settings'].forEach(id=>{if(!APPS[id])return;const A=APPS[id];
+   const n=el('div',{class:'ai',role:'button',tabindex:0,'data-id':id,onclick:()=>openApp(id,n.querySelector('.sq'))},el('div',{class:'sq',style:`background:${A.g}`,html:svg(A.i)}),el('span',{},A.n));r.append(n)});
+  return r}
+ function searchBar(){
+  const b=el('div',{class:'s26sr',role:'button',tabindex:0,onclick:()=>openApp('web')});
+  b.innerHTML=SRCH+`<span class="ph">${Lg('البحث في الويب','Search the web')}</span><span class="ic" style="width:calc(var(--q)*46);height:calc(var(--q)*46);display:block">${MIC('#5b6df0')}</span>${SCAN}`;return b}
+ function fillP0(p0){
+  p0.innerHTML='';
+  p0.append(el('div',{class:'s26row s26w1'},wxBox(),ckBox()));
+  const fr=el('div',{class:'s26row s26fr'});[TOOLF,SAMF].forEach(id=>{const f=folderBox(id);if(f)fr.append(f)});p0.append(fr);
+  p0.append(el('div',{class:'s26row s26ai'},aiBox('a1'),aiBox('a2')));
+  p0.append(appsRow());p0.append(searchBar());
+  tr(p0)}
+ function page0(){
+  const pg=$('#pages'),dots=$('#dots');if(!pg)return;
+  $$('.s26p',pg).forEach(x=>x.remove());
+  const p0=el('div',{class:'pg s26p'});fillP0(p0);pg.prepend(p0);
+  const on=[...dots.children].findIndex(d=>d.classList.contains('on'));
+  [...dots.children].forEach(d=>d.classList.remove('on'));
+  const nd=el('i',{class:'on'});dots.prepend(nd);
+  pg.scrollLeft=0}
+ const _bh=buildHome;
+ buildHome=function(){_bh.apply(this,arguments);try{page0()}catch(e){console.error('s26 home',e)}};
+ /* live clock / weather */
+ setInterval(()=>{try{const c=$('.s26w.ck .tm');if(c)c.textContent=hm();const d1=$('.s26w.ck .d1'),d2=$('.s26w.ck .d2');if(d1){d1.textContent=days();d2.textContent=dmon()}}catch(e){}},10000);
+ document.addEventListener('state',()=>{try{const p=$('.s26p');if(p)fillP0(p)}catch(e){}});
+ try{buildHome()}catch(e){console.error(e)}
+ DX21.fill=()=>{const p=$('.s26p');if(p)fillP0(p)};
+
+ /* ===================== settings (One UI layout) ===================== */
+ const gl=(n,c)=>({
+  wifi:`<path d="M3 9.2a13 13 0 0 1 18 0M6 12.6a8.6 8.6 0 0 1 12 0M9 16a4.2 4.2 0 0 1 6 0" fill="none" stroke="${c}" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="19.2" r="1.7" fill="${c}"/>`,
+  devices:`<rect x="2.6" y="5.4" width="13" height="10.4" rx="1.8" fill="none" stroke="${c}" stroke-width="2"/><rect x="13" y="9.6" width="8.4" height="11" rx="1.8" fill="${c}"/>`,
+  modes:`<circle cx="12" cy="12" r="8.6" fill="none" stroke="${c}" stroke-width="2"/><path d="M8.2 12.4l2.6 2.6 5-5.4" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  sound:`<path d="M4 9.6v4.8h3.4l4.6 3.8V5.8L7.4 9.6z" fill="${c}"/><path d="M15.4 8.6a5 5 0 0 1 0 6.8M17.8 6a8.6 8.6 0 0 1 0 12" fill="none" stroke="${c}" stroke-width="1.9" stroke-linecap="round"/>`,
+  bell:`<path d="M12 3.2a5.6 5.6 0 0 0-5.6 5.6v3.2c0 .9-.4 1.8-1 2.4l-.9.9a.9.9 0 0 0 .6 1.5h13.8a.9.9 0 0 0 .6-1.5l-.9-.9c-.6-.6-1-1.5-1-2.4V8.8A5.6 5.6 0 0 0 12 3.2zM9.8 18.4a2.3 2.3 0 0 0 4.4 0z" fill="${c}"/>`,
+  sun:`<circle cx="12" cy="12" r="4.2" fill="${c}"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="${c}" stroke-width="1.9" stroke-linecap="round"/>`,
+  image:`<rect x="3.6" y="4.6" width="16.8" height="14.8" rx="3.2" fill="none" stroke="${c}" stroke-width="2"/><circle cx="9" cy="10" r="1.7" fill="${c}"/><path d="M4.4 17l5-4.6 3.4 3 3-2.6 4.2 4" fill="none" stroke="${c}" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>`,
+  lock:`<rect x="5.2" y="10.4" width="13.6" height="9.8" rx="2.6" fill="${c}"/><path d="M8.2 10.4V8a3.8 3.8 0 0 1 7.6 0v2.4" fill="none" stroke="${c}" stroke-width="2"/><circle cx="12" cy="15.2" r="1.5" fill="#1f6bf0"/>`,
+  bt:`<path d="M7 7.6l10 8.8-5 4.2V3.4l5 4.2L7 16.4" fill="none" stroke="${c}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>`,
+  nfc:`<rect x="3.4" y="3.4" width="17.2" height="17.2" rx="4.6" fill="${c}"/><path d="M8.2 16V8l7.6 8V8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  plane:`<path d="M21 15.4v-1.8l-8-5V4.6a1.6 1.6 0 0 0-3.2 0v4l-8 5v1.8l8-2.2v4.2l-2 1.5v1.5l3.6-1 3.6 1v-1.5l-2-1.5v-4.2z" fill="${c}"/>`,
+  antenna:`<path d="M12 11.6v9M8 20.6h8" stroke="${c}" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="9.6" r="1.8" fill="${c}"/><path d="M8.2 5.8a5.4 5.4 0 0 0 0 7.6M15.8 5.8a5.4 5.4 0 0 1 0 7.6M5.2 3.2a9.4 9.4 0 0 0 0 12.8M18.8 3.2a9.4 9.4 0 0 1 0 12.8" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>`,
+  bars:`<rect x="4" y="12" width="4.4" height="8" rx="1.2" fill="${c}"/><rect x="10" y="4" width="4.4" height="16" rx="1.2" fill="${c}"/><rect x="16" y="9" width="4.4" height="11" rx="1.2" fill="${c}"/>`,
+  dots:`<circle cx="12" cy="12" r="10" fill="${c}"/><circle cx="7.6" cy="12" r="1.4" fill="#fff"/><circle cx="12" cy="12" r="1.4" fill="#fff"/><circle cx="16.4" cy="12" r="1.4" fill="#fff"/>`,
+  sim:`<path d="M7 3.4h6.4L18 8v11a1.8 1.8 0 0 1-1.8 1.8H7A1.8 1.8 0 0 1 5.2 19V5.2A1.8 1.8 0 0 1 7 3.4z" fill="${c}"/><rect x="8.4" y="11.4" width="7.2" height="6" rx="1.2" fill="#fff"/>`,
+  sim2:`<path d="M5 4h7l4 4v12a1.6 1.6 0 0 1-1.6 1.6H5A1.6 1.6 0 0 1 3.4 20V5.6A1.6 1.6 0 0 1 5 4z" fill="#3b62f0"/><path d="M11 7.4h6l3.6 3.6v9a1.6 1.6 0 0 1-1.6 1.6h-8z" fill="#31b94d"/><text x="6.2" y="17.4" font-size="8" font-weight="700" fill="#fff" font-family="sans-serif">1</text><text x="14" y="19" font-size="8" font-weight="700" fill="#fff" font-family="sans-serif">2</text>`,
+  share:`<path d="M7.6 9.6a5 5 0 0 1 8.4-1.2M16.4 14.4a5 5 0 0 1-8.4 1.2" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"/><path d="M15.6 4.8l.6 3.4-3.4.4M8.4 19.2l-.6-3.4 3.4-.4" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`,
+  desk:`<rect x="3.6" y="4.6" width="16.8" height="11.2" rx="2" fill="none" stroke="${c}" stroke-width="2"/><path d="M9 20h6M12 16v4" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`,
+  cast:`<path d="M5.2 12a6.8 6.8 0 0 1 11.6-4.8M18.8 12a6.8 6.8 0 0 1-11.6 4.8" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"/><path d="M10.4 9.4v5.2l4.4-2.6z" fill="${c}"/>`,
+  screens:`<rect x="3.4" y="5" width="17.2" height="11.4" rx="2" fill="none" stroke="${c}" stroke-width="2"/><path d="M8.6 20h6.8M12 16.4V20" stroke="${c}" stroke-width="2" stroke-linecap="round"/><path d="M10.6 8.2v5l4-2.5z" fill="${c}"/>`,
+  printer:`<path d="M7 8V3.8h10V8" fill="none" stroke="${c}" stroke-width="1.9" stroke-linejoin="round"/><rect x="3.6" y="8" width="16.8" height="8.4" rx="2.2" fill="${c}"/><rect x="7" y="13.6" width="10" height="6.6" rx="1" fill="#fff" stroke="${c}" stroke-width="1.6"/>`,
+  bed:`<path d="M4 18V7.5M4 14.2h16V18M20 14.2v-3a2.6 2.6 0 0 0-2.6-2.6H11v5.6" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.6" cy="11.4" r="1.8" fill="${c}"/><path d="M18.4 3.6a3.2 3.2 0 1 0 2.4 4.8 3 3 0 0 1-2.4-4.8z" fill="${c}"/>`,
+  car:`<path d="M5 15V11.6l1.5-4a2 2 0 0 1 1.9-1.4h7.2a2 2 0 0 1 1.9 1.4l1.5 4V15" fill="none" stroke="${c}" stroke-width="1.9" stroke-linejoin="round"/><rect x="3.6" y="11.4" width="16.8" height="5.6" rx="1.8" fill="${c}"/><circle cx="8" cy="14.2" r="1.1" fill="#4b8bf5"/><circle cx="16" cy="14.2" r="1.1" fill="#4b8bf5"/><path d="M6.4 17v2.2M17.6 17v2.2" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`,
+  work:`<rect x="3.6" y="8" width="16.8" height="11.6" rx="2.4" fill="${c}"/><path d="M9 8V6.4A1.4 1.4 0 0 1 10.4 5h3.2A1.4 1.4 0 0 1 15 6.4V8" fill="none" stroke="${c}" stroke-width="1.9"/><path d="M3.6 13h16.8" stroke="#ff9a1f" stroke-width="1.6"/>`,
+  run:`<circle cx="14.6" cy="4.8" r="2" fill="${c}"/><path d="M9.4 21l2.8-5.2-2.8-2.6 2-4.6 3.8 1.6 2.4 3.4M9.8 9.6l-3.4 2.4M12.2 15.8l4.6 1.6 1.4 3.2" fill="none" stroke="${c}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>`,
+  person:`<circle cx="12" cy="8.1" r="4" fill="${c}"/><path fill="${c}" d="M4.1 20.3c0-4.1 3.5-6.7 7.9-6.7s7.9 2.6 7.9 6.7c0 .5-.4.9-.9.9H5c-.5 0-.9-.4-.9-.9z"/>`,
+  check:`<path d="M5.6 12.6l4.4 4.4 8.6-9.4" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
+  search:`<circle cx="10.6" cy="10.6" r="6.4" fill="none" stroke="${c}" stroke-width="2.2"/><path d="M15.4 15.4l5 5" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>`,
+  back:`<path d="M15 4.8 7.8 12l7.2 7.2" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+  kebab:`<circle cx="12" cy="5" r="1.9" fill="${c}"/><circle cx="12" cy="12" r="1.9" fill="${c}"/><circle cx="12" cy="19" r="1.9" fill="${c}"/>`,
+  plus:`<path d="M12 4.6v14.8M4.6 12h14.8" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`
+ })[n];
+ const sv=(b)=>`<svg viewBox="0 0 24 24">${b}</svg>`;
+ const rowEl=o=>{
+  const r=el('div',{class:'s21r',role:'button',tabindex:0,onclick:o.fn||null});
+  r.append(el('span',{class:'ic'+(o.plain?' plain':'')+(o.sq?' sq':''),style:o.bg?`background:${o.bg}`:'',html:sv(o.g)}));
+  const tt=el('div',{class:'tt'},el('b',{},o.t));if(o.s!=null)tt.append(el('small',{class:o.ac?'ac':''},o.s));r.append(tt);
+  if(o.tog){const sw=el('span',{class:'s21sw'+(o.tog.on?' on':''),role:'switch','aria-checked':String(!!o.tog.on)});
+   sw.addEventListener('click',e=>{e.stopPropagation();hap('tick');o.tog.fn(!o.tog.on)});r.append(el('div',{class:'tg'},el('i',{class:'vl'}),sw))}
+  if(o.btn)r.append(el('button',{class:'s21pill',onclick:e=>{e.stopPropagation();o.btn[1]()}},o.btn[0]));
+  if(o.kebab)r.append(el('button',{class:'kb','aria-label':'more',html:sv(gl('kebab','currentColor')),onclick:e=>{e.stopPropagation();o.kebab()}}));
+  return r};
+ const gEl=(...rows)=>el('div',{class:'s21g'},rows.filter(Boolean));
+ const mark=()=>el('i',{class:'set21mark'});
+ const hd2=(title,pop,opts)=>{
+  opts=opts||{};const h=el('div',{class:'s21hd2'},
+   el('button',{class:'ib','aria-label':Lg('رجوع','Back'),html:sv(gl('back','currentColor')),onclick:()=>pop()}),el('h1',{},title));
+  h.append(el('button',{class:'ib','aria-label':Lg('بحث','Search'),html:sv(gl('search','currentColor')),onclick:()=>toast(Lg('البحث داخل هذه الصفحة غير مفعّل في المحاكاة','Search inside this page is not enabled in the simulation'))}));
+  if(opts.kebab)h.append(el('button',{class:'ib','aria-label':'more',html:sv(gl('kebab','currentColor')),onclick:()=>toast(Lg('لا توجد خيارات إضافية','No more options'))}));
+  return h};
+ const more=(title,links)=>{const m=el('div',{class:'s21more'},el('h4',{},title));links.forEach(([t,f])=>m.append(el('a',{role:'button',tabindex:0,onclick:f},t)));return m};
+ const soon=()=>toast(Lg('غير متاح في المحاكاة','Not available in the simulation'));
+ const dot=' • ';
+ const BLUE='#2f6cf6';
+
+ /* ---- illustrations (drawn from scratch) ---- */
+ const ILL_DEV=`<svg class="ilw" viewBox="0 0 340 214"><defs><linearGradient id="pd1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c8dff"/><stop offset="1" stop-color="#1d4fd6"/></linearGradient><linearGradient id="pd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6ff"/><stop offset="1" stop-color="#b9c2de"/></linearGradient></defs>
+  <rect x="20" y="8" width="104" height="206" rx="16" fill="#1a2349"/><rect x="25" y="13" width="94" height="196" rx="12" fill="url(#pd1)"/><path d="M25 150c26-30 54-10 94-50v109H25z" fill="#fff" opacity=".18"/><circle cx="72" cy="22" r="3" fill="#0b1230"/>
+  <circle cx="176" cy="132" r="42" fill="#16204a"/><circle cx="176" cy="132" r="35" fill="#0b1230"/><path d="M168 86l-4-30h24l-4 30zM168 178l-4 30h24l-4-30z" fill="#26346b"/><circle cx="176" cy="132" r="26" fill="none" stroke="#3b5ad6" stroke-width="2" opacity=".6"/>
+  <g transform="translate(230 130)"><ellipse cx="14" cy="48" rx="14" ry="30" fill="url(#pd2)"/><rect x="8" y="64" width="11" height="32" rx="5" fill="url(#pd2)"/><ellipse cx="62" cy="52" rx="14" ry="30" fill="url(#pd2)" transform="rotate(8 62 52)"/><rect x="55" y="66" width="11" height="32" rx="5" fill="url(#pd2)" transform="rotate(8 62 52)"/></g></svg>`;
+ const ILL_BUDS=`<svg viewBox="0 0 120 90"><defs><linearGradient id="bd1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f3fa"/><stop offset="1" stop-color="#a5aec8"/></linearGradient></defs><g><ellipse cx="38" cy="30" rx="22" ry="24" fill="url(#bd1)"/><rect x="30" y="46" width="14" height="38" rx="7" fill="url(#bd1)"/><ellipse cx="86" cy="34" rx="22" ry="24" fill="url(#bd1)" transform="rotate(8 86 34)"/><rect x="79" y="50" width="14" height="36" rx="7" fill="url(#bd1)" transform="rotate(8 86 34)"/></g></svg>`;
+ const ILL_MODES=`<svg class="mi" viewBox="0 0 340 200"><defs><linearGradient id="m1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b57dff"/><stop offset="1" stop-color="#6d3fe8"/></linearGradient><linearGradient id="m2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5bb4ff"/><stop offset="1" stop-color="#2f7cf0"/></linearGradient><linearGradient id="m3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a97bff"/><stop offset="1" stop-color="#7b3fe0"/></linearGradient></defs>
+  <circle cx="82" cy="92" r="72" fill="url(#m1)"/><g transform="translate(40 52) scale(3.4)">${gl('bed','#fff')}</g>
+  <circle cx="176" cy="52" r="48" fill="url(#m2)"/><g transform="translate(144 20) scale(2.7)">${gl('car','#fff')}</g>
+  <circle cx="270" cy="96" r="56" fill="url(#m3)"/><g transform="translate(236 62) scale(2.8)">${gl('person','#fff')}</g><rect x="244" y="104" width="52" height="30" rx="5" fill="#fff" opacity=".92"/>
+  <circle cx="176" cy="142" r="30" fill="#fff"/><circle cx="176" cy="142" r="22" fill="#2f6cf6"/><g transform="translate(160 126) scale(1.35)">${gl('check','#fff')}</g></svg>`;
+ const ILL_ROUT=`<svg viewBox="0 0 120 120"><rect x="38" y="8" width="44" height="40" rx="12" fill="#6f7cf8"/><rect x="8" y="64" width="40" height="40" rx="12" fill="#9a7df0"/><path d="M60 48v10M60 58H28v6" fill="none" stroke="#6f7cf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="84" r="24" fill="#2f6cf6"/><path d="M79 74v20l17-10z" fill="#fff"/></svg>`;
+
+ /* ---- root page ---- */
+ const TITLES=/^(الاتصالات|Connections)$/;
+ function root21(sc,push,tries){
+  const body=$('.ou-sbody',sc);
+  if(!body){if((tries||0)<12)setTimeout(()=>root21(sc,push,(tries||0)+1),40);return}
+  const g=$$('.grp',body);
+  if(!sc.__hubwait&&!$('.ou17-rootrow',body)&&(tries||0)<4){sc.__hubwait=1;setTimeout(()=>{sc.__hubwait=0;root21(sc,push,(tries||0)+1)},60);return}
+  const hub=g.find(x=>x.classList.contains('ou17-rootrow'));
+  const main=g.find(x=>x!==hub&&$$('.row',x).some(r=>/الاتصالات|Connections/.test(r.textContent)));
+  const rows0=main?$$('.row',main):[];
+  const left=rows0.filter((r,i)=>i>=5&&!/الشاشة المقفلة|Lock screen/i.test(r.textContent));
+  const rest=g.filter(x=>x!==hub&&x!==main);
+  const hd=el('div',{class:'s21hd'},el('h1',{},Lg('الإعدادات','Settings')),el('button',{class:'ib','aria-label':Lg('بحث','Search'),html:sv(gl('search','currentColor'))}));
+  const sbox=el('div',{class:'s21sbox',style:'display:none'},el('input',{placeholder:Lg('بحث في الإعدادات','Search settings'),'aria-label':Lg('بحث في الإعدادات','Search settings')}));
+  const acct=el('div',{class:'s21acct',role:'button',tabindex:0,onclick:()=>openApp('prof')},el('div',{class:'av',html:sv(gl('person','#fff'))}),
+   el('div',{class:'t'},el('b',{dir:'auto'},'Samsung account'),el('small',{dir:'auto'},Lg('تسجيل الدخول لمزامنة تطبيقاتك وبياناتك عبر أجهزة Galaxy.','Sign in to sync your apps and data across Galaxy devices.'))));
+  const R=(g,bg,t,s,fn)=>rowEl({g:gl(g,'#fff'),bg,t,s,fn});
+  const G1=gEl(R('wifi',BLUE,Lg('الاتصالات','Connections'),['Wi-Fi',Lg('البلوتوث','Bluetooth'),Lg('إدارة SIM','SIM manager')].join(dot),()=>push('conn')),
+   R('devices','#1f7cf3',Lg('الأجهزة المتصلة','Connected devices'),['Quick Share','Samsung DeX',Lg('السيارة','Car')].join(dot),()=>push('cdev')));
+  const G2=gEl(R('modes','#5b5bf0',Lg('الأوضاع والروتينات','Modes and Routines'),[Lg('الأوضاع','Modes'),Lg('الروتينات','Routines')].join(dot),()=>push('modes')),
+   R('sound','#7b61f5',Lg('الأصوات والاهتزاز','Sounds and vibration'),[Lg('وضع الصوت','Sound mode'),Lg('نغمة الرنين','Ringtone'),Lg('مستوى الصوت','Volume')].join(dot),()=>push('sound')),
+   R('bell','#ff6a13',Lg('الإشعارات','Notifications'),[Lg('شريط الحالة','Status bar'),Lg('عدم الإزعاج','Do not disturb')].join(dot),()=>push('notif')));
+  const G3=gEl(R('sun','#7ed321',Lg('الشاشة','Display'),[Lg('السطوع','Brightness'),Lg('درع راحة العين','Eye comfort shield'),Lg('سلاسة الحركة','Motion smoothness')].join(dot),()=>push('display')),
+   R('image','#f0508c',Lg('الخلفية والنمط','Wallpaper and style'),[Lg('الخلفيات','Wallpapers'),Lg('لوحة الألوان','Color palette')].join(dot),()=>push('wall')),
+   R('lock','#1f6bf0',Lg('شاشة القفل و AOD','Lock screen and AOD'),[Lg('نوع قفل الشاشة','Lock screen type'),'Always On Display'].join(dot),()=>push('lockset')));
+  const extra=[];if(left.length){const gg=el('div',{class:'grp'});left.forEach(r=>gg.append(r));extra.push(gg)}
+  rest.forEach(x=>extra.push(x));
+  const none=el('div',{style:'display:none;text-align:center;padding:20px;opacity:.6'},Lg('ما لقيناش نتائج','No results'));
+  sc.innerHTML='';sc.append(mark(),hd,sbox,acct,...(hub?[hub]:[]),G1,G2,G3,...extra,none);
+  const inp=$('input',sbox);
+  hd.lastChild.onclick=()=>{const on=sbox.style.display==='none';sbox.style.display=on?'flex':'none';if(on)inp.focus();else{inp.value='';inp.dispatchEvent(new Event('input'))}};
+  inp.addEventListener('input',()=>{const v=inp.value.trim().toLowerCase();let n=0;
+   $$('.s21r,.row',sc).forEach(r=>{const hit=!v||r.textContent.toLowerCase().includes(v);r.style.display=hit?'':'none';if(hit&&v)n++});
+   $$('.s21g,.grp',sc).forEach(x=>{x.style.display=$$('.s21r,.row',x).some(r=>r.style.display!=='none')?'':'none'});
+   acct.style.display=v?'none':'';none.style.display=v&&!n?'block':'none'});
+  tr(sc)}
+
+ /* ---- connections ---- */
+ const NETS=['Home_5G','WE_FiberNet','Office-WiFi','Guest'];
+ function conn21(sc,push,render,pop){
+  sc.innerHTML='';
+  const btOn=!!S.bt,nfc=S.nfc!==false;
+  const A=(g,t,s,fn,tog,ac)=>rowEl({g,plain:1,t,s,fn,tog,ac});
+  sc.append(mark(),hd2(Lg('الاتصالات','Connections'),pop),
+   gEl(A(gl('wifi',BLUE),'Wi-Fi',S.wifi?(S.net||'Home_5G'):Lg('إيقاف','Off'),()=>push('wifi21'),{on:!!S.wifi,fn:v=>set('wifi',v,false)},!!S.wifi),
+    A(gl('bt',BLUE),Lg('البلوتوث','Bluetooth'),btOn?Lg('متصل بجهاز Galaxy Buds3','Connected to Galaxy Buds3'):Lg('إيقاف','Off'),()=>set('bt',!btOn,false),{on:btOn,fn:v=>set('bt',v,false)},btOn),
+    A(gl('nfc',BLUE),Lg('NFC والاتصال بدون لمس','NFC and contactless payments'),nfc?Lg('مفعل','On'):Lg('إيقاف','Off'),()=>set('nfc',!nfc,false),{on:nfc,fn:v=>set('nfc',v,false)},nfc)),
+   gEl(A(gl('plane','#757b8a'),Lg('وضع الطيران','Airplane mode'),S.air?Lg('تشغيل','On'):Lg('إيقاف','Off'),()=>set('air',!S.air,false),{on:!!S.air,fn:v=>set('air',v,false)})),
+   gEl(A(gl('antenna','#31b94d'),Lg('شبكات الهاتف المحمول','Mobile networks'),null,soon),A(gl('bars',BLUE),Lg('استخدام البيانات','Data usage'),null,soon),A(gl('dots','#3b62f0'),Lg('المزيد من إعدادات الاتصال','More connection settings'),null,soon)),
+   gEl(A(gl('sim',BLUE),Lg('مدير SIM','SIM manager'),null,soon),A(gl('sim2','#3b62f0'),Lg('إدارة بطاقات SIM','SIM card manager'),null,soon)),
+   more(Lg('هل تبحث عن شيء آخر؟','Looking for something else?'),[[Lg('مشاركة الإنترنت','Internet sharing'),soon],[Lg('الهاتف المحمول','Mobile hotspot'),soon],[Lg('إعدادات الشبكة','Network settings'),soon]]));
+  tr(sc)}
+ function wifi21(sc,push,render,pop){
+  sc.innerHTML='';
+  const A=(t,s,fn,ac)=>rowEl({g:gl('wifi',BLUE),plain:1,t,s,fn,ac});
+  sc.append(mark(),hd2('Wi-Fi',pop),gEl(rowEl({g:gl('wifi',BLUE),plain:1,t:'Wi-Fi',s:S.wifi?Lg('مفعل','On'):Lg('إيقاف','Off'),tog:{on:!!S.wifi,fn:v=>set('wifi',v,false)}})));
+  if(S.wifi){sc.append(el('div',{class:'s21sec'},Lg('الشبكات المتاحة','Available networks')));
+   sc.append(gEl(...NETS.map((n,i)=>A(n,n===S.net?Lg('متصل','Connected'):Lg('محمية','Secured'),()=>{set('net',n,false);toast(Lg('تم الاتصال بـ ','Connected to ')+n)},n===S.net))))}
+  tr(sc)}
+
+ /* ---- connected devices ---- */
+ function cdev21(sc,push,render,pop){
+  sc.innerHTML='';
+  const hero=el('div',{class:'s21hero'},el('span',{class:'ck',html:sv(gl('check','#fff'))}),el('div',{class:'htx'},el('b',{},DEV.name.replace('Samsung ','')),el('small',{},Lg('تم الاتصال بهذا الجهاز','Connected to this device'))));
+  hero.insertAdjacentHTML('beforeend',ILL_DEV);
+  const C=(g,bg,t,s,fn,btn)=>rowEl({g:gl(g,'#fff'),bg,t,s,fn,btn});
+  const buds=el('div',{class:'s21buds'},el('div',{class:'bi',html:ILL_BUDS}),el('i',{class:'vl'}),el('div',{class:'tt'},el('b',{},'Galaxy Buds3'),el('small',{},Lg('متصل','Connected'))),el('button',{class:'s21pill',onclick:soon},Lg('إعدادات','Settings')));
+  sc.append(mark(),hd2(Lg('الأجهزة المتصلة','Connected devices'),pop,{kebab:1}),hero,
+   gEl(C('share','#2f6cf6','Quick Share',Lg('مشاركة الملفات بسرعة مع الأجهزة القريبة','Quickly share files with nearby devices'),()=>push('qshare')),
+    C('desk','#1f6bf0','Samsung DeX',Lg('استخدام هاتفك مثل الكمبيوتر','Use your phone like a computer'),soon),
+    C('cast','#5b5bf0','Smart View',Lg('عرض شاشة هاتفك على شاشة أخرى','Show your phone screen on another display'),soon)),
+   gEl(buds),
+   gEl(C('screens','#6a5af0',Lg('الشاشات الأخرى','Other screens'),Lg('اتصال بالشاشات والأجهزة المجاورة','Connect to nearby screens and devices'),soon),
+    C('printer','#16a9bd',Lg('الطباعة','Printing'),Lg('إدارة طابعاتك اللاسلكية','Manage your wireless printers'),soon)),
+   more(Lg('هل تبحث عن شيء آخر؟','Looking for something else?'),[[Lg('إعدادات البلوتوث','Bluetooth settings'),()=>push('conn')],[Lg('إعدادات Wi-Fi','Wi-Fi settings'),()=>push('wifi21')],[Lg('مشاركة البيانات','Data sharing'),soon]]));
+  tr(sc)}
+
+ /* ---- modes and routines ---- */
+ function modes21(sc,push,render,pop){
+  sc.innerHTML='';
+  const MODES=[['sleep','bed',['#b57dff','#6d3fe8'],Lg('النوم','Sleep'),Lg('استخدام الوضع تلقائيًا عند النوم','Use the mode automatically at bedtime')],
+   ['drive','car',['#5bb4ff','#2f7cf0'],Lg('القيادة','Driving'),Lg('تحسين تجربتك أثناء القيادة','Improve your experience while driving')],
+   ['work','work',['#ffb23d','#f97316'],Lg('العمل','Work'),Lg('التركيز على العمل','Focus on work')],
+   ['sport','run',['#5fd36b','#27a53a'],Lg('الرياضة','Exercise'),Lg('الاستعداد للتمارين الرياضية','Get ready to exercise')]];
+  const rows=MODES.map(([k,g,c,t,s])=>{const on=S.mode===k;const r=rowEl({g:gl(g,'#fff'),bg:`linear-gradient(150deg,${c[0]},${c[1]})`,t,s:on?Lg('مفعّل','On'):s,ac:on,kebab:()=>toast(Lg('تعديل الوضع غير متاح في المحاكاة','Editing modes is not available in the simulation')),fn:()=>{set('mode',on?'none':k,true);toast(on?Lg('تم إيقاف وضع ','Turned off ')+t:Lg('تم تفعيل وضع ','Turned on ')+t);render()}});if(on)r.classList.add('act');return r});
+  const hero=el('div',{class:'s21mh'},el('div',{class:'htx'},el('b',{},Lg('الأوضاع','Modes')),el('small',{},Lg('اختر وضعًا يناسب ما تفعله، مثل النوم أو القيادة.','Choose a mode that suits what you are doing, like sleeping or driving.'))));
+  hero.insertAdjacentHTML('beforeend',ILL_MODES);
+  const rt=el('div',{class:'s21g'},el('div',{class:'s21rt'},el('div',{class:'im',html:ILL_ROUT}),el('div',{class:'htx'},el('b',{},Lg('الروتينات','Routines')),el('small',{},Lg('أتمتة المهام والأنشطة بناءً على المواقف المختلفة.','Automate tasks and activities based on different situations.')))));
+  sc.append(mark(),hd2(Lg('الأوضاع والروتينات','Modes and Routines'),pop,{kebab:1}),hero,
+   el('div',{class:'s21sec'},Lg('أوضاعك','Your modes')),gEl(...rows),
+   el('button',{class:'s21btn',html:sv(gl('plus','currentColor'))+'<span>'+Lg('إضافة وضع','Add mode')+'</span>',onclick:()=>toast(Lg('إضافة أوضاع جديدة غير متاحة في المحاكاة','Adding new modes is not available in the simulation'))}),
+   el('div',{class:'s21sec'},Lg('الروتينات','Routines')),rt,
+   el('button',{class:'s21btn',html:sv(gl('plus','currentColor'))+'<span>'+Lg('إضافة روتين','Add routine')+'</span>',onclick:()=>push('routines')}));
+  tr(sc)}
+
+ DX21.notes=()=>[
+  ['sparkle',Lg('الهاتف بقى S26 Ultra','Now a Galaxy S26 Ultra'),Lg('شاشة 6.9 بوصة بثقب كاميرا وإطار تيتانيوم ومواصفات جديدة في «حول الهاتف».','A 6.9-inch display with a punch hole, titanium frame and new specs in About phone.')],
+  ['gal',Lg('شاشة رئيسية جديدة','New home screen'),Lg('ويدجت طقس وساعة، مجلدات، مساعد ذكي، شريط بحث ودوك بأسماء.','Weather and clock widgets, folders, assistant cards, a search bar and a labeled dock.')],
+  ['settings',Lg('إعدادات بتصميم جديد','Redesigned Settings'),Lg('صفحة رئيسية بمجموعات ملونة، وصفحات الاتصالات والأجهزة المتصلة والأوضاع والروتينات.','A grouped home page plus Connections, Connected devices, and Modes and Routines.')]];
+ window.SETT=window.SETT||{};
+ SETT.cdev='الأجهزة المتصلة';SETT.modes='الأوضاع والروتينات';SETT.wifi21='Wi-Fi';
+ const PAGES={conn:conn21,wifi21:wifi21,cdev:cdev21,modes:modes21};
+ const BLUEP={conn:1,wifi21:1,cdev:1,modes:1};
+ window.SETX.push((p,sc,render,push,pop)=>{
+  if(p==='root'){setTimeout(()=>root21(sc,push,0),130);return}
+  if(PAGES[p])PAGES[p](sc,push,render,pop);else sc.append(mark());
+  setTimeout(()=>{const app=sc.closest('.app');if(app)app.classList.toggle('blue21',!!BLUEP[p])},0)});
+ /* the rows "connected devices" / "modes" are reachable from the quick panel too */
+ DX21.push=(p)=>{try{openApp('settings')}catch(e){}};
 })();
 </script>
 <script>
