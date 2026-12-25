@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="light dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Astra One"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Astra One</title><script>window.APP_VER="0.5";window.APP_NAME="Astra One"</script></head><body>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="light dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Astra One"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Astra One</title><script>window.APP_VER="0.6";window.APP_NAME="Astra One"</script></head><body>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Cairo:wght@400;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Cairo:wght@400;600&display=swap"></noscript>
@@ -930,7 +930,7 @@ function SettingsApp(root){
           window.__ss=setInterval(()=>{v+=4;bar.firstChild.style.width=v+'%';lab.textContent=v>=100?'تم النقل':items[Math.min(3,Math.floor(v/25))]+' ... '+v+'%';if(v>=100){clearInterval(window.__ss);toast('اكتمل نقل البيانات')}},120)}},'ابدأ النقل'));
       }
       if(p==='about'){
-        sc.append(grp(...[['اسم الجهاز','محاكي One UI'],['إصدار One UI',(window.OSVER?OSVER():'8.5')+' (محاكاة)'],['نوع التطبيق','تطبيق ويب'],['المنطقة الزمنية','القاهرة (UTC+3)'],['الحالة','جاهز']].map(([a,b])=>row(null,'',a,null,null,el('span',{class:'rv'},b)))));
+        sc.append(grp(...[['اسم الجهاز','محاكي One UI'],['إصدار One UI',(window.OSVER?OSVER():'8.5')+' (محاكاة)'],['نوع التطبيق','تطبيق ويب'],['المنطقة الزمنية',(S.lang==='en'?'Cairo':'القاهرة')+' (UTC'+(-new Date().getTimezoneOffset()>=0?'+':'-')+Math.abs(new Date().getTimezoneOffset()/60)+')'],['الحالة','جاهز']].map(([a,b])=>row(null,'',a,null,null,el('span',{class:'rv'},b)))));
       }
     }
     if(p!=='root'&&window.SETX)SETX.forEach(f=>f(p,sc,render,push,pop));
@@ -9198,7 +9198,7 @@ html.ou-nav .app>.scroll{animation:ouPage .34s cubic-bezier(.2,.8,.2,1) backward
   ['music',T('Now Bar','Now Bar'),T('كبسولة حيّة على شاشة القفل وفي شريط الحالة للموسيقى والشحن (بعد تحديث One UI 9.0).','A live capsule on the lock screen and status bar for music and charging (after the One UI 9.0 update).')],
   ['phone',T('اسحب الصف','Swipe rows'),T('في جهات الاتصال والرسائل: يمين اتصال، شمال رسالة أو كتم.','In Contacts and Messages: swipe right to call, left to message or mute.')],
   ['check',T('لمسات وحركات','Touches and motion'),T('ضغطة أنعم على الأيقونات والصفوف، وانتقال أسلس بين الصفحات.','Softer press feedback and smoother page transitions.')]];
- const NOTES=()=>(window.DX21&&DX21.notes&&parseFloat(VER())>=0.5)?DX21.notes():(window.DX19&&DX19.notes&&parseFloat(VER())>=0.4)?DX19.notes():(window.DX17&&DX17.notes&&VER()!=='0.2')?DX17.notes():NOTES16();
+ const NOTES=()=>(window.DX22&&DX22.notes&&parseFloat(VER())>=0.6)?DX22.notes():(window.DX21&&DX21.notes&&parseFloat(VER())>=0.5)?DX21.notes():(window.DX19&&DX19.notes&&parseFloat(VER())>=0.4)?DX19.notes():(window.DX17&&DX17.notes&&VER()!=='0.2')?DX17.notes():NOTES16();
  function whatsNew(){
   if(S.ou16ver===VER())return;
   const fresh=!(S.unboxed&&S.setupDone); /* a brand-new user does not need a changelog */
@@ -9925,6 +9925,126 @@ html.s26 .s26w.ck .tx{left:0;right:0;align-items:center;text-align:center}
 
 .s21r .tt small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:clip}
 .s21r .tt b,.s21r .tt small,.s21hero .htx small,.s21mh .htx small,.s21mh .htx b,.s21rt .htx small,.s21rt .htx b,.s21acct .t small{unicode-bidi:plaintext}
+/* ===== dev22 (Astra One 0.6): richer graphics · base settings pages in the new look · page-2 widgets ===== */
+
+/* ---- icons: depth, light and press feedback ---- */
+html.s26 .ai .sq{position:relative;box-shadow:0 2px 6px #0000004a,0 10px 18px -8px #00000066,inset 0 1px 0 #ffffff70,inset 0 -3px 6px #0000001c;transition:transform .22s cubic-bezier(.2,1.5,.4,1)}
+html.s26 .ai .sq::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(166deg,#ffffff52 0,#ffffff14 36%,#ffffff00 52%),radial-gradient(120% 70% at 50% 125%,#00000024,transparent 62%)}
+html.s26 .ai:active .sq{transform:scale(.9);transition-duration:.08s}
+html.s26 .s26fo .box i::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(166deg,#ffffff4a 0,#ffffff00 50%)}
+
+/* ---- home widgets: glass sheen and inner light ---- */
+html.s26 .s26w{box-shadow:0 calc(var(--q)*14) calc(var(--q)*40) #0b1a6a52,inset 0 1px 0 #ffffff59,inset 0 0 0 1px #ffffff1a}
+html.s26 .s26w.wx::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(85% 60% at 10% -5%,#ffffff48,#ffffff00 62%),radial-gradient(40% 40% at 95% 8%,#9ad0ff55,#9ad0ff00 70%)}
+html.s26 .s26w.ck::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 55% at 90% -8%,#6f8cff44,#6f8cff00 65%)}
+html.s26 .s26w.ck .tm{text-shadow:0 calc(var(--q)*6) calc(var(--q)*26) #6f8cff88}
+html.s26 .s26fo .box{box-shadow:inset 0 1px 0 #ffffff60,0 calc(var(--q)*10) calc(var(--q)*26) #0a14605c}
+html.s26 .s26a{box-shadow:inset 0 1px 0 #ffffff40,0 calc(var(--q)*10) calc(var(--q)*26) #0a14604a}
+html.s26 .s26a.a1::before{content:"";position:absolute;left:-8%;top:8%;width:58%;height:96%;pointer-events:none;background:radial-gradient(closest-side,#4d9bff66,#4d9bff00)}
+html.s26 .s26a.a2::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 90% at 8% 30%,#9fd2ff55,#9fd2ff00 70%)}
+html.s26 .s26sr{box-shadow:inset 0 1px 0 #ffffffb0,0 calc(var(--q)*10) calc(var(--q)*26) #0a145c42}
+
+/* ---- slow drifting light over the wallpaper ---- */
+html.s26 .home::before{content:"";position:absolute;inset:-18%;pointer-events:none;z-index:0;background:radial-gradient(38% 26% at 28% 18%,#ffffff26,#ffffff00 70%),radial-gradient(34% 26% at 76% 62%,#8aa2ff2e,#8aa2ff00 70%);animation:s22drift 24s ease-in-out infinite alternate}
+html.s26 .home>#pages,html.s26 .home>#dots,html.s26 .home>#dock{position:relative;z-index:1}
+@keyframes s22drift{from{transform:translate3d(-4%,-2%,0) scale(1)}to{transform:translate3d(6%,5%,0) scale(1.1)}}
+@media (prefers-reduced-motion:reduce){html.s26 .home::before{animation:none}}
+html.s22still .home::before{animation:none}
+
+/* ---- notification panel: glass ---- */
+html.s26 #panel{background:linear-gradient(180deg,#eef1fcee,#e3e8faea)!important;-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5)}
+html[data-theme=dark].s26 #panel{background:linear-gradient(180deg,#10121eee,#0a0b14ee)!important}
+html.s26 #panel .qt .q:not(.on) .c{background:#ffffffc7;box-shadow:0 2px 8px #1a266a26,inset 0 1px 0 #fff}
+html.s26 #panel .qt .q.on .c{background:linear-gradient(160deg,#63a9ff,#3b6df0);box-shadow:0 6px 16px #3b6df066,inset 0 1px 0 #ffffff66}
+html[data-theme=dark].s26 #panel .qt .q:not(.on) .c{background:#2a2e44;box-shadow:inset 0 1px 0 #ffffff14}
+
+/* ---- settings: icon gloss ---- */
+.app:has(.set21mark) .row .ri,.s21r .ic:not(.plain){position:relative;box-shadow:0 2px 6px #0000002e,inset 0 1px 0 #ffffff5c}
+.app:has(.set21mark) .row .ri::after,.s21r .ic:not(.plain)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,#ffffff40,#ffffff00 56%)}
+
+/* ---- base switches, sliders and segmented buttons in the new look (pages not rebuilt one by one) ---- */
+.app:has(.set21mark) .sw{width:calc(var(--q)*104);height:calc(var(--q)*60);border-radius:calc(var(--q)*30);background:#8b90a0;position:relative;flex:none;transition:background .2s}
+.app:has(.set21mark) .sw::before{content:none}
+.app:has(.set21mark) .sw::after{content:"";position:absolute;top:calc(var(--q)*6);left:calc(var(--q)*6);right:auto;width:calc(var(--q)*48);height:calc(var(--q)*48);border-radius:50%;background:#fff;box-shadow:0 1px 4px #0000003a;transition:transform .2s;transform:none}
+.app:has(.set21mark) .sw.on{background:linear-gradient(180deg,#4d8dff,#2f6cf6)}
+.app:has(.set21mark) .sw.on::after{transform:translateX(calc(var(--q)*44))}
+.app:has(.set21mark) .seg{background:#e3e6f2;border-radius:calc(var(--q)*50);padding:calc(var(--q)*8)}
+html[data-theme=dark] .app:has(.set21mark) .seg{background:#262a3a}
+.app:has(.set21mark) .seg button{border-radius:calc(var(--q)*42);font-size:calc(var(--q)*34)}
+.app:has(.set21mark) .seg button.on{background:#fff;color:#0f1220;box-shadow:0 2px 8px #0000001f}
+html[data-theme=dark] .app:has(.set21mark) .seg button.on{background:#3a3f58;color:#fff}
+.app:has(.set21mark) input[type=range]{height:calc(var(--q)*14)}
+.app.blue21 .scroll{background:transparent}
+
+/* ---- page-2 widgets ---- */
+html.s26 .s22wr{grid-column:1/-1;grid-row:1/span 2;display:flex;gap:calc(var(--q)*34);direction:ltr;padding:0 calc(var(--q)*14)}
+html.s26 .s22w{flex:1;min-width:0;border-radius:calc(var(--q)*60);position:relative;overflow:hidden;color:#fff;border:calc(var(--q)*2.4) solid #ffffff38;box-shadow:0 calc(var(--q)*12) calc(var(--q)*32) #0b1a6a4a,inset 0 1px 0 #ffffff55;cursor:pointer}
+html.s26 .s22w.bt{background:linear-gradient(155deg,#2a8f6bf2,#146a56f0)}
+html.s26 .s22w.cl{background:linear-gradient(155deg,#fdfdffee,#e6e9f8ee);color:#161a2e}
+html.s26 .s22w::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 60% at 8% -6%,#ffffff40,#ffffff00 62%)}
+html.s26 .s22w.bt .ring{position:absolute;left:calc(var(--q)*26);top:calc(var(--q)*26);width:calc(var(--q)*190);height:calc(var(--q)*190)}
+html.s26 .s22w.bt .tx{position:absolute;right:calc(var(--q)*34);bottom:calc(var(--q)*28);text-align:right;direction:rtl}
+html.s26 .s22w.bt .tx b{display:block;font-size:calc(var(--q)*40);font-weight:600}
+html.s26 .s22w.bt .tx small{font-size:calc(var(--q)*28);opacity:.88}
+html.s26 .s22w.cl .dn{position:absolute;left:calc(var(--q)*34);top:calc(var(--q)*16);font-size:calc(var(--q)*136);font-weight:500;line-height:1;letter-spacing:-.03em;color:#ff4d57}
+html.s26 .s22w.cl .mn{position:absolute;left:calc(var(--q)*36);top:calc(var(--q)*160);font-size:calc(var(--q)*30);color:#5d6275;direction:rtl}
+html.s26 .s22w.cl .ev{position:absolute;right:calc(var(--q)*30);bottom:calc(var(--q)*28);left:calc(var(--q)*34);text-align:right;direction:rtl;font-size:calc(var(--q)*30);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.s26 .s22w.cl .ev i{display:inline-block;width:calc(var(--q)*14);height:calc(var(--q)*14);border-radius:50%;margin-left:calc(var(--q)*10);vertical-align:middle}
+html.s26 .s22w.cl .ev small{display:block;font-weight:400;color:#6b7080;font-size:calc(var(--q)*26)}
+
+/* ---- account page ---- */
+.s22hero{display:flex;flex-direction:column;align-items:center;gap:calc(var(--q)*10);padding:calc(var(--q)*30) 0 calc(var(--q)*34);text-align:center}
+.s22hero .av{width:calc(var(--q)*190);height:calc(var(--q)*190);border-radius:50%;background:linear-gradient(160deg,#86a2ff,#5f7cf0);display:grid;place-items:center;box-shadow:0 calc(var(--q)*10) calc(var(--q)*28) #3b5bdb55,inset 0 1px 0 #ffffff77}
+.s22hero .av svg{width:56%;height:56%}
+.s22hero b{font-size:calc(var(--q)*50);font-weight:600;color:var(--s21t)}
+.s22hero small{font-size:calc(var(--q)*32);color:var(--s21s);padding:0 calc(var(--q)*50)}
+.s22form{padding:calc(var(--q)*14) calc(var(--q)*30)!important;display:flex;flex-direction:column;gap:calc(var(--q)*14)}
+.s22in{width:100%;border:0;border-bottom:1px solid var(--s21ln);background:transparent;color:var(--s21t);font:inherit;font-size:calc(var(--q)*40);padding:calc(var(--q)*30) calc(var(--q)*8);outline:none}
+.s22in:focus{border-bottom-color:#2f6cf6}
+.s22note{font-size:calc(var(--q)*28);color:var(--s21s);text-align:center;padding:calc(var(--q)*10) calc(var(--q)*50) calc(var(--q)*40);line-height:1.5}
+.s21btn.s22out{color:#e5484d}
+
+/* ===== 0.6: beta 2 features ===== */
+.s22b{border:0;border-radius:calc(var(--q,1px)*40);padding:calc(var(--q,1px)*14) calc(var(--q,1px)*26);font:inherit;font-weight:600;background:var(--chip);color:var(--fg);cursor:pointer;min-height:36px}
+.s22b.pri{background:var(--accent);color:#fff}
+.s22b.ghost{background:transparent;color:var(--accent)}
+.s22b:active{transform:scale(.96)}
+.ac{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px}
+.s22na{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 0 4px;border-top:1px solid var(--chip)}
+.s22na .ti{width:22px;height:22px;display:grid;place-items:center;color:#7b61f5}.s22na .ti svg{width:20px;height:20px;fill:currentColor}
+.s22na .s22b{padding:7px 14px;font-size:.88em;background:linear-gradient(135deg,rgba(123,97,245,.16),rgba(47,108,246,.16));color:var(--fg)}
+.s22nres{background:var(--chip);border-radius:16px;padding:12px 14px;margin-top:6px}
+.s22nres pre{white-space:pre-wrap;font:inherit;margin:6px 0 0;line-height:1.6;user-select:text;-webkit-user-select:text}
+.s22nn{display:block;text-align:center;opacity:.55;font-size:.72em;padding:6px 0 12px}
+.s22tr{padding:6px 14px 90px;display:flex;flex-direction:column;gap:12px}
+.s22lang{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--chip);border-radius:20px;padding:6px 8px}
+.s22lang b{flex:1;text-align:center;font-weight:600}
+.s22sw{border:0;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;cursor:pointer}.s22sw svg{width:22px;height:22px;fill:currentColor}
+.s22tc{background:var(--chip);border-radius:20px;padding:12px 14px}
+.s22tc.o{background:linear-gradient(135deg,rgba(77,139,255,.18),rgba(42,79,224,.14))}
+.s22ti{width:100%;min-height:96px;resize:none;border:0;outline:0;background:transparent;color:var(--fg);font:inherit;font-size:1.1em;line-height:1.6}
+.s22to{min-height:56px;font-size:1.2em;line-height:1.6;user-select:text;-webkit-user-select:text}
+.s22ts{display:block;opacity:.6;font-size:.78em;margin-top:4px}
+.s22hr{display:flex;flex-direction:column;gap:2px;background:var(--chip);border-radius:14px;padding:10px 14px;margin-top:6px;cursor:pointer}.s22hr small{opacity:.6}
+.s22er{position:absolute;inset:0;z-index:30;background:var(--bg,#111);color:var(--fg);display:flex;flex-direction:column;gap:10px;padding:44px 14px 24px;overflow:auto}
+.s22er .ptb{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.s22er .pst{position:relative;width:100%;max-height:52%;align-self:center;border-radius:14px;overflow:hidden;background:#000;touch-action:none}
+.s22er .pst canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.s22er .pst canvas+canvas{cursor:crosshair}
+.s22er .s22es{text-align:center;opacity:.75}
+.s22er .s22ec label{display:flex;align-items:center;gap:10px}.s22er .s22ec input{flex:1}
+.s22deep{padding:0 0 4px}
+.s22wn{position:absolute;inset:0;z-index:60;background:linear-gradient(170deg,#eef0ff,#f9f3ff 60%,#fff);color:#161826;display:flex;flex-direction:column;gap:14px;padding:70px 22px 28px;opacity:0;transform:translateY(18px);transition:opacity .3s,transform .3s}
+html[data-theme=dark] .s22wn{background:linear-gradient(170deg,#12142a,#1b1530 60%,#0d0d14);color:#f1f2fb}
+.s22wn.on{opacity:1;transform:none}
+.s22wn .hd{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.s22wn .hd b{font-size:1.7em}.s22wn .hd small{opacity:.65}
+.s22wn .bd{background:linear-gradient(135deg,#7b61f5,#2f6cf6);color:#fff;border-radius:8px;padding:2px 10px;font-size:.72em;font-weight:700;letter-spacing:.08em}
+.s22wn .ls{flex:1;display:flex;flex-direction:column;gap:10px;overflow:auto;padding:6px 0}
+.s22wn .it{display:flex;align-items:center;gap:12px;background:rgba(127,127,160,.13);border-radius:18px;padding:12px 14px;line-height:1.5}
+.s22wn .it i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#7b61f5,#2f6cf6);color:#fff}
+.s22wn .it i svg{width:22px;height:22px;fill:currentColor}
+.s22wn .s22b{align-self:stretch;padding:14px}
 </style>
 <script>
 /* ===== dev18 (Astra One 0.4): a real PHONE unboxing (table-top scene): seal → lid → phone → accessories → film → power key ===== */
@@ -10621,8 +10741,8 @@ html.s26 .s26w.ck .tx{left:0;right:0;align-items:center;text-align:center}
   const rest=g.filter(x=>x!==hub&&x!==main);
   const hd=el('div',{class:'s21hd'},el('h1',{},Lg('الإعدادات','Settings')),el('button',{class:'ib','aria-label':Lg('بحث','Search'),html:sv(gl('search','currentColor'))}));
   const sbox=el('div',{class:'s21sbox',style:'display:none'},el('input',{placeholder:Lg('بحث في الإعدادات','Search settings'),'aria-label':Lg('بحث في الإعدادات','Search settings')}));
-  const acct=el('div',{class:'s21acct',role:'button',tabindex:0,onclick:()=>openApp('prof')},el('div',{class:'av',html:sv(gl('person','#fff'))}),
-   el('div',{class:'t'},el('b',{dir:'auto'},'Samsung account'),el('small',{dir:'auto'},Lg('تسجيل الدخول لمزامنة تطبيقاتك وبياناتك عبر أجهزة Galaxy.','Sign in to sync your apps and data across Galaxy devices.'))));
+  const acct=el('div',{class:'s21acct',role:'button',tabindex:0,onclick:()=>push('acct21')},el('div',{class:'av',html:sv(gl('person','#fff'))}),
+   el('div',{class:'t'},el('b',{dir:'auto'},S.acct21?S.acct21.name:'Samsung account'),el('small',{dir:'auto'},S.acct21?S.acct21.email:Lg('تسجيل الدخول لمزامنة تطبيقاتك وبياناتك عبر أجهزة Galaxy.','Sign in to sync your apps and data across Galaxy devices.'))));
   const R=(g,bg,t,s,fn)=>rowEl({g:gl(g,'#fff'),bg,t,s,fn});
   const G1=gEl(R('wifi',BLUE,Lg('الاتصالات','Connections'),['Wi-Fi',Lg('البلوتوث','Bluetooth'),Lg('إدارة SIM','SIM manager')].join(dot),()=>push('conn')),
    R('devices','#1f7cf3',Lg('الأجهزة المتصلة','Connected devices'),['Quick Share','Samsung DeX',Lg('السيارة','Car')].join(dot),()=>push('cdev')));
@@ -10716,6 +10836,413 @@ html.s26 .s26w.ck .tx{left:0;right:0;align-items:center;text-align:center}
   setTimeout(()=>{const app=sc.closest('.app');if(app)app.classList.toggle('blue21',!!BLUEP[p])},0)});
  /* the rows "connected devices" / "modes" are reachable from the quick panel too */
  DX21.push=(p)=>{try{openApp('settings')}catch(e){}};
+ DX21.ui={hd2,rowEl,gEl,more,gl,sv,mark,soon,BLUE};
+})();
+</script>
+<script>
+/* ===== dev22 (Astra One 0.6): graphics · base settings pages · account · page-2 widgets · 9.5 Beta 2 OTA ===== */
+(()=>{
+ if(window.__EDITION!=='a08')return;
+ const Lg=(a,e)=>(S.lang==='en'?e:a);
+ const tr=n=>{try{trTree(n)}catch(e){}};
+ const hap=k=>{try{DX15.haptic(k)}catch(e){}};
+ const DX22=window.DX22={};
+ const U=()=>window.DX21&&DX21.ui;
+
+ /* ---------- wallpapers: silk ribbons drawn from scratch ---------- */
+ const silk=(p,flip)=>{
+  const body=`<defs><linearGradient id='a' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${p[0]}' stop-opacity='.95'/><stop offset='1' stop-color='${p[1]}' stop-opacity='.15'/></linearGradient><linearGradient id='b' x1='1' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${p[2]}' stop-opacity='.85'/><stop offset='1' stop-color='${p[1]}' stop-opacity='0'/></linearGradient><filter id='f' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='16'/></filter></defs><g transform='${flip?"translate(400 0) scale(-1 1)":""}'><g filter='url(#f)' opacity='.6'><path d='M230 -20C260 140 350 190 430 250V-20z' fill='${p[0]}'/><path d='M-20 520C120 470 220 600 300 700S380 840 430 880H-20z' fill='${p[2]}'/></g><path d='M240 0C262 130 352 188 400 232V0z' fill='url(#a)'/><path d='M0 330C130 296 200 430 262 560S384 800 400 860H0z' fill='${p[3]}' opacity='.5'/><path d='M400 250C300 330 252 420 300 560S332 760 262 860H400z' fill='url(#b)'/><path d='M0 120C82 202 92 322 170 424S260 640 230 860' stroke='#fff' stroke-opacity='.28' stroke-width='2.4' fill='none'/><path d='M60 0C90 120 190 170 300 150' stroke='#fff' stroke-opacity='.2' stroke-width='2' fill='none'/><path d='M400 420C330 470 300 540 330 640' stroke='#fff' stroke-opacity='.18' stroke-width='2' fill='none'/></g>`;
+  return `radial-gradient(90% 55% at ${flip?85:15}% 78%,${p[3]} 0,transparent 70%),url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 860' preserveAspectRatio='xMidYMid slice'>${body}</svg>`)}") center/cover no-repeat,linear-gradient(170deg,${p[4]} 0%,${p[5]} 100%)`};
+ try{
+  if(typeof WALLS!=='undefined'){
+   const bi=DX21&&DX21.wall;
+   if(typeof bi==='number'&&WALLS[bi])WALLS[bi]=silk(['#b4bcff','#5b6df0','#7d8bff','#0a1578','#2f46e0','#0e1c8f'],false);
+   [['#e3b8ff','#9b5cf5','#ff8bd6','#2d0f78','#6d3fe4','#1e0b5c',1],['#a6fff0','#14b8c4','#5ad2ff','#06404f','#0f8a9e','#052f3d',0],['#ffe0a0','#ff8a3d','#ff5d8f','#4a1260','#d9482b','#3d0f5a',1],['#e5e9f5','#7b869e','#aab3c8','#0b0d12','#3a4152','#0c0e14',0],['#c9ffd9','#1fbf84','#6ef0c2','#033a2c','#0f8d63','#032a21',1]]
+    .forEach(a=>{const w=silk(a.slice(0,6),!!a[6]);if(WALLS.indexOf(w)<0)WALLS.push(w)});
+  }
+ }catch(e){console.error('silk',e)}
+
+ /* ---------- weather follows the season when there is no live data ---------- */
+ try{
+  const _wx=wx;
+  wx=function(id){const x=_wx.apply(this,arguments);
+   if(x&&!x.real&&!x.__s22){const d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
+    const adj=Math.round(-10*Math.cos(2*Math.PI*(doy-15)/365));x.t+=adj;if(typeof x.base==='number')x.base+=adj;x.__s22=1}
+   return x};
+ }catch(e){console.error('wx22',e)}
+
+ /* ---------- page-2 widgets (battery ring + calendar) ---------- */
+ const keyOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const COLS=['#ff6b6b','#4d9bff','#34c759','#ff9f0a','#af52de'];
+ function nextEvent(){
+  try{const evs=(window.DX20&&DX20.events&&DX20.events())||S.events||[];const now=new Date(),nk=keyOf(now),nm=now.getHours()*60+now.getMinutes();
+   const up=evs.filter(e=>e.d>nk||(e.d===nk&&e.h*60+e.m>=nm)).sort((a,b)=>a.d===b.d?a.h*60+a.m-(b.h*60+b.m):(a.d<b.d?-1:1));
+   return up[0]||null}catch(e){return null}}
+ function batW(){
+  const v=Math.max(0,Math.min(100,+S.bat||0)),C=2*Math.PI*80,col=v<=20?'#ff6b6b':'#a8ffd2';
+  const b=el('div',{class:'s22w bt',role:'button',tabindex:0,onclick:()=>openApp('settings')});
+  b.innerHTML=`<svg class="ring" viewBox="0 0 190 190"><circle cx="95" cy="95" r="80" fill="none" stroke="#ffffff33" stroke-width="18"/><circle cx="95" cy="95" r="80" fill="none" stroke="${col}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${(C*v/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 95 95)"/><text x="95" y="110" text-anchor="middle" font-size="50" font-weight="600" fill="#fff" font-family="inherit">${v}</text></svg><div class="tx"><b>${Lg('البطارية','Battery')}</b><small>${S.charging?Lg('قيد الشحن','Charging'):Lg('يتبقى نحو يوم','About a day left')}</small></div>`;
+  return b}
+ function calW(){
+  const d=new Date(),ev=nextEvent();
+  const b=el('div',{class:'s22w cl',role:'button',tabindex:0,onclick:()=>openApp('cal')});
+  const mn=d.toLocaleDateString(S.lang==='en'?'en-US':'ar-EG',{weekday:'long',month:'long'});
+  let evh=`<div class="ev">${Lg('لا أحداث قادمة','No upcoming events')}</div>`;
+  if(ev){const t=new Date(2000,0,1,ev.h,ev.m).toLocaleTimeString(S.lang==='en'?'en-US':'ar-EG',{hour:'numeric',minute:'2-digit'});
+   evh=`<div class="ev"><i style="background:${COLS[(ev.c||0)%COLS.length]}"></i>${ev.t.replace(/</g,'&lt;')}<small>${t}</small></div>`}
+  b.innerHTML=`<div class="dn">${d.getDate()}</div><div class="mn">${mn}</div>${evh}`;
+  return b}
+ function widgets(){return el('div',{class:'s22wr'},batW(),calW())}
+ function page2(){
+  const pg=$('#pages');if(!pg)return;
+  const p1=[...pg.children].find(x=>!x.classList.contains('s26p'));if(!p1)return;
+  const old=$('.s22wr',p1);if(old)old.remove();
+  p1.prepend(widgets())}
+ const _bh=buildHome;
+ buildHome=function(){_bh.apply(this,arguments);try{page2()}catch(e){console.error('page2',e)}};
+ setInterval(()=>{try{page2()}catch(e){}},30000);
+ document.addEventListener('state',()=>{try{page2()}catch(e){}});
+ try{buildHome()}catch(e){console.error(e)}
+
+ /* ---------- settings: every other page gets the same header ---------- */
+ const OWN=new Set(['root','conn','wifi21','cdev','modes','acct21','update','search22']);
+ window.SETT=window.SETT||{};SETT.acct21='Samsung account';
+ window.SETX.push((p,sc,render,push,pop)=>{
+  if(OWN.has(p)||!U())return;
+  setTimeout(()=>{
+   const app=sc.closest('.app');if(!app||sc.querySelector('.s21hd2'))return;
+   const h=app.querySelector('.topbar h2');const t=((h&&h.textContent)||SETT[p]||'').trim();if(!t)return;
+   sc.prepend(U().hd2(t,pop));app.classList.add('blue21')},20)});
+
+ /* ---------- Samsung account (local simulation, nothing leaves the device) ---------- */
+ function acct21(sc,push,render,pop){
+  const u=U();sc.innerHTML='';
+  const A=S.acct21;
+  const hdr=u.hd2('Samsung account',pop);
+  if(!A){
+   const nm=el('input',{class:'s22in',placeholder:Lg('الاسم','Name'),maxlength:24,'aria-label':Lg('الاسم','Name'),dir:'auto'});
+   const em=el('input',{class:'s22in',placeholder:Lg('البريد الإلكتروني','Email'),type:'email',maxlength:60,'aria-label':Lg('البريد الإلكتروني','Email'),dir:'ltr'});
+   const pw=el('input',{class:'s22in',placeholder:Lg('كلمة المرور','Password'),type:'password',maxlength:40,'aria-label':Lg('كلمة المرور','Password'),dir:'ltr'});
+   const go=el('button',{class:'s21btn',onclick:()=>{
+    const n=nm.value.trim(),e=em.value.trim();
+    if(!n){toast(Lg('اكتب اسمك','Enter your name'));return}
+    if(!/^\S+@\S+\.\S+$/.test(e)){toast(Lg('اكتب بريدًا صحيحًا','Enter a valid email'));return}
+    S.acct21={name:n,email:e,t:Date.now(),sync:{contacts:true,calendar:true,notes:true,gallery:false}};save();hap('ok');
+    toast(Lg('تم تسجيل الدخول (محاكاة)','Signed in (simulation)'));render()}},Lg('تسجيل الدخول','Sign in'));
+   sc.append(el('i',{class:'set21mark'}),hdr,
+    el('div',{class:'s22hero'},el('div',{class:'av',html:u.sv(u.gl('person','#fff'))}),el('b',{},'Samsung account'),el('small',{},Lg('سجّل لمزامنة تطبيقاتك وبياناتك عبر أجهزة Galaxy.','Sign in to sync your apps and data across Galaxy devices.'))),
+    el('div',{class:'s21g s22form'},nm,em,pw),go,
+    el('div',{class:'s22note'},Lg('محاكاة محلية: بياناتك تبقى على جهازك ولا تُرسل لأي مكان، وكلمة المرور لا تُحفظ.','Local simulation: your details stay on this device, nothing is sent anywhere, and the password is not stored.')));
+  }else{
+   const SY=A.sync=A.sync||{};
+   const T=(k,t,s)=>u.rowEl({g:u.gl('check','#fff'),bg:'#2f6cf6',t,s,tog:{on:!!SY[k],fn:v=>{SY[k]=v;save();render()}}});
+   sc.append(el('i',{class:'set21mark'}),hdr,
+    el('div',{class:'s22hero'},el('div',{class:'av',html:u.sv(u.gl('person','#fff'))}),el('b',{dir:'auto'},A.name),el('small',{dir:'auto'},A.email)),
+    el('div',{class:'s21sec'},Lg('المزامنة','Sync')),
+    u.gEl(T('contacts',Lg('جهات الاتصال','Contacts'),Lg('محفوظة على الجهاز','Stored on this device')),T('calendar',Lg('التقويم','Calendar'),null),T('notes',Lg('الملاحظات','Notes'),null),T('gallery',Lg('المعرض','Gallery'),Lg('قد يستهلك مساحة','May use storage'))),
+    u.gEl(u.rowEl({g:u.gl('person','#fff'),bg:'#6a5af0',t:Lg('الملف الشخصي','Profile'),s:Lg('الاسم والنبذة','Name and bio'),fn:()=>openApp('prof')})),
+    el('button',{class:'s21btn s22out',onclick:()=>{delete S.acct21;save();hap('click');toast(Lg('تم تسجيل الخروج','Signed out'));render()}},Lg('تسجيل الخروج','Sign out')));
+  }
+  tr(sc)}
+ window.SETX.push((p,sc,render,push,pop)=>{
+  if(p!=='acct21'||!U())return;
+  acct21(sc,push,render,pop);
+  setTimeout(()=>{const app=sc.closest('.app');if(app)app.classList.add('blue21')},0)});
+
+  /* ================= One UI 9.5 Beta 2 (OTA v12) ================= */
+ const B2=()=>(S.sysver||1)>=12;
+ const ico=(id,d)=>{P[id]=d};
+ ico('eraser22','M16.2 3.3l4.5 4.5a1.6 1.6 0 0 1 0 2.3l-9.4 9.4H6.9l-3.7-3.7a1.6 1.6 0 0 1 0-2.3L13.9 3.3a1.6 1.6 0 0 1 2.3 0zM9 18.7l-4-4 2.6-2.6 4 4zM13 20h8v1.6h-8z');
+ ico('swap22','M8 7l-4 4 4 4v-3h8v-2H8zM16 17l4-4-4-4v3H8v2h8z');
+ ico('translate','M12.9 15.1l-2.5-2.5c1.7-1.9 3-4.1 3.7-6.6H17V4h-7V2H8v2H1v2h11.2c-.6 1.9-1.7 3.7-3.2 5.3-1-1.1-1.8-2.2-2.4-3.3h-2c.7 1.6 1.7 3.2 3 4.7l-5.1 5 1.4 1.4 5-5 3.1 3.1zM18.5 10h-2L12 22h2l1.1-3h4.8l1.1 3h2zm-2.6 7l1.6-4.3 1.6 4.3z');
+ ico('wand22','M15 4l1 2.6L18.6 7.6 16 8.6 15 11.2 14 8.6 11.4 7.6 14 6.6zM6 9l.8 2 2 .8-2 .8L6 14.6l-.8-2-2-.8 2-.8zM17 14l.7 1.8 1.8.7-1.8.7L17 19l-.7-1.8-1.8-.7 1.8-.7z');
+ const btn=(t,f,c)=>el('button',{class:'s22b'+(c?' '+c:''),onclick:f},t);
+ const copy=t=>{try{navigator.clipboard.writeText(t).then(()=>toast(Lg('تم النسخ','Copied')),()=>toast(Lg('تعذّر النسخ','Could not copy')))}catch(e){toast(Lg('تعذّر النسخ','Could not copy'))}};
+
+ /* ---- 1) Translator app: small local phrase book + word list (a simulation, not a real translation engine) ---- */
+ const PH=[['مرحبا','hello'],['اهلا','hi'],['ازيك','how are you'],['عامل ايه','how are you doing'],['صباح الخير','good morning'],['مساء الخير','good evening'],['تصبح على خير','good night'],['شكرا','thank you'],['شكرا جزيلا','thank you very much'],['من فضلك','please'],['عفوا','you are welcome'],['اسف','sorry'],['نعم','yes'],['لا','no'],['مع السلامة','goodbye'],['اشوفك بعدين','see you later'],['كم الساعة','what time is it'],['بكام ده','how much is this'],['فين الحمام','where is the bathroom'],['فين المطار','where is the airport'],['فين الفندق','where is the hotel'],['انا مش فاهم','i do not understand'],['هل تتكلم الانجليزية','do you speak english'],['ساعدني من فضلك','please help me'],['انا جعان','i am hungry'],['انا عطشان','i am thirsty'],['عايز مياه','i want water'],['الحساب من فضلك','the bill please'],['انا بتعلم','i am learning'],['اتشرفت بمعرفتك','nice to meet you'],['كل سنة وانت طيب','happy holidays'],['بالتوفيق','good luck'],['تمام','okay'],['مفيش مشكلة','no problem'],['ممكن مساعدة','can i get some help'],['انا تايه','i am lost'],['اتصل بالاسعاف','call an ambulance'],['اين الحمام','where is the bathroom']];
+ const WD=[['انا','i'],['انت','you'],['هو','he'],['هي','she'],['احنا','we'],['هم','they'],['بيت','house'],['مياه','water'],['ماء','water'],['عيش','bread'],['خبز','bread'],['قهوة','coffee'],['شاي','tea'],['اكل','food'],['كتاب','book'],['مدرسة','school'],['شغل','work'],['عربية','car'],['سيارة','car'],['طريق','road'],['مدينة','city'],['بلد','country'],['صاحب','friend'],['صديق','friend'],['اسرة','family'],['بابا','father'],['ماما','mother'],['اخ','brother'],['اخت','sister'],['طفل','child'],['راجل','man'],['ست','woman'],['يوم','day'],['ليل','night'],['صباح','morning'],['مساء','evening'],['النهارده','today'],['اليوم','today'],['بكرة','tomorrow'],['غدا','tomorrow'],['امبارح','yesterday'],['دلوقتي','now'],['دايما','always'],['ابدا','never'],['كبير','big'],['صغير','small'],['جديد','new'],['قديم','old'],['جميل','beautiful'],['كويس','good'],['وحش','bad'],['سريع','fast'],['بطيء','slow'],['سخن','hot'],['بارد','cold'],['سعيد','happy'],['حزين','sad'],['تعبان','tired'],['بحب','love'],['احب','love'],['عايز','want'],['اريد','want'],['اروح','go'],['ياكل','eat'],['اكل','eat'],['اشرب','drink'],['انام','sleep'],['اقرا','read'],['اكتب','write'],['اتكلم','speak'],['افهم','understand'],['اعرف','know'],['ساعة','hour'],['اسبوع','week'],['شهر','month'],['سنة','year'],['فلوس','money'],['تليفون','phone'],['مفتاح','key'],['باب','door'],['شباك','window'],['شمس','sun'],['قمر','moon'],['مطر','rain'],['بحر','sea'],['جبل','mountain'],['شجرة','tree'],['قطة','cat'],['كلب','dog'],['واحد','one'],['اتنين','two'],['تلاتة','three'],['اربعة','four'],['خمسة','five'],['و','and'],['او','or'],['في','in'],['من','from'],['الى','to'],['مع','with'],['هنا','here'],['هناك','there'],['ايه','what'],['مين','who'],['ليه','why'],['ازاي','how'],['امتى','when'],['فين','where'],['كل','all'],['شوية','some'],['كتير','many'],['قليل','few'],['اسمي','my name is'],['اسمك','your name'],['بيتي','my house'],['صباحك','your morning']];
+ const nAr=s=>s.toLowerCase().replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0600-\u06FFa-z0-9\s']/g,' ').replace(/\s+/g,' ').trim();
+ const PAR=new Map(),PEA=new Map(),WAR=new Map(),WEA=new Map();
+ PH.forEach(([a,e])=>{const k=nAr(a);if(!PAR.has(k))PAR.set(k,e);if(!PEA.has(nAr(e)))PEA.set(nAr(e),a)});
+ WD.forEach(([a,e])=>{const k=nAr(a);if(!WAR.has(k))WAR.set(k,e);if(!WEA.has(nAr(e)))WEA.set(nAr(e),a)});
+ const isAr=s=>/[\u0600-\u06FF]/.test(s);
+ function trans(text){
+  const ar=isAr(text),n=nAr(text);if(!n)return{out:'',ar,miss:0};
+  const P1=ar?PAR:PEA,W1=ar?WAR:WEA;
+  if(P1.has(n))return{out:P1.get(n),ar,miss:0,exact:1};
+  let m;
+  if(ar&&(m=/^(?:اسمي|انا اسمي) (.+)$/.exec(n)))return{out:'my name is '+m[1],ar,miss:0};
+  if(!ar&&(m=/^my name is (.+)$/.exec(n)))return{out:'اسمي '+m[1],ar,miss:0};
+  if(ar&&(m=/^انا من (.+)$/.exec(n)))return{out:'i am from '+(W1.get(m[1])||m[1]),ar,miss:0};
+  if(!ar&&(m=/^i am from (.+)$/.exec(n)))return{out:'انا من '+(W1.get(m[1])||m[1]),ar,miss:0};
+  const ws=n.split(' ');let miss=0;const out=[];
+  for(let i=0;i<ws.length;i++){
+   let hit=null,len=0;for(let L=Math.min(3,ws.length-i);L>=1;L--){const k=ws.slice(i,i+L).join(' ');if(W1.has(k)){hit=W1.get(k);len=L;break}}
+   if(hit){out.push(hit);i+=len-1}else{out.push(ws[i]);miss++}}
+  return{out:out.join(' '),ar,miss,words:ws.length};
+ }
+ DX22.trans=trans;
+ function TranslatorApp(root){
+  const hist=()=>S.tr22=S.tr22||[];
+  let rev=false;
+  const ta=el('textarea',{class:'s22ti',maxlength:300,placeholder:Lg('اكتب كلمة أو جملة قصيرة…','Type a word or short phrase…'),'aria-label':Lg('النص','Text'),dir:'auto'});
+  const out=el('div',{class:'s22to',dir:'auto'},Lg('الترجمة هتظهر هنا','The translation appears here'));
+  const lf=el('b',{}),lt=el('b',{});
+  const sw=el('button',{class:'s22sw','aria-label':Lg('تبديل اللغتين','Swap languages'),html:svg('swap22'),onclick:()=>{rev=!rev;lbl();if(last){ta.value=last.b;go()}}});
+  const L={ar:Lg('العربية','Arabic'),en:Lg('الإنجليزية','English')};
+  const lbl=(ar)=>{const a=ar===undefined?!rev:ar;lf.textContent=a?L.ar:L.en;lt.textContent=a?L.en:L.ar};lbl(true);
+  let last=null;const note=el('small',{class:'s22ts'});
+  const hbox=el('div',{class:'s22th'});
+  const drawH=()=>{hbox.innerHTML='';const H=hist();if(!H.length)return;hbox.append(el('div',{class:'s21sec'},Lg('الأخيرة','Recent')));
+   H.slice(0,8).forEach(h=>hbox.append(el('div',{class:'s22hr',role:'button',tabindex:0,onclick:()=>{ta.value=h.a;go()}},el('b',{dir:'auto'},h.a),el('small',{dir:'auto'},h.b))));
+   hbox.append(btn(Lg('مسح السجل','Clear history'),()=>{S.tr22=[];save();drawH()},'ghost'))};
+  const go=()=>{const t=ta.value.trim();if(!t){toast(Lg('اكتب نصاً أولاً','Type something first'));return}
+   const r=trans(t);rev=!r.ar;lbl(r.ar);hap('tick');
+   out.textContent=r.out||'—';last={a:t,b:r.out};
+   note.textContent=r.exact?Lg('ترجمة عبارة جاهزة من القاموس المحلي','Matched a ready phrase from the local phrase book'):r.miss?Lg('ترجمة كلمة بكلمة · '+r.miss+' من '+r.words+' كلمة غير موجودة في القاموس وبقيت كما هي','Word-by-word · '+r.miss+' of '+r.words+' words are not in the dictionary and stay as typed'):Lg('ترجمة كلمة بكلمة من القاموس المحلي','Word-by-word from the local dictionary');
+   if(r.out){const H=hist().filter(x=>x.a!==t);H.unshift({a:t,b:r.out});S.tr22=H.slice(0,10);save();drawH()}};
+  const spk=()=>{if(!last||!last.b){toast(Lg('ترجم شيئاً أولاً','Translate something first'));return}
+   try{const u=new SpeechSynthesisUtterance(last.b);u.lang=isAr(last.b)?'ar-EG':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast(Lg('النطق غير مدعوم في هذا المتصفح','Speech is not supported in this browser'))}};
+  const sc=el('div',{class:'scroll s22tr'},
+   el('div',{class:'s22lang'},lf,sw,lt),
+   el('div',{class:'s22tc'},ta,el('div',{class:'ac'},btn(Lg('مسح','Clear'),()=>{ta.value='';out.textContent='—';note.textContent='';last=null},'ghost'),btn(Lg('ترجمة','Translate'),go,'pri'))),
+   el('div',{class:'s22tc o'},out,note,el('div',{class:'ac'},btn(Lg('استماع','Listen'),spk,'ghost'),btn(Lg('نسخ','Copy'),()=>last&&copy(last.b),'ghost'))),
+   hbox,
+   el('div',{class:'s22note'},Lg('محاكاة محلية: قاموس صغير (حوالي '+(PH.length+WD.length)+' مدخل) يعمل على جهازك بدون إنترنت، وليس محرك ترجمة حقيقياً. الجمل الطويلة تُترجم كلمة بكلمة.','A local simulation: a small built-in dictionary (about '+(PH.length+WD.length)+' entries) working offline, not a real translation engine. Longer sentences are translated word by word.')));
+  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go()}});
+  root.append(topbar(Lg('المترجم','Translator')),sc);drawH();tr(sc);
+  return{};
+ }
+ const TRART='<path fill="#fff" d="M3.2 3.4h9.6a1.8 1.8 0 0 1 1.8 1.8v4.6a1.8 1.8 0 0 1-1.8 1.8H8.8l-3 2.6v-2.6H3.2a1.8 1.8 0 0 1-1.8-1.8V5.2a1.8 1.8 0 0 1 1.8-1.8z"/><path fill="#fff" fill-opacity=".82" d="M11.2 11.9h9.6a1.8 1.8 0 0 1 1.8 1.8v4.6a1.8 1.8 0 0 1-1.8 1.8h-2.6v2.6l-3-2.6h-4a1.8 1.8 0 0 1-1.8-1.8v-4.6a1.8 1.8 0 0 1 1.8-1.8z"/><path fill="#2f6df0" d="M8 5.3 6.2 9.8h1l.4-1.1h2l.4 1.1h1L9 5.3zm-.1 2.7.6-1.7.6 1.7z"/><path d="M14 15.6h5M16.5 14.4v1.2M15 19c1.4-.8 2.4-2 2.8-3.4M16.4 17.4c.5.8 1.2 1.4 2 1.8" stroke="#2f6df0" stroke-width="1.2" fill="none" stroke-linecap="round"/>';
+ function addInterp(){
+  if(!APPS.interp){P.s26_interp='"/>'+TRART+'<path d="';APPS.interp={n:Lg('المترجم','Translator'),i:'s26_interp',g:'linear-gradient(160deg,#4d8bff,#2a4fe0)',b:TranslatorApp}}
+  const sam=(S.folders||[]).find(f=>f.id==='f:oneui-samsung');
+  if(sam&&!sam.apps.includes('interp'))sam.apps.push('interp');
+  S.hidden=(S.hidden||[]).filter(a=>a!=='interp');
+  if(!sam&&S.ou21&&!(S.order||[]).includes('interp'))S.order=(S.order||[]).concat('interp');
+  save();try{buildHome()}catch(e){}
+ }
+
+ /* ---- 2) Note Assist inside Samsung Notes (local text heuristics) ---- */
+ const STOP=new Set('في من على الى إلى عن مع هذا هذه ذلك التي الذي ان أن او أو ثم قد كان كل the a an of to and in on for is are was be it that this with as by at or'.split(' '));
+ const sents=t=>t.split(/(?<=[.!?؟…])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>1);
+ const wordsOf=s=>(s.toLowerCase().replace(/[\u064B-\u065F]/g,'').match(/[\p{L}\p{N}]+/gu)||[]).filter(w=>w.length>2&&!STOP.has(w));
+ function summarize(t){
+  const S1=sents(t);if(S1.length<3)return null;
+  const f={};S1.forEach(s=>wordsOf(s).forEach(w=>f[w]=(f[w]||0)+1));
+  const sc=S1.map((s,i)=>{const w=wordsOf(s);return[i,w.reduce((a,x)=>a+f[x],0)/Math.sqrt(w.length+1)]});
+  const n=Math.min(3,Math.max(1,Math.round(S1.length/3)));
+  return sc.sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0]).sort((a,b)=>a-b).map(i=>'• '+S1[i].replace(/^[•\-*\d.)\s]+/,'')).join('\n');
+ }
+ function fmt(t){
+  const ls=t.split('\n').map(l=>l.replace(/[ \t]+/g,' ').trim());const o=[];
+  for(let i=0;i<ls.length;i++){const l=ls[i];if(!l){if(o.length&&o[o.length-1]!=='')o.push('');continue}
+   let run=0;while(i+run<ls.length&&ls[i+run]&&ls[i+run].length<=28&&!/^[•☐]/.test(ls[i+run]))run++;
+   if(run>=3&&ls[i].length<=28){for(let k=0;k<run;k++)o.push('• '+ls[i+k].replace(/^[\-*\d.)\s]+/,''));i+=run-1}
+   else o.push(l.replace(/^[a-z]/,c=>c.toUpperCase()))}
+  return o.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+ }
+ const todo=t=>t.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>'☐ '+l.replace(/^[•☐\-*\d.)\s]+/,'')).join('\n');
+ const titleOf=t=>{const f=sents(t)[0]||'';return f.replace(/[.!?؟…]+$/,'').split(/\s+/).slice(0,5).join(' ')};
+ DX22.na={summarize,fmt,todo,titleOf};
+ function naBar(edt){
+  if(edt.__na||!B2())return;const ta=$('textarea',edt),ti=$('input',edt);if(!ta||!ti)return;edt.__na=1;
+  const setBody=v=>{ta.value=v;ta.dispatchEvent(new Event('input',{bubbles:true}))};
+  const res=el('div',{class:'s22nres'});res.style.display='none';
+  const show=(title,text)=>{res.innerHTML='';res.style.display='block';
+   res.append(el('b',{},title),el('pre',{dir:'auto'},text),el('div',{class:'ac'},
+    btn(Lg('إضافة أسفل','Add below'),()=>{setBody(ta.value.replace(/\s+$/,'')+'\n\n'+text);res.style.display='none';hap('ok')},'ghost'),
+    btn(Lg('استبدال','Replace'),()=>{setBody(text);res.style.display='none';hap('ok')},'pri'),
+    btn(Lg('إغلاق','Close'),()=>{res.style.display='none'},'ghost')));tr(res)};
+  const need=()=>{const t=ta.value.trim();if(!t)toast(Lg('اكتب نصاً في الملاحظة أولاً','Write some text in the note first'));return t};
+  const bar=el('div',{class:'s22na'},el('span',{class:'ti',html:svg('wand22')}),
+   btn(Lg('تلخيص','Summarize'),()=>{const t=need();if(!t)return;const r=summarize(t);r?show(Lg('الملخص','Summary'),r):toast(Lg('النص قصير للتلخيص (3 جمل على الأقل)','Too short to summarize (3+ sentences)'))}),
+   btn(Lg('تنسيق','Format'),()=>{const t=need();if(t)show(Lg('بعد التنسيق','Formatted'),fmt(t))}),
+   btn(Lg('قائمة مهام','Checklist'),()=>{const t=need();if(t)show(Lg('قائمة المهام','Checklist'),todo(t))}),
+   btn(Lg('عنوان','Title'),()=>{const t=need();if(!t)return;const s=titleOf(t);ti.value=s;ti.dispatchEvent(new Event('input',{bubbles:true}));toast(Lg('تم اقتراح عنوان','Title suggested'))}));
+  edt.append(bar,res,el('small',{class:'s22nn'},Lg('Note Assist — محاكاة محلية، النص لا يغادر جهازك','Note Assist — local simulation, your text never leaves the device')));tr(bar);
+ }
+ const apps=document.getElementById('apps');
+ if(apps)new MutationObserver(()=>{if(!B2())return;apps.querySelectorAll('.edt').forEach(naBar)}).observe(apps,{childList:true,subtree:true});
+
+ /* ---- 3) Object eraser in Gallery (fills the painted area from its surroundings — a simple simulation) ---- */
+ function inpaint(w,h,d,m){
+  const N=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,-1],[1,-1],[-1,1]];
+  for(let p=0;p<3;p++){const c=m.slice();for(let i=0;i<w*h;i++)if(m[i]){const x=i%w,y=(i/w)|0;for(const[a,b]of N){const X=x+a,Y=y+b;if(X>=0&&Y>=0&&X<w&&Y<h)c[Y*w+X]=1}}m=c}
+  let cnt=0;for(let i=0;i<w*h;i++)if(m[i])cnt++;
+  if(!cnt||cnt>=w*h*.98)return;
+  /* grain strength from a ring around the hole */
+  let sum=0,sq=0,n=0;
+  for(let i=0;i<w*h;i+=3){if(m[i])continue;const x=i%w,y=(i/w)|0;let near=false;for(const[a,b]of N){const X=x+a*6,Y=y+b*6;if(X>=0&&Y>=0&&X<w&&Y<h&&m[Y*w+X]){near=true;break}}
+   if(near){const l=d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11;sum+=l;sq+=l*l;n++}}
+  const sd=n>8?Math.sqrt(Math.max(0,sq/n-(sum/n)*(sum/n))):6,amp=Math.min(9,sd*.35);
+  /* push-pull: average the known pixels into coarser and coarser grids, then fill the hole going back down */
+  let cw=w,ch=h,col=new Float32Array(w*h*3),wt=new Float32Array(w*h);
+  for(let i=0;i<w*h;i++)if(!m[i]){wt[i]=1;col[i*3]=d[i*4];col[i*3+1]=d[i*4+1];col[i*3+2]=d[i*4+2]}
+  const lv=[{w:cw,h:ch,col,wt}];
+  while(cw>2||ch>2){const nw=(cw+1)>>1,nh=(ch+1)>>1,nc=new Float32Array(nw*nh*3),nt=new Float32Array(nw*nh);
+   for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){const i=y*cw+x,q=wt[i];if(!q)continue;const j=(y>>1)*nw+(x>>1);nc[j*3]+=col[i*3]*q;nc[j*3+1]+=col[i*3+1]*q;nc[j*3+2]+=col[i*3+2]*q;nt[j]+=q}
+   for(let j=0;j<nw*nh;j++)if(nt[j]>0){nc[j*3]/=nt[j];nc[j*3+1]/=nt[j];nc[j*3+2]/=nt[j];nt[j]=Math.min(1,nt[j])}
+   lv.push({w:nw,h:nh,col:nc,wt:nt});col=nc;wt=nt;cw=nw;ch=nh}
+  for(let k=lv.length-2;k>=0;k--){const f=lv[k],c=lv[k+1];
+   for(let y=0;y<f.h;y++)for(let x=0;x<f.w;x++){const i=y*f.w+x,q=f.wt[i];if(q>=1)continue;
+    const fx=(x+.5)/2-.5,fy=(y+.5)/2-.5,x0=Math.floor(fx),y0=Math.floor(fy),tx=fx-x0,ty=fy-y0;let r=0,g=0,b=0,sw=0;
+    for(let dy=0;dy<2;dy++)for(let dx=0;dx<2;dx++){const X=Math.min(c.w-1,Math.max(0,x0+dx)),Y=Math.min(c.h-1,Math.max(0,y0+dy)),j=Y*c.w+X,ww=(dx?tx:1-tx)*(dy?ty:1-ty)*c.wt[j];if(ww>0){r+=c.col[j*3]*ww;g+=c.col[j*3+1]*ww;b+=c.col[j*3+2]*ww;sw+=ww}}
+    if(sw>0){r/=sw;g/=sw;b/=sw;const u=Math.min(1,sw);f.col[i*3]=f.col[i*3]*q+r*(1-q);f.col[i*3+1]=f.col[i*3+1]*q+g*(1-q);f.col[i*3+2]=f.col[i*3+2]*q+b*(1-q);f.wt[i]=q+(1-q)*u}}}
+  const f0=lv[0];
+  for(let i=0;i<w*h;i++)if(m[i]){d[i*4]=f0.col[i*3];d[i*4+1]=f0.col[i*3+1];d[i*4+2]=f0.col[i*3+2]}
+  /* soften the seam a little, then add matching grain */
+  for(let p=0;p<3;p++){const c=new Uint8ClampedArray(d);
+   for(let i=0;i<w*h;i++)if(m[i]){const x=i%w,y=(i/w)|0;if(x<1||y<1||x>=w-1||y>=h-1)continue;
+    for(let ch2=0;ch2<3;ch2++){let s2=0;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)s2+=c[((y+b)*w+x+a)*4+ch2];d[i*4+ch2]=s2/9}}}
+  for(let i=0;i<w*h;i++)if(m[i]){const nz=(Math.random()-.5)*2*amp;for(let ch2=0;ch2<3;ch2++){const v=d[i*4+ch2]+nz;d[i*4+ch2]=v<0?0:v>255?255:v}}
+ }
+ DX22.inpaint=inpaint;
+ function eraser(src,done){
+  const ov=el('div',{class:'s22er'}),cv=document.createElement('canvas'),mk=document.createElement('canvas'),ctx=cv.getContext('2d',{willReadFrequently:true}),mx=mk.getContext('2d',{willReadFrequently:true});
+  const box=el('div',{class:'pst'},cv,mk);let hist=[],size=28,pt=null,dirty=false,busy=false;
+  const pos=e=>{const r=mk.getBoundingClientRect();return[(e.clientX-r.left)*mk.width/r.width,(e.clientY-r.top)*mk.height/r.height]};
+  const rad=()=>size*mk.width/420;
+  mk.addEventListener('pointerdown',e=>{if(busy)return;e.preventDefault();mk.setPointerCapture(e.pointerId);pt=pos(e);mx.fillStyle=mx.strokeStyle='rgba(255,59,92,.6)';mx.lineWidth=rad()*2;mx.lineCap=mx.lineJoin='round';mx.beginPath();mx.arc(pt[0],pt[1],rad(),0,7);mx.fill();dirty=true});
+  mk.addEventListener('pointermove',e=>{if(!pt)return;const p=pos(e);mx.beginPath();mx.moveTo(pt[0],pt[1]);mx.lineTo(p[0],p[1]);mx.stroke();pt=p});
+  const up=()=>{pt=null};mk.addEventListener('pointerup',up);mk.addEventListener('pointercancel',up);
+  const snap=()=>{hist.push(ctx.getImageData(0,0,cv.width,cv.height));if(hist.length>8)hist.shift()};
+  const clear=()=>{mx.clearRect(0,0,mk.width,mk.height);dirty=false};
+  const run=()=>{if(busy)return;if(!dirty){toast(Lg('ارسم فوق الشيء اللي عايز تشيله الأول','Paint over the object first'));return}
+   busy=true;st.textContent=Lg('جارٍ المعالجة…','Working…');
+   setTimeout(()=>{try{const w=cv.width,h=cv.height,id=ctx.getImageData(0,0,w,h),md=mx.getImageData(0,0,w,h).data,m=new Uint8Array(w*h);
+     for(let i=0;i<w*h;i++)m[i]=md[i*4+3]>40?1:0;snap();inpaint(w,h,id.data,m);ctx.putImageData(id,0,0);clear();hap('ok');st.textContent=Lg('تمت الإزالة — كرّر أو احفظ','Removed — repeat or save')}catch(e){console.error(e);st.textContent=Lg('تعذّرت المعالجة','Could not process')}busy=false},30)};
+  const st=el('small',{class:'s22es'},Lg('ارسم بإصبعك فوق الشيء اللي عايز تشيله ثم اضغط «إزالة»','Paint over what you want to remove, then tap Remove'));
+  const sl=el('input',{type:'range',min:8,max:60,value:size,'aria-label':Lg('حجم الفرشاة','Brush size'),oninput:e=>{size=+e.target.value}});
+  ov.append(el('div',{class:'ptb'},el('button',{class:'ib','aria-label':Lg('إغلاق','Close'),html:svg('close'),onclick:()=>ov.remove()}),el('b',{},Lg('ممحاة الأشياء','Object eraser')),el('span',{}),btn(Lg('حفظ','Save'),()=>{const url=cv.toDataURL('image/jpeg',.88);ov.remove();done(url)},'pri')),
+   box,st,el('div',{class:'s22ec'},el('label',{},Lg('حجم الفرشاة','Brush'),sl)),
+   el('div',{class:'ac'},btn(Lg('مسح التحديد','Clear mask'),clear,'ghost'),btn(Lg('تراجع','Undo'),()=>{if(hist.length){const d=hist.pop();ctx.putImageData(d,0,0);clear()}},'ghost'),btn(Lg('إزالة','Remove'),run,'pri')),
+   el('div',{class:'s22note'},Lg('محاكاة بسيطة: تُملأ المنطقة من ألوان ما حولها، وليست ذكاءً اصطناعياً توليدياً — الخلفيات المعقدة قد تظهر ضبابية.','A simple simulation: the area is filled from the colors around it, not generative AI — busy backgrounds may look blurry.')));
+  tr(ov);document.getElementById('screen').append(ov);
+  const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height));cv.width=mk.width=Math.max(1,Math.round(im.width*k));cv.height=mk.height=Math.max(1,Math.round(im.height*k));box.style.aspectRatio=cv.width+'/'+cv.height;ctx.drawImage(im,0,0,cv.width,cv.height)};
+  im.onerror=()=>{toast(Lg('تعذّر فتح الصورة','Could not open the image'));ov.remove()};im.src=src;
+  return ov};
+ DX22.eraser=eraser;
+ if(APPS.gal){const _g=APPS.gal.b;APPS.gal.b=function(root){const inst=_g.apply(this,arguments);
+  try{const sp=$('.gv .tb > span',root);
+   if(sp&&!sp.querySelector('.s22eb')){
+    const b=el('button',{class:'ib s22eb','aria-label':Lg('ممحاة الأشياء','Object eraser'),html:svg('eraser22'),onclick:()=>{
+     const d=$('.gv .md>div',root),m=d&&/url\((["']?)(.*)\1\)/.exec(d.style.backgroundImage||''),s=m&&m[2];
+     if(!s){toast(Lg('اختر صورة حقيقية (مش خلفية تجريبية)','Pick a real photo (not a demo tile)'));return}
+     eraser(s,u=>{PHOTOS.unshift(u);if(PHOTOS.length>40)PHOTOS.pop();root.dispatchEvent(new Event('shown'));const cb=$('.gv .tb button[aria-label="إغلاق"]',root);cb&&cb.click();toast(Lg('تم حفظ نسخة بعد الإزالة','Saved a copy with the object removed'))})}});
+    b.style.display=B2()?'':'none';sp.prepend(b)}}catch(e){console.error('eraser hook',e)}
+  return inst}}
+
+ /* ---- 4) Security and privacy page (replaces the "not available" row) ---- */
+ SETT.sec22=Lg('الأمان والخصوصية','Security and privacy');OWN.add('sec22');
+ const secPage=(sc,push,render,pop)=>{
+  const u=U();sc.innerHTML='';const X=S.sec22=S.sec22||{bio:true,ind:true,blk:false,fmm:true};
+  const T=(k,g,bg,t,s)=>u.rowEl({g:u.gl(g,'#fff'),bg,t,s,tog:{on:!!X[k],fn:v=>{X[k]=v;save();render()}}});
+  const L=(g,bg,t,s,fn)=>u.rowEl({g:u.gl(g,'#fff'),bg,t,s,fn});
+  sc.append(el('i',{class:'set21mark'}),u.hd2(Lg('الأمان والخصوصية','Security and privacy'),pop),
+   el('div',{class:'s21sec'},Lg('الحماية','Protection')),
+   u.gEl(T('bio','person','#2f6cf6',Lg('القفل الحيوي','Biometrics'),Lg('بصمة ووجه — محاكاة','Fingerprint and face — simulation')),
+    T('blk','check','#17a39a',Lg('Auto Blocker','Auto Blocker'),Lg('يمنع التطبيقات من مصادر غير معروفة','Blocks apps from unknown sources')),
+    T('fmm','devices','#e5534b',Lg('Find My Mobile','Find My Mobile'),Lg('تحديد موقع الهاتف إذا ضاع','Locate the phone if it is lost'))),
+   el('div',{class:'s21sec'},Lg('الخصوصية','Privacy')),
+   u.gEl(T('ind','image','#6a5af0',Lg('مؤشرات الكاميرا والميكروفون','Camera and mic indicators'),Lg('نقطة خضراء عند الاستخدام','A green dot while in use')),
+    L('lock','#2f6cf6',Lg('مدير الأذونات','Permission manager'),Lg('الكاميرا 6 · الميكروفون 4 · الموقع 9','Camera 6 · Microphone 4 · Location 9'),()=>toast(Lg('عرض الأذونات التفصيلية غير متاح في المحاكاة','Detailed permissions are not available in the simulation'))),
+    L('check','#31b94d',Lg('تحديثات الأمان','Security updates'),Lg('آخر تحديث: ديسمبر 2026','Last update: December 2026'),()=>push('update'))),
+   el('div',{class:'s22note'},Lg('هذه الإعدادات للعرض فقط ولا تحمي بياناتك فعلياً.','These switches are for display only and do not actually protect your data.')));
+  tr(sc)};
+ window.SETX.push((p,sc,render,push,pop)=>{
+  if(p==='sec22'&&U()){secPage(sc,push,render,pop);setTimeout(()=>{const a=sc.closest('.app');if(a)a.classList.add('blue21')},20);return}
+  if(p==='root'&&U()){
+   let n=0;const t=setInterval(()=>{n++;
+    const r=[...sc.querySelectorAll('.s21r,.row')].find(x=>/الأمان والخصوصية|Security and privacy/.test(x.textContent)&&!x.__s22);
+    if(r){r.__s22=1;r.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();push('sec22')},true);clearInterval(t)}
+    if(n>25)clearInterval(t)},120)}
+ });
+
+ /* English mode: the base page builder drops a few rows once their labels are translated; put them back */
+ window.SETX.push((p,sc,render,push,pop)=>{
+  if(p!=='root'||!U()||S.lang!=='en')return;
+  let n=0;const t=setInterval(()=>{n++;
+   if(!sc.querySelector('.s21acct')){if(n>25)clearInterval(t);return}
+   if(n<7)return;clearInterval(t);
+   const has=re=>[...sc.querySelectorAll('.s21r,.row')].some(x=>re.test(x.textContent));
+   const need=[[/Security and privacy|الأمان والخصوصية/,'lock','#14b8a6','Security and privacy','Biometrics · Permissions',()=>push('sec22')],
+    [/Battery|البطارية/,'bars','#3dbb61','Battery and device care','Battery · Device care',()=>push('battery')],
+    [/Software update|تحديث البرنامج/,'check','#3e91ff','Software update','Download and install',()=>push('update')],
+    [/About phone|حول الهاتف/,'devices','#7a8499','About phone','Device information',()=>push('about')]].filter(x=>!has(x[0]));
+   if(!need.length)return;
+   const g=U().gEl(...need.map(x=>U().rowEl({g:U().gl(x[1],'#fff'),bg:x[2],t:x[3],s:x[4],fn:x[5]})));
+   sc.insertBefore(g,sc.lastElementChild)},120)});
+
+ /* ---- 5) deeper Settings search (Beta 2): finds items inside pages ---- */
+ const IDX=[['السطوع','Brightness','display'],['درع راحة العين','Eye comfort shield','display'],['حجم الخط','Font size','display'],['معدل التحديث','Refresh rate','display'],['لون التمييز','Accent color','display'],['الوضع الداكن','Dark mode','display'],['اللغة','Language','display'],['نمط التنقل','Navigation mode','display'],
+  ['مستوى الصوت','Volume','sound'],['وضع الصوت','Sound mode','sound'],['شدة الاهتزاز','Vibration intensity','sound'],['نغمة الإشعارات','Notification sound','sound'],
+  ['عدم الإزعاج','Do not disturb','notif'],['إشعارات المتصفح','Browser notifications','notif'],['الروتين','Routine','routines'],['الأوضاع','Modes','modes'],
+  ['الخلفيات','Wallpapers','wall'],['لوحة الألوان','Color palette','wall'],['شكل الأيقونات','Icon shape','appear'],['الخط','Font','appear'],['خلفية متحركة','Animated wallpaper','appear'],
+  ['توفير الطاقة','Power saving','battery'],['استهلاك البطارية','Battery usage','battery'],['نوع قفل الشاشة','Lock screen type','lockset'],['Always On Display','Always On Display','lockset'],['نمط الساعة','Clock style','lockset'],['الرقم السري','PIN','lockset'],
+  ['Wi-Fi','Wi-Fi','wifi21'],['البلوتوث','Bluetooth','conn'],['وضع الطيران','Airplane mode','conn'],['NFC','NFC','conn'],['Quick Share','Quick Share','cdev'],['Galaxy Buds','Galaxy Buds','cdev'],
+  ['حساب Samsung','Samsung account','acct21'],['المزامنة','Sync','acct21'],['تحديث البرنامج','Software update','update'],['إصدار One UI','One UI version','about'],['المنطقة الزمنية','Time zone','about'],['معلومات الجهاز','Device info','about'],
+  ['القفل الحيوي','Biometrics','sec22'],['Auto Blocker','Auto Blocker','sec22'],['الأذونات','Permissions','sec22'],['النسخ الاحتياطي','Backup','backup'],
+  ['المترجم','Translator',null,'interp'],['ممحاة الأشياء','Object eraser',null,'gal'],['Note Assist','Note Assist',null,'notes']];
+ const PN={display:['الشاشة','Display'],sound:['الأصوات والاهتزاز','Sounds and vibration'],notif:['الإشعارات','Notifications'],routines:['الروتينات','Routines'],modes:['الأوضاع والروتينات','Modes and Routines'],wall:['الخلفية والنمط','Wallpaper and style'],appear:['المظهر','Appearance'],battery:['البطارية','Battery'],lockset:['شاشة القفل','Lock screen'],wifi21:['Wi-Fi','Wi-Fi'],conn:['الاتصالات','Connections'],cdev:['الأجهزة المتصلة','Connected devices'],acct21:['حساب Samsung','Samsung account'],update:['تحديث البرنامج','Software update'],about:['حول الهاتف','About phone'],sec22:['الأمان والخصوصية','Security and privacy'],backup:['النسخ الاحتياطي','Backup']};
+ const nrm=s=>s.toLowerCase().replace(/[\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+ DX22.search=q=>{q=nrm(q.trim());if(!q)return[];return IDX.filter(e=>nrm(e[0]).includes(q)||nrm(e[1]).includes(q)).slice(0,8)};
+ window.SETX.push((p,sc,render,push,pop)=>{
+  if(p!=='root'||!U())return;
+  let n=0;const t=setInterval(()=>{n++;
+   const inp=sc.querySelector('.s21sbox input');
+   if(inp&&!inp.__s22){inp.__s22=1;clearInterval(t);
+    const box=el('div',{class:'s22deep'});inp.closest('.s21sbox').after(box);
+    inp.addEventListener('input',()=>{box.innerHTML='';if(!B2())return;const R=DX22.search(inp.value);if(!R.length)return;
+     box.append(el('div',{class:'s21sec'},Lg('نتائج داخل الصفحات','Results inside pages')));
+     box.append(U().gEl(...R.map(e=>U().rowEl({g:U().gl('search','#fff'),bg:'#5b6df0',t:Lg(e[0],e[1]),s:e[3]?Lg('تطبيق','App'):Lg(PN[e[2]]?PN[e[2]][0]:'',PN[e[2]]?PN[e[2]][1]:''),fn:()=>{if(e[3])openApp(e[3]);else push(e[2])}}))));
+     const none=sc.lastElementChild;if(none&&/ما لقيناش|No results/.test(none.textContent))none.style.display='none'})}
+   if(n>30)clearInterval(t)},120)});
+
+ /* ---- OTA v12 ---- */
+ const NOTES2=[Lg('المترجم: تطبيق ترجمة بقاموس محلي يعمل بدون إنترنت','Translator: an offline app with a small local dictionary'),
+  Lg('Note Assist في Samsung Notes: تلخيص وتنسيق وقائمة مهام وعنوان مقترح','Note Assist in Samsung Notes: summarize, format, checklist and a suggested title'),
+  Lg('ممحاة الأشياء في الاستوديو: ارسم فوق الشيء لإزالته','Object eraser in Studio: paint over an object to remove it'),
+  Lg('بحث أعمق في الإعدادات يصل إلى العناصر داخل الصفحات','Deeper Settings search that reaches items inside pages'),
+  Lg('صفحة الأمان والخصوصية الجديدة','A new Security and privacy page'),
+  Lg('كل ميزات الذكاء هنا محاكاة محلية تعمل على جهازك','All AI-style features here are local simulations on your device')];
+ function on12(){
+  addInterp();
+  try{const rg=running.find(x=>x.id==='gal');if(rg)closeApp(rg)}catch(e){}
+  try{const rn=running.find(x=>x.id==='notes');if(rn)closeApp(rn)}catch(e){}
+ }
+ function addU12(){if(UPDATES.some(u=>u.v===12))return;
+  UPDATES.push({v:12,name:'One UI 9.5 Beta 2',size:'412 MB',date:Lg('ديسمبر 2026','December 2026'),notes:NOTES2,init(){try{on12()}catch(e){console.error('on12',e)}}})}
+ try{
+  const _au=applyUpdates;
+  applyUpdates=function(){if((S.sysver||1)>=11)addU12();return _au.apply(this,arguments)};
+  const _os=window.OSVER;window.OSVER=()=>(S.sysver||1)>=12?'9.5 Beta 2':_os();
+  if((S.sysver||1)>=11){addU12();applyUpdates()}
+ }catch(e){console.error('ota12',e)}
+ if(APPS.interp||B2()){try{addInterp()}catch(e){}}
+
+ /* the base shows the One UI 9.0 tour after every update; beta builds get their own what's-new card */
+ try{
+  const _st=window.showTour;
+  window.showTour=function(u){
+   if(!u||!(u.v>=11))return _st.apply(this,arguments);
+   const scr=document.getElementById('screen');if(!scr||scr.querySelector('.s22wn'))return;
+   const ic=['translate','wand22','eraser22','search','check','sparkle'];
+   const ov=el('div',{class:'s22wn',role:'dialog','aria-label':Lg('ما الجديد','What is new')},
+    el('div',{class:'hd'},el('span',{class:'bd'},'BETA'),el('b',{},u.name),el('small',{},Lg('ما الجديد في هذا التحديث','What is new in this update'))),
+    el('div',{class:'ls'},...(u.notes||[]).map((n,i)=>el('div',{class:'it'},el('i',{html:svg(ic[i]||'sparkle')}),el('span',{dir:'auto'},n)))),
+    el('button',{class:'s22b pri',onclick:()=>{ov.classList.remove('on');setTimeout(()=>ov.remove(),300)}},Lg('ابدأ','Start')));
+   scr.append(ov);tr(ov);requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('on')))};
+ }catch(e){console.error('tour22',e)}
+
+ /* ---- what's new in 0.6 ---- */
+ DX22.notes=()=>[
+  ['sparkle',Lg('جرافيكس جديد','New graphics'),Lg('أيقونات بعمق ولمعة، ويدجتات زجاجية، ضوء متحرك خفيف وخلفيات حريرية جديدة بألوان متعددة.','Icons with depth and gloss, glass widgets, a subtle drifting light and new silk wallpapers in several palettes.')],
+  ['settings',Lg('كل الإعدادات بتصميم جديد','Every Settings page redesigned'),Lg('الصوت والإشعارات والشاشة والبطارية وغيرها بنفس هيدر One UI الجديد ومفاتيح وسلايدرات محدّثة، وصفحة حساب Samsung والأمان والخصوصية.','Sound, Notifications, Display, Battery and more share the new header with updated switches and sliders, plus a Samsung account page and Security and privacy.')],
+  ['gal',Lg('صفحة رئيسية 2 وطقس موسمي','Home page 2 and seasonal weather'),Lg('ويدجت بطارية وتقويم، وحرارة تتغير بحسب الموسم والمنطقة الزمنية من جهازك.','Battery and calendar widgets, with temperature following the season and your device time zone.')],
+  ['cloud',Lg('تحديث One UI 9.5 بيتا 2','One UI 9.5 Beta 2 update'),Lg('المترجم، Note Assist، ممحاة الأشياء وبحث أعمق — محاكاة محلية.','Translator, Note Assist, object eraser and deeper search — local simulations.')]];
+
 })();
 </script>
 <script>
