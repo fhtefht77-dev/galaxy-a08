@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="light dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Astra One"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Astra One</title><script>window.APP_VER="0.6";window.APP_NAME="Astra One"</script></head><body>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#000000"><meta name="color-scheme" content="light dark"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Astra One"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>Astra One</title><script>window.APP_VER="0.7";window.APP_NAME="Astra One"</script></head><body><div id="x6splash" style="position:fixed;inset:0;z-index:99999;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font:300 30px sans-serif;letter-spacing:3px;transition:opacity .4s;pointer-events:none">Astra One</div><style>#x6splash.off{opacity:0}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Cairo:wght@400;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Cairo:wght@400;600&display=swap"></noscript>
@@ -988,10 +988,10 @@ function ClockApp(root){
       const drawLaps=()=>{laps.innerHTML='';sw0.laps.forEach((l,i)=>laps.append(el('div',{},el('span',{},'لفة '+(sw0.laps.length-i)),el('span',{},ft(l)))))};
       draw();drawLaps();if(sw0.run){sw0.start=performance.now()-sw0.t;timers.push(setInterval(()=>{sw0.t=performance.now()-sw0.start;big.textContent=ft(sw0.t)},31))}
       sc.append(big,btns,laps)}
-    if(tab==='timer'){let left=300,run=false;const big=el('div',{class:'bigtime'}),btns=el('div',{class:'rnd'});
+    if(tab==='timer'){let left=300,run=false,tot=300;window.__clk=()=>run&&left>0?{left,total:Math.max(tot,left)}:null;const big=el('div',{class:'bigtime'}),btns=el('div',{class:'rnd'});
       const show=()=>big.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');show();
-      const draw=()=>{btns.innerHTML='';btns.append(el('button',{onclick:()=>{clr();run=false;left=300;show();draw()}},'إعادة'),
-        el('button',{class:run?'stop':'go',onclick:()=>{if(run){run=false;clr()}else{run=true;timers.push(setInterval(()=>{left--;show();if(left<=0){clr();run=false;left=0;toast('انتهى المؤقت');try{ring({l:'انتهى المؤقت',timer:true})}catch(e){}draw()}},1000))}draw()}},run?'إيقاف':'ابدأ'))};
+      const draw=()=>{btns.innerHTML='';btns.append(el('button',{onclick:()=>{clr();run=false;left=300;tot=300;show();draw()}},'إعادة'),
+        el('button',{class:run?'stop':'go',onclick:()=>{if(run){run=false;clr()}else{run=true;tot=left;timers.push(setInterval(()=>{left--;show();if(left<=0){clr();run=false;left=0;toast('انتهى المؤقت');try{ring({l:'انتهى المؤقت',timer:true})}catch(e){}draw()}},1000))}draw()}},run?'إيقاف':'ابدأ'))};
       draw();sc.append(big,seg([['60','1 د'],['300','5 د'],['600','10 د'],['900','15 د']],'300',k=>{left=+k;show()}),btns)}
     root.append(sc);
     const tabs=el('div',{class:'tabs'});[['alarm','المنبه'],['world','العالمية'],['sw','ساعة الإيقاف'],['timer','المؤقت']].forEach(([k,n])=>tabs.append(el('button',{class:k===tab?'on':'',onclick:()=>{tab=k;render()}},n)));
@@ -4081,8 +4081,8 @@ window.__runSetup=runSetup;if(!S.setupDone){const go0=()=>setTimeout(()=>{if(S.u
     const wOn=!!S.wifi&&!S.air,bOn=!!S.bt;
     const pl=(k,ic,t,sub,o)=>{const p=el('div',{class:'pill'+(o?' on':''),role:'button',tabindex:0},el('span',{class:'ci',html:svg(ic)}),el('div',{},el('b',{},t),el('small',{},sub)));lp(p,k);return p};
     pills.append(pl('wifi','wifi','Wi-Fi',wOn?(S.net||'متصل'):'إيقاف',wOn),pl('bt','bt','بلوتوث',bOn?'مفعّل':'إيقاف',bOn));
-    pgs.innerHTML='';const vis=ALL.filter(a=>!T.includes(a[0]));
-    for(let i=0;i<vis.length;i+=8){const g=el('div',{class:'pg2'});vis.slice(i,i+8).forEach(a=>{const q=el('div',{class:'sq2'+(on(a[0])?' on':''),role:'button',tabindex:0,'aria-pressed':on(a[0])?'true':'false'},el('span',{class:'c',html:svg(a[2])}),el('span',{},lab(a)));lp(q,a[0]);g.append(q)});pgs.append(g)}
+    pgs.innerHTML='';const rank=k=>{const i=(S.qord||[]).indexOf(k);return i<0?99:i};const vis=ALL.filter(a=>!T.includes(a[0])).sort((a,b)=>rank(a[0])-rank(b[0]));const per=S.qbig?6:8;
+    for(let i=0;i<vis.length;i+=per){const g=el('div',{class:'pg2'+(S.qbig?' big':'')});vis.slice(i,i+per).forEach(a=>{const q=el('div',{class:'sq2'+(on(a[0])?' on':''),role:'button',tabindex:0,'aria-pressed':on(a[0])?'true':'false'},el('span',{class:'c',html:svg(a[2])}),el('span',{},lab(a)));lp(q,a[0]);g.append(q)});pgs.append(g)}
     const n=pgs.children.length;dots.innerHTML='';dots.style.display=n>1?'flex':'none';for(let i=0;i<n;i++)dots.append(el('i',{class:i===0?'on':''}));
     auto.classList.toggle('on',!!S.adapt);if(!drag)setB(S.br);
     trTree(panelEl)}
@@ -4094,7 +4094,7 @@ window.__runSetup=runSetup;if(!S.setupDone){const go0=()=>setTimeout(()=>{if(S.u
     [['هاتف','phone'],['سماعة نغم','bt'],['تلفزيون الصالة','cast']].forEach(([n,i],j)=>{const r=el('button',{class:'r'+((S.out||0)===j?' on':'')},el('span',{html:svg(i),style:'width:24px'}),el('b',{},n));r.onclick=()=>{if(j===1&&!S.bt)set('bt',true);S.out=j;save();d.remove();renderT();renderM();toast('تم التحويل إلى '+n)};d.append(r)});
     d.append(el('button',{class:'done pbtn2',style:'width:100%;margin-top:8px;padding:12px',onclick:()=>d.remove()},'إغلاق'));panelEl.append(d);trTree(d)}
    function editT(){const e=el('div',{class:'sped',role:'dialog'},el('h3',{},'تعديل الأزرار'),el('div',{class:'note-s'},'اضغط على زر لإخفائه أو إظهاره'));const g=el('div',{class:'g'});
-    const draw=()=>{g.innerHTML='';ALL.forEach(a=>g.append(el('div',{class:'sq2'+(T.includes(a[0])?' off':''),role:'button',tabindex:0,onclick:()=>{const i=T.indexOf(a[0]);if(i>=0)T.splice(i,1);else T.push(a[0]);save();draw();renderT()}},el('span',{class:'c',html:svg(a[2])}),el('span',{},a[1]))));trTree(g)};draw();
+    const order=()=>{const r=k=>{const i=(S.qord||[]).indexOf(k);return i<0?99:i};return[...ALL].sort((a,b)=>r(a[0])-r(b[0]))};const move=(k,d)=>{const l=order().map(a=>a[0]),i=l.indexOf(k),j=i+d;if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];S.qord=l;save();draw();renderT()};const draw=()=>{g.innerHTML='';order().forEach(a=>g.append(el('div',{class:'sq2'+(T.includes(a[0])?' off':''),role:'button',tabindex:0,onclick:()=>{const i=T.indexOf(a[0]);if(i>=0)T.splice(i,1);else T.push(a[0]);save();draw();renderT()}},el('span',{class:'c',html:svg(a[2])}),el('span',{},a[1]),el('span',{class:'x6mv'},el('button',{'aria-label':'قبل',onclick:e=>{e.stopPropagation();move(a[0],-1)}},S.lang==='en'?'‹':'›'),el('button',{'aria-label':'بعد',onclick:e=>{e.stopPropagation();move(a[0],1)}},S.lang==='en'?'›':'‹')))));g.append(el('button',{class:'done',style:'grid-column:1/-1',onclick:()=>{S.qbig=!S.qbig;save();draw();renderT()}},S.qbig?(S.lang==='en'?'Normal buttons':'أزرار عادية'):(S.lang==='en'?'Large buttons':'أزرار كبيرة')));trTree(g)};draw();
     e.append(g,el('button',{class:'done',onclick:()=>e.remove()},'تم'));panelEl.append(e);trTree(e)}
    /* notifications */
    const appOf={'الرسائل':'msg','التقويم':'cal','دردشة':'chat2','البطارية':'settings'};
@@ -5070,7 +5070,7 @@ UPDATES.push({v:11,name:'One UI 9.0 Studio',size:'—',date:'ديسمبر 2026',
    const b=el('div',{class:'prow'});
    if(o.mode==='crop')b.append(...[['⟲ يسار',()=>rot(-1)],['⟳ يمين',()=>rot(1)],['↔ قلب أفقي',()=>flip(true)],['↕ قلب رأسي',()=>flip(false)],['1:1',()=>crop(1)],['4:3',()=>crop(4/3)],['3:4',()=>crop(3/4)],['16:9',()=>crop(16/9)],['9:16',()=>crop(9/16)]].map(([n,f])=>el('button',{onclick:f},n)));
    else if(o.mode==='adj')b.append(slw('السطوع','br',-50,50),slw('التباين','ct',-50,50),slw('التشبع','sa',-80,80));
-   else if(o.mode==='fil')b.append(...[['n','أصلي'],['b','أبيض وأسود'],['w','دافئ'],['c','بارد'],['v','قديم'],['f','حيوي'],['d','درامي']].map(([k,n])=>el('button',{class:o.f===k?'on':'',onclick:()=>{o.f=k;live();panel()}},n)));
+   else if(o.mode==='fil')b.append(...[['n','أصلي'],['b','أبيض وأسود'],['w','دافئ'],['c','بارد'],['v','قديم'],['f','حيوي'],['d','درامي']].map(([k,n])=>el('button',{class:o.f===k?'on':'',onclick:()=>{o.f=k;live();panel()}},n)),el('button',{class:'x6pt',onclick:()=>{tf(t=>{const W=t.width=cv.width,H=t.height=cv.height,g=t.getContext('2d');g.filter='blur('+Math.max(4,W/70)+'px)';g.drawImage(cv,0,0);g.filter='none';g.beginPath();g.ellipse(W/2,H*.52,W*.3,H*.4,0,0,7);g.clip();g.drawImage(cv,0,0)});toast(S.lang==='en'?'Background blurred (center of the photo). Undo is above':'اتغبّشت الخلفية حوالين وسط الصورة، وتقدر تتراجع')}},S.lang==='en'?'Portrait':'بورتريه'));
    else if(o.mode==='draw')b.append(colRow(),el('div',{class:'slw'},slrow('سمك القلم',o.size,2,24,v=>{o.size=+v})));
    else if(o.mode==='txt')b.append(el('input',{class:'ifld',value:o.txt,placeholder:'اكتب النص ثم اضغط على الصورة','aria-label':'النص',oninput:e=>{o.txt=e.target.value}}),colRow());
    else b.append(...['😀','😍','😎','🔥','⭐','❤️','🎉','👍','🌈','☀️','🌙','🦋'].map(s=>el('button',{class:'stk'+(o.stk===s?' on':''),onclick:()=>{o.stk=s;panel()}},s)));
@@ -9126,7 +9126,7 @@ html.ou-nav .app>.scroll{animation:ouPage .34s cubic-bezier(.2,.8,.2,1) backward
  DX16.live={set(k,o){live[k]=o;nbDraw()},del(k){delete live[k];nbDraw()}};
  function nbPick(){
   if(!NEW())return null;
-  if(live.call)return live.call;if(live.care)return live.care;if(live.sport)return live.sport;
+  if(live.call)return live.call;if(live.care)return live.care;if(live.tmr)return live.tmr;if(live.sport)return live.sport;
   try{if(typeof MU!=='undefined'&&MU.play){const t=MU.T[MU.i];return{k:'music',icon:'music',col:t[5][0],title:t[0],sub:t[1],prog:MU.pos/t[2],ctl:1,open:'music'}}}catch(e){}
   if(S.charging)return{k:'chg',icon:'bat',col:'#34c759',title:T('جارٍ الشحن','Charging'),sub:S.bat+'%',prog:S.bat/100,open:'settings'};
   return null}
@@ -10045,6 +10045,251 @@ html[data-theme=dark] .s22wn{background:linear-gradient(170deg,#12142a,#1b1530 6
 .s22wn .it i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#7b61f5,#2f6cf6);color:#fff}
 .s22wn .it i svg{width:22px;height:22px;fill:currentColor}
 .s22wn .s22b{align-self:stretch;padding:14px}
+/* ===== dev23: reference-shot settings pages ===== */
+.x3p .x3c{background:var(--s21c);border-radius:calc(var(--q)*56);margin:0 calc(var(--q)*14) calc(var(--q)*30);overflow:hidden;direction:rtl}
+.x3r{display:flex;align-items:center;gap:calc(var(--q)*30);padding:calc(var(--q)*24) calc(var(--q)*40);min-height:calc(var(--q)*130);position:relative;cursor:pointer;direction:rtl}
+.x3c>*+.x3r::before,.x3sl+.x3sl::before,.x3md+.x3r::before{content:"";position:absolute;top:0;right:calc(var(--q)*42);left:calc(var(--q)*42);height:1px;background:var(--s21ln)}
+.x3t{flex:1;min-width:0;text-align:right}
+.x3t b,.x3sl b{display:block;font-size:calc(var(--q)*40);font-weight:600;color:var(--s21t);line-height:1.35}
+.x3t small{display:block;line-height:1.45;margin-top:calc(var(--q)*4)}
+.x3t small.v{font-size:calc(var(--q)*33);font-weight:600;color:#1b62f0;text-align:right}
+.x3t small.d{font-size:calc(var(--q)*30);color:var(--s21s)}
+html[data-theme=dark] .x3t small.v,html[data-theme=dark] .x3look a{color:#7fa8ff}
+.x3i{width:calc(var(--q)*82);height:calc(var(--q)*82);border-radius:calc(var(--q)*26);display:grid;place-items:center;flex:none;color:#1b62f0}
+.x3i svg{width:66%;height:66%}
+.x3i.gr{color:#6d7189}
+.x3fp .x3i{color:#3a55e8}.x3fp .x3i svg{width:100%;height:100%}
+.x3th2{width:calc(var(--q)*96);height:calc(var(--q)*96);border-radius:calc(var(--q)*24);flex:none}
+.x3go{width:calc(var(--q)*40);height:calc(var(--q)*40);color:var(--s21s);flex:none}
+.x3go svg{width:100%;height:100%}
+.x3nogo .x3go{display:none}
+.x3adv .x3go{transform:rotate(-90deg);transition:transform .2s}.x3adv.open .x3go{transform:rotate(90deg)}
+.x3tg{display:flex;align-items:center;gap:calc(var(--q)*30);flex:none}
+.x3tg i{width:1px;height:calc(var(--q)*70);background:var(--s21ln)}
+.x3md{display:grid;grid-template-columns:repeat(3,1fr);padding:calc(var(--q)*16)}
+.x3md button{border:0;background:none;border-radius:calc(var(--q)*40);padding:calc(var(--q)*30) 0 calc(var(--q)*16);display:flex;flex-direction:column;align-items:center;gap:calc(var(--q)*12);color:var(--s21s);font:inherit;cursor:pointer}
+.x3md button+button:not(.on){border-right:1px solid var(--s21ln);border-radius:0}
+.x3md span{width:calc(var(--q)*70);height:calc(var(--q)*70)}.x3md span svg{width:100%;height:100%}
+.x3md b{font-size:calc(var(--q)*36);font-weight:600}
+.x3md i{width:calc(var(--q)*52);height:calc(var(--q)*52);border-radius:50%;box-sizing:border-box;visibility:hidden;border:calc(var(--q)*5) solid #1b62f0;background:radial-gradient(#1b62f0 0 42%,transparent 48%)}
+.x3md button.on{background:rgba(60,110,240,.18);color:#1b62f0}.x3md button.on i{visibility:visible}
+.x3sl{display:flex;align-items:center;gap:calc(var(--q)*30);padding:calc(var(--q)*20) calc(var(--q)*40);position:relative}
+.x3sl>div{flex:1;min-width:0;text-align:right}
+input.x3range{-webkit-appearance:none;appearance:none;width:100%;height:calc(var(--q)*56);background:none;margin:0;direction:ltr;touch-action:pan-y}
+input.x3range::-webkit-slider-runnable-track{height:calc(var(--q)*10);border-radius:9px;background:linear-gradient(90deg,#1b62f0 var(--p),rgba(120,125,160,.35) var(--p))}
+input.x3range::-webkit-slider-thumb{-webkit-appearance:none;width:calc(var(--q)*42);height:calc(var(--q)*42);border-radius:50%;background:#1b62f0;margin-top:calc(var(--q)*-16);border:0}
+input.x3range::-moz-range-track{height:calc(var(--q)*10);border-radius:9px;background:linear-gradient(90deg,#1b62f0 var(--p),rgba(120,125,160,.35) var(--p))}
+input.x3range::-moz-range-thumb{width:calc(var(--q)*42);height:calc(var(--q)*42);border-radius:50%;background:#1b62f0;border:0}
+.x3sum{display:flex;align-items:center;gap:calc(var(--q)*28);padding:calc(var(--q)*20) calc(var(--q)*40) 0;min-height:calc(var(--q)*230)}
+.x3sum>.x3t{align-self:center;padding-bottom:calc(var(--q)*20)}
+.x3mini{align-self:flex-end;width:calc(var(--q)*216);height:calc(var(--q)*200);border-radius:calc(var(--q)*32) calc(var(--q)*32) 0 0;background:#5b72ad;border:calc(var(--q)*4) solid #2b468f;border-bottom:0;display:flex;flex-direction:column;align-items:center;gap:calc(var(--q)*18);padding-top:calc(var(--q)*26);box-sizing:border-box;color:#fff;flex:none}
+.x3mini b{font-size:calc(var(--q)*36)}
+.x3mini span{width:90%;height:calc(var(--q)*66);border-radius:calc(var(--q)*18);background:#eef1fb;display:grid;grid-template-columns:calc(var(--q)*34) 1fr;gap:calc(var(--q)*5) calc(var(--q)*12);align-content:center;padding:0 calc(var(--q)*12);box-sizing:border-box;direction:ltr}
+.x3mini i{grid-row:span 2;width:calc(var(--q)*34);height:calc(var(--q)*34);border-radius:30%;background:#1b62f0}
+.x3mini u{height:calc(var(--q)*8);border-radius:9px;background:#b8bfd8;display:block}
+.x3p .x3look{background:var(--s21hero);padding:calc(var(--q)*30) calc(var(--q)*46);text-align:right}
+.x3look h4{margin:0 0 calc(var(--q)*8);font-size:calc(var(--q)*36);color:var(--s21t)}
+.x3look a{display:block;font-size:calc(var(--q)*36);font-weight:600;color:#1b62f0;padding:calc(var(--q)*10) 0;cursor:pointer}
+.x3ths{display:grid;grid-template-columns:1fr 1fr;padding:calc(var(--q)*26) 0 calc(var(--q)*20);border-bottom:1px solid var(--s21ln)}
+.x3th{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:calc(var(--q)*18);font:inherit;color:var(--s21t);cursor:pointer}
+.x3th .m{width:calc(var(--q)*290);height:calc(var(--q)*178);border-radius:calc(var(--q)*22);background:#dfe2ee;border:calc(var(--q)*5) solid #c2c7da;box-sizing:border-box;display:grid;place-items:center}
+.x3th .m span{width:82%;height:68%;background:#f6f7fc;border-radius:calc(var(--q)*18);display:grid;grid-template-columns:auto 1fr;align-items:center;gap:calc(var(--q)*14) calc(var(--q)*26);padding:0 calc(var(--q)*22);box-sizing:border-box;direction:ltr}
+.x3th .m i{width:calc(var(--q)*32);height:calc(var(--q)*32);border-radius:50%;background:#1b7cf5}
+.x3th .m u{height:calc(var(--q)*17);border-radius:9px;background:#c3c8da;display:block}
+.x3th.dk .m{background:#232636;border-color:#3a3e52}.x3th.dk .m span{background:#383c4e}.x3th.dk .m u{background:#5d6177}.x3th.dk .m i+u+i{background:#d9dbe6}
+.x3th b{font-size:calc(var(--q)*33);font-weight:600}.x3th.on b{color:#1b62f0}
+.x3th em{width:calc(var(--q)*52);height:calc(var(--q)*52);border-radius:50%;box-sizing:border-box;border:calc(var(--q)*5) solid #9498ad}
+.x3th.on em{border-color:#1b62f0;background:radial-gradient(#1b62f0 0 42%,transparent 48%)}
+.x3pvs{display:flex;justify-content:center;gap:calc(var(--q)*62);margin:0 0 calc(var(--q)*30);direction:rtl}
+.x3pw{display:flex;flex-direction:column;align-items:center;gap:calc(var(--q)*20);cursor:pointer}
+.x3pw>span{font-size:calc(var(--q)*32);font-weight:600;color:var(--s21t)}
+.x3pv{width:calc(var(--q)*330);height:calc(var(--q)*640);border-radius:calc(var(--q)*34);overflow:hidden;position:relative;color:#fff;display:flex;flex-direction:column;align-items:center;box-shadow:0 6px 18px rgba(20,24,60,.22)}
+.x3pv b{line-height:1.1;direction:ltr}
+.x3pv.lk em{width:calc(var(--q)*36);height:calc(var(--q)*36);margin-top:calc(var(--q)*30);font-style:normal}
+.x3pv.lk em svg{width:100%;height:100%}
+.x3pv.lk>b{font-size:calc(var(--q)*82);margin-top:calc(var(--q)*16)}
+.x3pv>small{font-size:calc(var(--q)*25);opacity:.92}
+.x3pv.lk u{position:absolute;bottom:calc(var(--q)*16);left:calc(var(--q)*16);width:calc(var(--q)*56);height:calc(var(--q)*56);border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center}
+.x3pv.lk u.r{left:auto;right:calc(var(--q)*16)}
+.x3pv u svg{width:58%;height:58%}
+.x3pv.ad{background:#000}
+.x3pv.ad>b{font-size:calc(var(--q)*68);font-weight:400;margin-top:calc(var(--q)*90)}
+.x3pv.ad i{width:calc(var(--q)*130);height:calc(var(--q)*130);border-radius:50%;margin-top:calc(var(--q)*70);border:calc(var(--q)*7) solid #3f7dff;border-right-color:#9a5cff;box-shadow:0 0 calc(var(--q)*30) #4a5cff,inset 0 0 calc(var(--q)*24) #4a5cff}
+.x3pv .ww{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--q)*18);width:88%;margin-top:calc(var(--q)*70);direction:ltr}
+.x3pv .ww>span{background:rgba(30,45,90,.72);border-radius:calc(var(--q)*22);height:calc(var(--q)*112);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.x3pv .ww b{font-size:calc(var(--q)*38)}.x3pv .ww small{font-size:calc(var(--q)*17);white-space:nowrap}
+.x3pv .srch{width:88%;height:calc(var(--q)*52);border-radius:99px;background:rgba(255,255,255,.9);margin-top:calc(var(--q)*90);flex:none}
+.x3pv .ap,.x3pv .dk{display:flex;justify-content:space-between;width:84%;direction:ltr}
+.x3pv .ap{margin-top:calc(var(--q)*50)}
+.x3pv .dk{position:absolute;bottom:calc(var(--q)*40)}
+.x3pv .ap i,.x3pv .dk i{width:calc(var(--q)*58);height:calc(var(--q)*58);border-radius:32%;display:grid;place-items:center}
+.x3pv .ap i svg,.x3pv .dk i svg{width:60%;height:60%;fill:#fff}
+.x3more{animation:x3in .2s ease}.x3more[hidden]{display:none}
+@keyframes x3in{from{opacity:0;transform:translateY(8px)}}
+.x3sample{text-align:center;color:var(--s21t);font-size:calc(var(--q)*40)}
+.x3ov{position:absolute;inset:0;z-index:45;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;padding:0 10px 14px;box-sizing:border-box;direction:rtl}
+.x3dl{width:100%;background:#fafaff;color:#14151c;border-radius:28px;padding:18px 16px 10px;max-height:75%;overflow:auto}
+html[data-theme=dark] .x3dl{background:#1d1f2c;color:#f2f3fa}
+.x3dl h3{margin:0 6px 10px;font-size:1.1em}
+.x3op{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:inherit;font:inherit;padding:12px 6px;text-align:right;cursor:pointer}
+.x3op i{width:20px;height:20px;border-radius:50%;border:2px solid #9498ad;box-sizing:border-box;flex:none}
+.x3op.on i{border-color:#1b62f0;background:radial-gradient(#1b62f0 0 45%,transparent 52%)}
+.x3cl{display:block;width:100%;border:0;background:none;color:#1b62f0;font:inherit;font-weight:700;padding:12px;cursor:pointer}
+.x3sbn{display:inline-flex;gap:3px;margin-inline-start:6px;vertical-align:middle}
+.x3sbn i{width:12px;height:12px;display:grid;place-items:center;font-style:normal}
+.x3sbn svg{width:12px;height:12px;fill:currentColor}
+.x3sbn i.n{width:auto;min-width:14px;border-radius:7px;background:currentColor;font-size:9px}
+.x3sbn i.n{background:#1b62f0;color:#fff}
+#lock.x3-hide #lnotes .nt p,#lock.x3-hide #lnotes .nt .b>div{display:none}
+#lock.x3-none #lnotes,#lock.x3-nomedia .lmed,#lock.x3-noshort .lsh{display:none!important}
+.phone.x3-nopop .hup,#phone.x3-nopop .hup{display:none}
+#apps .x3p{zoom:var(--x3z,1)}
+#apps .scroll:not(.x3p){zoom:var(--x3z,1)}
+.aod.st-ring::after{content:"";width:130px;height:130px;border-radius:50%;margin-top:36px;border:6px solid #3f7dff;border-right-color:#9a5cff;box-shadow:0 0 28px #4a5cff,inset 0 0 20px #4a5cff;flex:none}
+.x3go svg,.x3i svg,.x3md svg,.x3pv.lk em svg,.x3pv u svg{fill:none!important;stroke:currentColor;stroke-width:1.9}
+.app:has(.x3p) .s21hd2 h1{font-size:calc(var(--q)*46);white-space:nowrap}
+.app:has(.x3p) .s21hd2.long h1{font-size:calc(var(--q)*38)}
+.x3pv .srch{display:flex;align-items:center;padding:0 calc(var(--q)*18);box-sizing:border-box;color:#5b4ff0;justify-content:flex-end}
+.x3pv .srch svg{width:calc(var(--q)*30);height:calc(var(--q)*30);fill:none}
+/* ===== dev24 ===== */
+.x4ic .x3i{border-radius:36%;color:#fff}
+.x4hero{background:var(--s21hero);border-radius:calc(var(--q)*56);margin:0 calc(var(--q)*14) calc(var(--q)*30);padding:calc(var(--q)*44) calc(var(--q)*40) calc(var(--q)*30);display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ck tx art" "go go art";align-items:center;gap:calc(var(--q)*26) calc(var(--q)*26);direction:rtl}
+.x4hero.care{grid-template-columns:1fr auto;grid-template-areas:"tx art" "go art"}
+.x4ck{grid-area:ck;width:calc(var(--q)*76);height:calc(var(--q)*76);border-radius:50%;background:#1b62f0;color:#fff;display:grid;place-items:center}
+.x4ck svg{width:66%;height:66%;fill:none;stroke:currentColor;stroke-width:2.8}
+.x4tx{grid-area:tx;text-align:right}
+.x4tx b{display:block;font-size:calc(var(--q)*52);color:var(--s21t)}
+.x4tx small{display:block;font-size:calc(var(--q)*31);color:var(--s21s);margin-top:calc(var(--q)*8)}
+.x4sh{grid-area:art;width:calc(var(--q)*180);height:calc(var(--q)*210)}.x4sh svg{width:100%;height:100%}
+.x4ring{grid-area:art;width:calc(var(--q)*280);height:calc(var(--q)*280);position:relative}
+.x4ring svg{width:100%;height:100%}
+.x4ring>b{position:absolute;left:0;right:0;top:50%;text-align:center;font-size:calc(var(--q)*68);color:var(--s21t);direction:ltr}
+.x4ring>b small{font-size:.5em}
+.x4go{grid-area:go;justify-self:center;min-width:80%;border:0;border-radius:99px;background:#1b62f0;color:#fff;font:inherit;font-weight:700;font-size:calc(var(--q)*36);padding:calc(var(--q)*24);cursor:pointer}
+.x4go:disabled{opacity:.7}
+.x4note{text-align:center;font-size:calc(var(--q)*28);color:var(--s21s);margin:0 calc(var(--q)*40) calc(var(--q)*30);direction:rtl}
+.x4h{margin:0;padding:calc(var(--q)*30) calc(var(--q)*42) calc(var(--q)*6);font-size:calc(var(--q)*36);color:var(--s21t)}
+.x4h~.x3r+.x3r::before{content:"";position:absolute;top:0;right:calc(var(--q)*42);left:calc(var(--q)*42);height:1px;background:var(--s21ln)}
+.x4app{width:calc(var(--q)*84);height:calc(var(--q)*84);border-radius:32%;display:grid;place-items:center;flex:none}
+.x4app svg{width:62%;height:62%;fill:#fff}
+.x4all{display:block;width:100%;border:0;border-top:1px solid var(--s21ln);background:none;color:#1b62f0;font:inherit;font-weight:700;padding:calc(var(--q)*30);cursor:pointer}
+.x4f{display:flex;align-items:center;gap:calc(var(--q)*24);padding:calc(var(--q)*22) calc(var(--q)*40);direction:rtl;color:var(--s21t)}
+.x4f span{width:34%;font-size:calc(var(--q)*34);text-align:right}
+.x4f input{flex:1;min-width:0;border:0;border-bottom:1px solid var(--s21ln);background:none;color:var(--s21t);font:inherit;padding:6px}
+.x4scr{position:absolute;inset:0;z-index:60}
+.x4asst{position:absolute;left:8px;top:52%;z-index:40;width:44px;height:44px;border-radius:50%;border:0;background:rgba(40,44,66,.72);color:#fff;display:grid;place-items:center}
+.x4asst svg{width:24px;height:24px}
+#screen.x4flash{animation:x4fl .5s 2}
+@keyframes x4fl{50%{filter:brightness(1.8)}}
+/* ===== dev25 ===== */
+#screen.x5gray{filter:grayscale(1) brightness(.92)}
+.x5don{display:flex;flex-direction:column;align-items:center;padding:calc(var(--q)*36)!important;color:var(--s21t);direction:rtl}
+.x5ring{position:relative;width:calc(var(--q)*460);height:calc(var(--q)*460)}
+.x5ring svg{width:100%;height:100%;fill:none}
+.x5ring span{display:block;width:100%;height:100%}
+.x5ring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.x5ring b{font-size:calc(var(--q)*56)}.x5ring small{color:var(--s21s);font-size:calc(var(--q)*30)}
+.x5seg{animation:x5in .9s ease}
+@keyframes x5in{from{stroke-dasharray:0 264}}
+.x5leg{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--q)*14) calc(var(--q)*30);padding:calc(var(--q)*20);font-size:calc(var(--q)*29);color:var(--s21s);direction:rtl}
+.x5leg i{display:inline-block;width:.8em;height:.8em;border-radius:50%;margin-inline-end:.35em}
+.x5week{display:flex;gap:calc(var(--q)*28);height:calc(var(--q)*330);padding:calc(var(--q)*20) calc(var(--q)*50);direction:ltr}
+.x5week>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;color:var(--s21s);font-size:calc(var(--q)*28)}
+.x5week i{width:60%;border-radius:99px;background:linear-gradient(#8fb6ff,#5a7cf0);opacity:.55;transform-origin:bottom;animation:x5up .6s ease}
+.x5week .on i{opacity:1}
+@keyframes x5up{from{transform:scaleY(0)}}
+.x5ai{display:flex;flex-direction:column;align-items:center;gap:6px;padding:calc(var(--q)*30);color:var(--s21t)}
+.x4app.big{width:calc(var(--q)*190);height:calc(var(--q)*190)}
+.x5ai b{font-size:calc(var(--q)*46)}.x5ai small{color:var(--s21s)}
+.x5acts{display:flex;direction:rtl}
+.x5ab{flex:1;border:0;background:none;color:#1b62f0;font:inherit;padding:calc(var(--q)*30) 4px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font-size:calc(var(--q)*30)}
+.x5ab svg{width:22px;height:22px;fill:none!important;stroke:currentColor}
+.x5ab:disabled{opacity:.35}
+.x5bar{display:flex;height:calc(var(--q)*30);margin:calc(var(--q)*20) calc(var(--q)*42);border-radius:99px;overflow:hidden;direction:rtl}
+.x5emg{position:absolute;inset:26px 0 48px;z-index:30;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:18px 14px;direction:rtl}
+html[dir=ltr] .x5emg{direction:ltr}
+.x5eh{text-align:center;display:flex;flex-direction:column}.x5eh b{font-size:52px;font-weight:300}.x5eh small{color:#9aa}
+.x5eg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px;width:100%}
+.x5et{border:0;background:none;color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}
+.x5et span{width:60px;height:60px;border-radius:50%;display:grid;place-items:center}
+.x5et svg{width:28px;height:28px;fill:none!important;stroke:#fff}
+.x5et b{font-size:12px;font-weight:500}
+.x5ex{border:1px solid #555;background:#161616;color:#fff;border-radius:99px;font:inherit;padding:12px 22px;cursor:pointer}
+.x5torch{position:absolute;inset:0;background:#fff}
+.x5top{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0 calc(var(--q,3px)*14) 12px;padding:16px;border-radius:22px;background:var(--s21hero,rgba(120,140,255,.14));color:var(--s21t,inherit);text-align:center}
+.x5top span svg{width:96px;height:66px}
+.x5top.about span svg{width:66px;height:124px}
+.x5top b{font-size:1.15rem}.x5top small{opacity:.65}
+.x5bk textarea{height:96px!important;min-height:0!important}
+.x4app.big svg{width:62%!important;height:62%!important}
+.x5emg{box-shadow:0 0 0 70px #000}
+.x4app [fill="#fff"]{fill:#fff!important}
+.x4app [fill="none"]{fill:none!important}
+/* ===== dev26 ===== */
+.x6hide{display:none!important}
+/* motion */
+.phone .app{transition:transform .42s cubic-bezier(.2,.9,.22,1),opacity .26s ease,border-radius .42s ease!important}
+.phone .app:not(.on){transform:scale(.14);border-radius:42%;opacity:0}
+.phone .app.on{transform:none;opacity:1;border-radius:0}
+.pv .app{transform:none!important;opacity:1!important;border-radius:0!important}
+@media (prefers-reduced-motion:reduce){.phone .app{transition:opacity .15s!important}.phone .app:not(.on){transform:none}}
+/* English: left to right */
+.phone.en .app .scroll,.phone.en .app .topbar,.phone.en #panel,.phone.en .x3ov,.phone.en .dlg{direction:ltr}
+.phone.en .scroll .s21r,.phone.en .scroll .s21g,.phone.en .scroll .s21hd,.phone.en .scroll .s21hd2,.phone.en .scroll .s21acct,.phone.en .scroll .s21sec,
+.phone.en .scroll .x3c,.phone.en .scroll .x3r,.phone.en .scroll .x3t,.phone.en .scroll .x3sl,.phone.en .scroll .x3look,.phone.en .scroll .x3pvs,.phone.en .scroll .x4hero,.phone.en .scroll .x4tx,.phone.en .scroll .x4note,.phone.en .scroll .x4h,.phone.en .scroll .x4f,
+.phone.en .scroll .x5don,.phone.en .scroll .x5leg,.phone.en .scroll .x5acts,.phone.en .scroll .x5bar,.phone.en .x3ov *{direction:ltr!important}
+.phone.en .scroll .x3t,.phone.en .scroll .x4tx,.phone.en .scroll .x4f span,.phone.en .scroll .x3look,.phone.en .scroll .x3sl,.phone.en .scroll .x4h,.phone.en .scroll .s21r b,.phone.en .scroll .s21r small,.phone.en .scroll .x3r b,.phone.en .scroll .x3r small{text-align:left!important}
+.phone.en .x3go svg{transform:scaleX(-1)}
+.phone.en .x4h~.x3r+.x3r::before{left:calc(var(--q)*42)}
+/* quick panel */
+.pg2.big{grid-template-columns:repeat(3,1fr)!important}
+.pg2.big .sq2 .c{width:66px!important;height:66px!important}
+.x6mv{display:flex;justify-content:center;gap:4px}
+.x6mv button{border:0;background:rgba(127,127,160,.2);color:inherit;border-radius:8px;width:26px;height:22px;cursor:pointer;font:inherit;line-height:1}
+/* ===== dev27 ===== */
+#screen.x7pause *{animation-play-state:paused!important}
+.phone.x7g5 .pg{grid-template-columns:repeat(5,1fr)}
+.phone.x7g3 .pg{grid-template-columns:repeat(3,1fr)}
+.phone.x7sm .ai .sq{width:44px;height:44px}
+.phone.x7lg .ai .sq{width:62px;height:62px}
+.phone.x7g5.x7lg .ai .sq{width:56px;height:56px}
+.phone.x7nl .ai>span:not(.sq){visibility:hidden}
+.phone.x7wbig #wcard2{display:none!important}
+.phone.x7wbig #wcard{flex:1 1 100%;grid-column:1/-1;width:auto}
+.phone.x7wsw #wcard{order:2}.phone.x7wsw #wcard2{order:1}
+.x7pv{width:62%;margin:0 auto 14px;border-radius:24px;border:5px solid #15171d;padding:18px 6px;background-size:cover!important}
+.x7pg{display:grid;gap:12px 2px;direction:ltr}
+.x7pg span{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.x7pg i{width:28px;height:28px;border-radius:34%;display:grid;place-items:center}
+.x7pg i.s{width:22px;height:22px}.x7pg i.l{width:34px;height:34px}
+.x7pg i svg{width:62%;height:62%;fill:#fff}
+.x7pg small{font-size:8px;color:#fff;max-width:100%;overflow:hidden;white-space:nowrap;text-shadow:0 1px 3px #000}
+.x7seg{display:flex;gap:8px;padding:10px 16px 16px}
+.x7seg button{flex:1;border:0;border-radius:99px;padding:10px 4px;font:inherit;background:rgba(127,127,160,.14);color:var(--s21t);cursor:pointer}
+.x7seg button.on{background:#1b62f0;color:#fff}
+.x7exp{display:flex;flex-direction:column;gap:8px;margin:12px;padding:14px;border-radius:20px;background:var(--card);color:var(--fg)}
+.x7exp button{border:0;border-radius:99px;padding:10px;font:inherit;background:rgba(27,98,240,.12);color:#1b62f0;cursor:pointer}
+.x7tour{position:absolute;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px 24px;color:#fff;text-align:center;transition:background .4s}
+.x7tour h2{margin:0;font-size:1.6em}.x7tour p{margin:0;opacity:.9}
+.x7skip{position:absolute;top:40px;left:18px;border:0;background:#ffffff30;color:#fff;border-radius:99px;padding:6px 14px;font:inherit;cursor:pointer}
+.x7art{position:relative;width:210px;height:210px;display:grid;place-items:center}
+.x7art>i{position:absolute;inset:0;border-radius:50%;border:2px solid #fff6;animation:x7r 2.7s ease-out infinite}
+.x7art>i:nth-child(2){animation-delay:.9s}.x7art>i:nth-child(3){animation-delay:1.8s}
+.x7art>span{width:118px;height:118px;border-radius:36%;background:#ffffff2e;display:grid;place-items:center;animation:x7f 3s ease-in-out infinite;box-shadow:0 18px 40px #0004}
+.x7art svg{width:58%;height:58%;fill:#fff}
+@keyframes x7r{from{transform:scale(.45);opacity:1}to{transform:scale(1.15);opacity:0}}
+@keyframes x7f{50%{transform:translateY(-10px) rotate(-4deg)}}
+.x7dots{display:flex;gap:6px;margin-top:6px}.x7dots i{width:7px;height:7px;border-radius:9px;background:#fff7;transition:width .3s}.x7dots i.on{width:22px;background:#fff}
+.x7btns{display:flex;gap:10px;width:100%;margin-top:14px}
+.x7btns button{flex:1;border:1px solid #fff8;background:none;color:#fff;border-radius:99px;padding:13px;font:inherit;cursor:pointer}
+.x7btns button.pri{background:#fff;color:#1d2140;border-color:#fff;font-weight:700}
+/* English: apps read left to right */
+.phone.en .app,.phone.en .app .scroll,.phone.en .app .topbar,.phone.en .app .tabs{direction:ltr}
+.phone.en .app .row,.phone.en .app .rt,.phone.en .app .sec,.phone.en .app .note-s,.phone.en .app .row b,.phone.en .app .row small{text-align:left}
+.phone.x7wbig .s26w1>:nth-child(2),.phone.x7wbig #wcard2{display:none!important}
+.phone.x7wbig .s26w1>:first-child{flex:1 1 100%!important;width:100%!important;max-width:none!important;grid-column:1/-1}
+.phone.x7wsw .s26w1{flex-direction:row-reverse}
+.phone .app .clx{bottom:116px}
 </style>
 <script>
 /* ===== dev18 (Astra One 0.4): a real PHONE unboxing (table-top scene): seal → lid → phone → accessories → film → power key ===== */
@@ -11184,8 +11429,11 @@ html[data-theme=dark] .s22wn{background:linear-gradient(170deg,#12142a,#1b1530 6
   ['Wi-Fi','Wi-Fi','wifi21'],['البلوتوث','Bluetooth','conn'],['وضع الطيران','Airplane mode','conn'],['NFC','NFC','conn'],['Quick Share','Quick Share','cdev'],['Galaxy Buds','Galaxy Buds','cdev'],
   ['حساب Samsung','Samsung account','acct21'],['المزامنة','Sync','acct21'],['تحديث البرنامج','Software update','update'],['إصدار One UI','One UI version','about'],['المنطقة الزمنية','Time zone','about'],['معلومات الجهاز','Device info','about'],
   ['القفل الحيوي','Biometrics','sec22'],['Auto Blocker','Auto Blocker','sec22'],['الأذونات','Permissions','sec22'],['النسخ الاحتياطي','Backup','backup'],
+  ['موازنة الصوت','Sound balance','hear24'],['صوت أحادي','Mono audio','hear24'],['قائمة المساعد','Assistant menu','act24'],['إشعارات بصرية','Visual notifications','act24'],['خط عريض','Bold font','vis24'],['تباين عالي','High contrast','vis24'],
+  ['مؤقتات التطبيقات','App timers','well24'],['وقت الشاشة','Screen time','well24'],['وضع النوم','Bedtime mode','well24'],['وضع الطوارئ','Emergency mode','care24'],['مكان التخزين','Storage','care24'],['الذاكرة','Memory','care24'],['تشخيص الجهاز','Diagnostics','diag24'],
+  ['الأدوات الطبية','Medical tools','med24'],['الموقع','Location','sec22'],['التطبيقات الافتراضية','Default apps','apps24'],['معلومات التطبيق','App info','apps24'],['لوحة المفاتيح','Keyboard','gen24'],['التاريخ والوقت','Date and time','gen24'],['مدة مهلة الشاشة','Screen timeout','gen24'],['إعادة ضبط المصنع','Factory reset','gen14'],
   ['المترجم','Translator',null,'interp'],['ممحاة الأشياء','Object eraser',null,'gal'],['Note Assist','Note Assist',null,'notes']];
- const PN={display:['الشاشة','Display'],sound:['الأصوات والاهتزاز','Sounds and vibration'],notif:['الإشعارات','Notifications'],routines:['الروتينات','Routines'],modes:['الأوضاع والروتينات','Modes and Routines'],wall:['الخلفية والنمط','Wallpaper and style'],appear:['المظهر','Appearance'],battery:['البطارية','Battery'],lockset:['شاشة القفل','Lock screen'],wifi21:['Wi-Fi','Wi-Fi'],conn:['الاتصالات','Connections'],cdev:['الأجهزة المتصلة','Connected devices'],acct21:['حساب Samsung','Samsung account'],update:['تحديث البرنامج','Software update'],about:['حول الهاتف','About phone'],sec22:['الأمان والخصوصية','Security and privacy'],backup:['النسخ الاحتياطي','Backup']};
+ const PN={hear24:['السماعية','Hearing'],act24:['التفاعل','Interaction'],vis24:['التحسينات البصرية','Vision'],well24:['الرفاهية الرقمية','Digital Wellbeing'],care24:['العناية بالجهاز','Device care'],diag24:['تشخيص الجهاز','Diagnostics'],med24:['الأدوات الطبية','Medical tools'],apps24:['التطبيقات','Apps'],gen24:['الإدارة العامة','General management'],gen14:['إعادة الضبط','Reset'],display:['الشاشة','Display'],sound:['الأصوات والاهتزاز','Sounds and vibration'],notif:['الإشعارات','Notifications'],routines:['الروتينات','Routines'],modes:['الأوضاع والروتينات','Modes and Routines'],wall:['الخلفية والنمط','Wallpaper and style'],appear:['المظهر','Appearance'],battery:['البطارية','Battery'],lockset:['شاشة القفل','Lock screen'],wifi21:['Wi-Fi','Wi-Fi'],conn:['الاتصالات','Connections'],cdev:['الأجهزة المتصلة','Connected devices'],acct21:['حساب Samsung','Samsung account'],update:['تحديث البرنامج','Software update'],about:['حول الهاتف','About phone'],sec22:['الأمان والخصوصية','Security and privacy'],backup:['النسخ الاحتياطي','Backup']};
  const nrm=s=>s.toLowerCase().replace(/[\u064B-\u065F]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
  DX22.search=q=>{q=nrm(q.trim());if(!q)return[];return IDX.filter(e=>nrm(e[0]).includes(q)||nrm(e[1]).includes(q)).slice(0,8)};
  window.SETX.push((p,sc,render,push,pop)=>{
@@ -11238,11 +11486,621 @@ html[data-theme=dark] .s22wn{background:linear-gradient(170deg,#12142a,#1b1530 6
 
  /* ---- what's new in 0.6 ---- */
  DX22.notes=()=>[
-  ['sparkle',Lg('جرافيكس جديد','New graphics'),Lg('أيقونات بعمق ولمعة، ويدجتات زجاجية، ضوء متحرك خفيف وخلفيات حريرية جديدة بألوان متعددة.','Icons with depth and gloss, glass widgets, a subtle drifting light and new silk wallpapers in several palettes.')],
-  ['settings',Lg('كل الإعدادات بتصميم جديد','Every Settings page redesigned'),Lg('الصوت والإشعارات والشاشة والبطارية وغيرها بنفس هيدر One UI الجديد ومفاتيح وسلايدرات محدّثة، وصفحة حساب Samsung والأمان والخصوصية.','Sound, Notifications, Display, Battery and more share the new header with updated switches and sliders, plus a Samsung account page and Security and privacy.')],
-  ['gal',Lg('صفحة رئيسية 2 وطقس موسمي','Home page 2 and seasonal weather'),Lg('ويدجت بطارية وتقويم، وحرارة تتغير بحسب الموسم والمنطقة الزمنية من جهازك.','Battery and calendar widgets, with temperature following the season and your device time zone.')],
-  ['cloud',Lg('تحديث One UI 9.5 بيتا 2','One UI 9.5 Beta 2 update'),Lg('المترجم، Note Assist، ممحاة الأشياء وبحث أعمق — محاكاة محلية.','Translator, Note Assist, object eraser and deeper search — local simulations.')]];
+  ['gear',Lg('صفحات أقرب لـ One UI','Pages closer to One UI'),Lg('الأصوات والشاشة والأمان والبطارية والتطبيقات والإدارة العامة وإمكانية الوصول بشكل جديد وترتيب أوضح.','Sound, Display, Security, Battery, Apps, General management and Accessibility redesigned, in a clearer order.')],
+  ['shield',Lg('أدوات جديدة','New tools'),Lg('رفاهية رقمية برسوم ومؤقتات، معلومات التطبيق، وضع الطوارئ، ومهلة شاشة حقيقية.','Wellbeing charts and timers, app info, emergency mode and a working screen timeout.')],
+  ['img',Lg('الشاشة على مزاجك','Make it yours'),Lg('شبكة وأيقونات وودجتات، ترتيب أزرار اللوحة السريعة، وبورتريه للصور.','Grid, icons and widgets, quick panel order, and a portrait effect for photos.')],
+  ['sparkle',Lg('تجربة أنعم','Smoother'),Lg('حركة فتح جديدة، المؤقت في Now Bar، إنجليزي من الشمال لليمين، وتصدير الملاحظات والتسجيلات.','New open motion, timers in Now Bar, left-to-right English, and notes and recording export.')]];
 
+})();
+</script>
+<script>
+/* ===== dev23 (still 0.6): Sound · Notifications · Display · Wallpaper · Lock screen pages, rebuilt from the user's reference shots ===== */
+(()=>{
+ if(window.__EDITION!=='a08')return;
+ const Lg=(a,e)=>(S.lang==='en'?e:a);
+ const U=()=>window.DX21&&DX21.ui;
+ const keep=()=>{save()};
+ const DFL={notifAll:true,ln23:'show',pop23:true,sb23:'icons',sum23:false,vibRing:true,defn23:'samsung',emg23:true,smooth23:'high',scr23:'vivid',zoom23:100,res23:'fhd',ref23:'120',dsch23:'off',touch23:false,bio23:true,svc23:'on',sc23:true,ln2:true,ring23:'brand',feat23:false};
+ for(const k in DFL)if(S[k]===undefined)S[k]=DFL[k];
+
+ /* ---------- sounds (original, drawn with WebAudio) ---------- */
+ let ac=null;
+ const play=(seq,vol)=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t0=ac.currentTime+.02,v=vol==null?.12:vol;if(v<=0)return;
+  seq.forEach(([f,t,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t0+t);g.gain.linearRampToValueAtTime(v,t0+t+.012);g.gain.exponentialRampToValueAtTime(.0008,t0+t+d);o.connect(g);g.connect(ac.destination);o.start(t0+t);o.stop(t0+t+d+.05)})}catch(e){}};
+ const RINGS=[['brand','Samsung brand sound',[[587,0,.35],[880,.18,.35],[784,.42,.3],[1175,.62,.7]]],['horizon','Over the horizon (محاكاة)',[[523,0,.3],[659,.2,.3],[784,.4,.3],[659,.7,.3],[1047,.9,.8]]],['soft','Soft bell',[[988,0,.5],[740,.3,.6],[988,.8,.5],[740,1.1,.7]]],['none','بدون',[]]];
+ const ringName=()=>(RINGS.find(r=>r[0]===S.ring23)||RINGS[0])[1];
+ const vol=i=>Math.max(0,((S.vol&&S.vol[i]!=null?S.vol[i]:60)/100)*.18);
+ document.getElementById('screen').addEventListener('pointerdown',()=>{if(S.touch23&&S.sound==='sound')play([[1500,0,.05]],vol(3)*.4)},true);
+
+ /* ---------- icons ---------- */
+ const I={spk:'<path d="M4 9.5v5h3.4l4.6 3.8V5.700l-4.6 3.8z"/><path d="M15.4 8.8a4.6 4.6 0 0 1 0 6.4M17.8 6.2a8.4 8.4 0 0 1 0 11.6"/>',
+  vib:'<path d="M3 9.5v5h2.6L9 18.3V5.700L5.600 9.500zM12.500 7l1.8 2.500-1.800 2.500 1.800 2.500-1.800 2.500M17.500 7l1.800 2.500-1.800 2.500 1.800 2.500-1.800 2.500"/><path d="M3 3.5l17 17"/>',
+  mute:'<path d="M4 9.5v5h3.4l4.6 3.8V5.700l-4.6 3.8zM16 9.5l5 5M21 9.500l-5 5"/><path d="M3 3.5l17 17"/>',
+  note:'<path d="M9 17.500V5.500l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/><path d="M9 9.500l10-2"/>',
+  play:'<path d="M7 4.800l12 7.200-12 7.200z" fill="currentColor"/>',
+  bell:'<path d="M6 16.500v-6a6 6 0 0 1 12 0v6l1.500 1.500h-15zM10 20.500a2 2 0 0 0 4 0"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.800l1.200 2.700 2.900-.6.600 2.900 2.900 1.200-1.500 2.600 1.500 2.600-2.900 1.200-.6 2.900-2.900-.6L12 21.200l-1.200-2.700-2.900.6-.6-2.900-2.900-1.200 1.500-2.600-1.500-2.600 2.900-1.200.6-2.9 2.900.6z"/>',
+  sun:'<circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300L7 7M17 17l1.700 1.700M5.300 18.700L7 17M17 7l1.700-1.700"/>',
+  clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5h4"/>',
+  shield:'<path d="M12 3l7.500 3v5c0 5-3.200 8.400-7.500 10-4.300-1.600-7.500-5-7.500-10V6z"/><rect x="9" y="11" width="6" height="5" rx="1" fill="currentColor"/><path d="M10 11V9.500a2 2 0 0 1 4 0V11"/>',
+  grid:'<rect x="4" y="4" width="6.500" height="6.500" rx="2.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="2.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="2.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2.500"/>',
+  finger:'<path d="M5 9a8 8 0 0 1 14 0M4.500 14v-1a7.500 7.500 0 0 1 15 0c0 2-.2 3.500-.7 5M7.500 19c.6-1.800.8-3.500.7-6a3.800 3.800 0 0 1 7.6 0c.1 3-.3 5.500-1.3 7.500M12 13c.1 3.500-.6 6-2 8"/>',
+  lock:'<rect x="6" y="10.500" width="12" height="9" rx="2" fill="currentColor"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/>',
+  torch:'<path d="M8 3.500h8v3l-2 3v11h-4v-11l-2-3z"/><path d="M12 12v2.500"/>',
+  cam:'<rect x="3.500" y="7" width="17" height="12" rx="3"/><circle cx="12" cy="13" r="3.500"/><path d="M8.500 7l1.500-2.500h4L15.500 7"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+  chev:'<path d="M15 5l-7 7 7 7"/>'};
+ const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+
+ /* ---------- building blocks ---------- */
+ const card=(...k)=>el('div',{class:'x3c'},...k.filter(Boolean));
+ const sw=(on,fn,label)=>{const s=el('span',{class:'s21sw'+(on?' on':''),role:'switch',tabindex:0,'aria-checked':String(!!on),'aria-label':label});s.onclick=e=>{e.stopPropagation();const v=!s.classList.contains('on');s.classList.toggle('on',v);s.setAttribute('aria-checked',String(v));fn(v)};return s};
+ const row=o=>{const r=el('div',{class:'x3r'+(o.cls?' '+o.cls:''),role:o.sw?null:'button',tabindex:o.sw?null:0});
+  if(o.icon)r.append(el('span',{class:'x3i',style:o.ibg?'background:'+o.ibg+';color:#fff':'',html:ic(o.icon)}));
+  if(o.thumb)r.append(o.thumb);
+  const t=el('div',{class:'x3t'},el('b',{},o.t));let small=null;
+  if(o.v!=null){small=el('small',{class:'v',dir:'auto'},o.v);t.append(small)}
+  if(o.d)t.append(el('small',{class:'d'},o.d));r.append(t);
+  if(o.sw){const s=sw(o.sw[0],o.sw[1],o.t);r.append(el('span',{class:'x3tg'},o.fn?el('i',{}):null,s));r.onclick=o.fn||(()=>s.click())}
+  else{r.append(el('span',{class:'x3go',html:ic('chev')}));r.onclick=o.fn}
+  r.addEventListener('keydown',e=>{if(e.key==='Enter'&&r.onclick)r.onclick(e)});
+  return r};
+ const dlg=(title,opts,cur,fn)=>{const scr=document.getElementById('screen');const ov=el('div',{class:'x3ov',onclick:e=>{if(e.target===ov)ov.remove()}});
+  ov.append(el('div',{class:'x3dl',role:'dialog','aria-label':title},el('h3',{},title),
+   ...opts.map(([k,n])=>el('button',{class:'x3op'+(String(k)===String(cur)?' on':''),onclick:()=>{ov.remove();fn(k)}},el('i',{}),el('span',{dir:'auto'},n))),
+   el('button',{class:'x3cl',onclick:()=>ov.remove()},Lg('إلغاء','Cancel'))));scr.append(ov)};
+ const open23={};
+ const more=(sc,page,nodes,title)=>{if(!nodes.length)return null;const box=el('div',{class:'x3more'},...nodes);box.hidden=!open23[page];
+  const head=card(row({t:title,cls:'x3adv'+(open23[page]?' open':''),fn:()=>{open23[page]=!open23[page];box.hidden=!open23[page];head.firstChild.classList.toggle('open',open23[page]);if(open23[page])head.scrollIntoView({behavior:'smooth',block:'start'})}}));
+  return[head,box]};
+
+ /* ---------- wallpaper: planet over mountains over water (original drawing) ---------- */
+ let PL=-1;
+ try{
+  const stars=Array.from({length:70},(_,i)=>`<circle cx='${(i*97)%400}' cy='${(i*53)%380}' r='${(i%3)*.4+.5}' fill='#fff' opacity='${.25+(i%5)*.12}'/>`).join('');
+  const art=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 860' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#0b1026'/><stop offset='.62' stop-color='#3a3050'/><stop offset='.74' stop-color='#d99a63'/></linearGradient><radialGradient id='p' cx='.3' cy='.75' r='.9'><stop offset='0' stop-color='#ffd9a8'/><stop offset='.35' stop-color='#b9805c'/><stop offset='.8' stop-color='#2b2238'/></radialGradient><linearGradient id='w' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#a9775a'/><stop offset='.35' stop-color='#2a2440'/><stop offset='1' stop-color='#07091a'/></linearGradient></defs><rect width='400' height='860' fill='url(#s)'/>${stars}<circle cx='190' cy='390' r='160' fill='url(#p)'/><g fill='#000' opacity='.14'><circle cx='150' cy='330' r='34'/><circle cx='235' cy='370' r='22'/><circle cx='190' cy='430' r='46'/><circle cx='265' cy='305' r='16'/></g><path d='M0 560L60 520l40 24 55-52 45 40 72-112 34 56 30 20 64 44v60H0z' fill='#1a1830'/><path d='M0 590l70-42 50 30 52-22 60 34 80-60 40 36 48 10v54H0z' fill='#0d0f20'/><rect y='620' width='400' height='240' fill='url(#w)'/><g stroke='#ffd7a8' stroke-linecap='round' opacity='.45'><path d='M120 640h120M150 660h80M135 684h100M165 710h52M175 742h36' stroke-width='3'/></g></svg>`;
+  const w=`url("data:image/svg+xml;utf8,${encodeURIComponent(art)}") center/cover, #0b1026`;
+  PL=WALLS.indexOf(w);if(PL<0){PL=WALLS.length;WALLS.push(w)}
+ }catch(e){console.error('planet',e)}
+
+ /* ---------- phone previews ---------- */
+ const wp=()=>WALLS[S.wall]||WALLS[0];
+ const now=()=>{const d=new Date();return[fmtTime(d).replace(/\s?[^\d:\s]+$/,''),d.toLocaleDateString(S.lang==='en'?'en-GB':'ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long'})]};
+ const pv=(cls,label,fn,...k)=>{const d=el('div',{class:'x3pv '+cls},...k);return el('div',{class:'x3pw',role:'button',tabindex:0,onclick:fn},d,el('span',{},label))};
+ const appIc=id=>APPS[id]?el('i',{style:'background:'+APPS[id].g,html:svg(APPS[id].i)}):null;
+ const lockPv=()=>{const[t,d]=now();const p=pv('lk',Lg('شاشة القفل','Lock screen'),()=>lockScreen(),el('em',{html:ic('lock')}),el('b',{},t),el('small',{},d),el('u',{html:ic('torch')}),el('u',{class:'r',html:ic('cam')}));p.firstChild.style.background=wp();p.firstChild.style.backgroundSize='cover';return p};
+ const homePv=()=>{const[t,d]=now();let temp='';try{temp=Math.round(wx((S.city||'cai')).t)+'°'}catch(e){}
+  const p=pv('hm',Lg('الشاشة الرئيسية','Home screen'),()=>goHome(),
+   el('div',{class:'ww'},el('span',{},el('b',{},temp||'☀'),el('small',{},Lg('القاهرة','Cairo'))),el('span',{},el('b',{},t),el('small',{},d))),
+   el('div',{class:'srch',html:ic('search')}),el('div',{class:'ap'},...['store','themes','studio','gal','web','cal'].filter(x=>APPS[x]).slice(0,4).map(appIc)),
+   el('div',{class:'dk'},...['phone','msg','gal','cam','web','contacts'].filter(x=>APPS[x]).slice(0,4).map(appIc)));
+  p.firstChild.style.background=wp();p.firstChild.style.backgroundSize='cover';return p};
+
+ /* ---------- notification behaviour ---------- */
+ const applyN=()=>{const ph=document.getElementById('phone'),lk=document.getElementById('lock'),sc=document.getElementById('screen');
+  lk.classList.toggle('x3-hide',S.ln23==='hide');lk.classList.toggle('x3-none',S.ln23==='none');ph.classList.toggle('x3-nopop',!S.pop23);
+  sc.style.filter=S.scr23==='natural'?'saturate(.82)':'';
+  const a=document.getElementById('apps');if(a)a.style.setProperty('--x3z',(S.zoom23||100)/100);
+  const aod=document.querySelector('.aod');if(aod)aod.classList.toggle('st-ring',S.aodStyle==='ring')};
+ const _ap=apply;apply=function(){const r=_ap.apply(this,arguments);applyN();return r};
+ const _pn=pushNotif;pushNotif=function(n){if(!S.notifAll)return;if(S.sum23&&n&&n.text&&n.text.length>60)n={...n,text:n.text.slice(0,58).replace(/\s+\S*$/,'')+'…'};return _pn.apply(this,arguments.length?[n]:arguments)};
+ const _rs=renderStatus;renderStatus=function(){_rs.apply(this,arguments);try{
+  if(S.sb23==='none'||!NOTIFS.length)return;const sb=document.getElementById('sb'),first=sb&&sb.firstElementChild;if(!first)return;
+  const box=el('span',{class:'x3sbn'});if(S.sb23==='count')box.append(el('i',{class:'n'},String(NOTIFS.length)));
+  else NOTIFS.slice(0,3).forEach(n=>box.append(el('i',{html:svg(n.ico)})));first.append(box)}catch(e){}};
+ const sched=()=>{if(S.dsch23!=='sun')return;const h=new Date().getHours(),d=h>=18||h<6;if(S.dark!==d)set('dark',d,true)};
+ setInterval(sched,60000);
+
+ /* ---------- pages ---------- */
+ const P23={};
+ P23.sound=(sc,push,re,rest)=>{
+  const modes=[['sound','spk',Lg('صوت','Sound')],['vib','vib',Lg('اهتزاز','Vibrate')],['mute','mute',Lg('صامت','Mute')]];
+  const mname=()=>(modes.find(m=>m[0]===S.sound)||modes[0])[2];
+  const setMode=k=>{S.sound=k;keep();apply();renderStatus();if(k==='sound')play([[880,0,.2]],vol(1));if(k==='vib'&&navigator.vibrate)navigator.vibrate(120);re()};
+  const seg=el('div',{class:'x3md',role:'radiogroup'},...modes.map(([k,i,n])=>el('button',{class:S.sound===k?'on':'',role:'radio','aria-checked':String(S.sound===k),onclick:()=>setMode(k)},el('span',{html:ic(i)}),el('b',{},n),el('i',{}))));
+  const inputs=[];
+  const sl=(icon,label,val,fn,smp)=>{const inp=el('input',{type:'range',min:0,max:100,value:val,'aria-label':label,class:'x3range'});
+   const paint=()=>inp.style.setProperty('--p',inp.value+'%');paint();
+   inp.addEventListener('input',()=>{paint();fn(+inp.value)});inp.addEventListener('change',()=>{keep();if(smp&&S.sound==='sound')smp()});
+   const r=el('div',{class:'x3sl'},el('span',{class:'x3i',html:ic(icon)}),el('div',{},el('b',{},label),inp));inputs.push([inp,paint]);return r};
+  const sync=()=>[1,0,2,3].forEach((vi,n)=>{const[inp,paint]=inputs[n+1];inp.value=S.vol[vi];paint()});
+  const master=S.vol23!=null?S.vol23:S.vol[1];
+  sc.append(card(seg,row({t:Lg('وضع الصوت','Sound mode'),v:mname(),cls:'x3nogo',fn:()=>dlg(Lg('وضع الصوت','Sound mode'),modes.map(m=>[m[0],m[2]]),S.sound,setMode)})),
+   card(sl('spk',Lg('مستوى الصوت','Volume'),master,v=>{S.vol23=v;S.vol=[v,v,v,v];sync()},()=>play([[660,0,.2]],vol(1))),
+    sl('note',Lg('نغمة الرنين','Ringtone'),S.vol[1],v=>S.vol[1]=v,()=>play((RINGS.find(r=>r[0]===S.ring23)||RINGS[0])[2],vol(1))),
+    sl('play',Lg('وسائط متعددة','Media'),S.vol[0],v=>S.vol[0]=v,()=>play([[523,0,.15],[784,.12,.25]],vol(0))),
+    sl('bell',Lg('إشعارات','Notifications'),S.vol[2],v=>S.vol[2]=v,()=>play([[988,0,.2],[1319,.1,.3]],vol(2))),
+    sl('gear',Lg('نظام','System'),S.vol[3],v=>S.vol[3]=v,()=>play([[1500,0,.08]],vol(3)))),
+   card(row({t:Lg('نغمة الرنين','Ringtone'),v:ringName(),fn:()=>dlg(Lg('نغمة الرنين','Ringtone'),RINGS.map(r=>[r[0],r[1]]),S.ring23,k=>{S.ring23=k;keep();play(RINGS.find(r=>r[0]===k)[2],vol(1));re()})}),
+    row({t:Lg('أصوات الإشعارات','Notification sounds'),v:(!S.tone17||S.tone17==='def')?'Galaxy':S.tone17,fn:()=>push('tn17')})),
+   card(row({t:Lg('صوت النظام','System sound'),d:Lg('أصوات اللمس والتفاعل وغيرها.','Touch, interaction sounds and more.'),icon:'spk',ibg:'linear-gradient(135deg,#6a4cf5,#3526d9)',fn:()=>push('sys23')})),
+   card(row({t:Lg('اهتزاز أثناء الرنين','Vibrate while ringing'),sw:[S.vibRing,v=>{S.vibRing=v;keep();if(v&&navigator.vibrate)navigator.vibrate([150,80,150])}]}),
+    row({t:Lg('قوة الاهتزاز','Vibration strength'),v:[Lg('إيقاف','Off'),Lg('خفيفة','Light'),Lg('متوسطة','Medium'),Lg('قوية','Strong')][S.hapi==null?2:S.hapi],fn:()=>dlg(Lg('قوة الاهتزاز','Vibration strength'),[[0,Lg('إيقاف','Off')],[1,Lg('خفيفة','Light')],[2,Lg('متوسطة','Medium')],[3,Lg('قوية','Strong')]],S.hapi==null?2:S.hapi,k=>{S.hapi=k;S.hap=k>0;keep();if(navigator.vibrate)navigator.vibrate(k*60);re()})})));
+ };
+ P23.sys23=(sc,push,re)=>{sc.append(card(row({t:Lg('أصوات اللمس','Touch sounds'),d:Lg('نقرة خفيفة عند لمس الشاشة','A soft click when you touch the screen'),sw:[S.touch23,v=>{S.touch23=v;keep()}]}),
+  row({t:Lg('تجربة صوت النظام','Test system sound'),fn:()=>play([[1500,0,.08],[1900,.1,.12]],vol(3))})))};
+ P23.notif=(sc,push,re,rest)=>{
+  const LN=[['show',Lg('إظهار المحتوى','Show content')],['hide',Lg('إخفاء المحتوى','Hide content')],['none',Lg('عدم الإظهار','Do not show')]];
+  const SB=[['icons',Lg('إظهار الأيقونات فقط','Show icons only')],['count',Lg('إظهار العدد','Show count')],['none',Lg('إخفاء','Hide')]];
+  const DN=[['samsung',Lg('من Samsung','From Samsung')],['other',Lg('من تطبيقات أخرى','From other apps')]];
+  const n=(o,k)=>(o.find(x=>x[0]===k)||o[0])[1];
+  const pickR=(t,key,o,after)=>row({t,v:n(o,S[key]),fn:()=>dlg(t,o,S[key],k=>{S[key]=k;keep();applyN();if(after)after();re()})});
+  const mini=el('div',{class:'x3mini','aria-hidden':'true'},el('b',{},now()[0]),el('span',{},el('i',{}),el('u',{}),el('u',{})));
+  sc.append(card(row({t:Lg('إشعارات التطبيق','App notifications'),d:Lg('السماح بإشعارات من التطبيقات.','Allow notifications from apps.'),sw:[S.notifAll,v=>{S.notifAll=v;keep()}]})),
+   card(pickR(Lg('إشعارات شاشة القفل','Lock screen notifications'),'ln23',LN),
+    row({t:Lg('إشعارات منبثقة','Pop-up notifications'),v:S.pop23?Lg('مسموح به','Allowed'):Lg('متوقفة','Off'),fn:()=>dlg(Lg('إشعارات منبثقة','Pop-up notifications'),[[1,Lg('مسموح به','Allowed')],[0,Lg('متوقفة','Off')]],S.pop23?1:0,k=>{S.pop23=!!k;keep();applyN();re()})}),
+    pickR(Lg('شريط الحالة','Status bar'),'sb23',SB,()=>renderStatus())),
+   el('div',{class:'x3c x3sum'},el('div',{class:'x3t'},el('b',{},Lg('إشعارات ملخصة','Notification summaries')),el('small',{class:'d'},Lg('تلخيص الإشعارات الطويلة في إشعار واحد.','Condense long notifications into one line.'))),mini,sw(S.sum23,v=>{S.sum23=v;keep()},Lg('إشعارات ملخصة','Notification summaries'))),
+   card(row({t:Lg('التركيز على الإشعارات','Notification focus'),d:Lg('إخفاء الإشعارات عندما تكون في وضع التركيز.','Hide notifications while you are in a focus mode.'),fn:()=>push('modes')})),
+   card(pickR(Lg('إشعارات التطبيقات الافتراضية','Default app notifications'),'defn23',DN)));
+  const x=more(sc,'notif',rest,Lg('إعدادات متقدمة','Advanced settings'));if(x)sc.append(...x);
+  const link=(t,f)=>el('a',{role:'button',tabindex:0,onclick:f},t);
+  sc.append(el('div',{class:'x3c x3look'},el('h4',{},Lg('هل تبحث عن شيء آخر؟','Looking for something else?')),
+   link(Lg('صوت الإشعار','Notification sound'),()=>push('tn17')),
+   link(Lg('إشعارات الطوارئ','Emergency alerts'),()=>dlg(Lg('إشعارات الطوارئ','Emergency alerts'),[[1,Lg('تشغيل','On')],[0,Lg('إيقاف','Off')]],S.emg23?1:0,k=>{S.emg23=!!k;keep();toast(Lg('تم الحفظ (محاكاة)','Saved (simulation)'))})),
+   link(Lg('عدم الإزعاج','Do not disturb'),()=>dlg(Lg('عدم الإزعاج','Do not disturb'),[[1,Lg('تشغيل','On')],[0,Lg('إيقاف','Off')]],S.dnd?1:0,k=>{set('dnd',!!k,true)}))));
+ };
+ P23.display=(sc,push,re,rest)=>{
+  const theme=(dark,label)=>el('button',{class:'x3th'+(dark?' dk':'')+(S.dark===dark?' on':''),role:'radio','aria-checked':String(S.dark===dark),onclick:()=>{S.dsch23='off';set('dark',dark,true);re()}},
+   el('span',{class:'m'},el('span',{},el('i',{}),el('u',{}),el('i',{}),el('u',{}))),el('b',{},label),el('em',{}));
+  const br=el('input',{type:'range',min:10,max:100,value:S.br,'aria-label':Lg('السطوع','Brightness'),class:'x3range'});
+  const paint=()=>br.style.setProperty('--p',((br.value-10)/.9)+'%');paint();
+  br.addEventListener('input',()=>{S.br=+br.value;paint();apply()});br.addEventListener('change',keep);
+  const o=(l,k)=>(l.find(x=>String(x[0])===String(k))||l[0])[1];
+  const pickR=(t,key,l,after)=>row({t,v:o(l,S[key]),fn:()=>dlg(t,l,S[key],k=>{S[key]=k;keep();applyN();if(after)after(k);re()})});
+  sc.append(card(el('div',{class:'x3ths',role:'radiogroup'},theme(false,Lg('الوضع الفاتح','Light')),theme(true,Lg('الوضع الداكن','Dark'))),
+    row({t:Lg('ضبط الوضع الداكن','Dark mode settings'),cls:'x3nogo',fn:()=>dlg(Lg('ضبط الوضع الداكن','Dark mode settings'),[['off',Lg('يدوي','Manual')],['sun',Lg('تلقائي من 6 مساءً إلى 6 صباحاً','Automatic, 6 PM to 6 AM')]],S.dsch23,k=>{S.dsch23=k;keep();sched();re()})})),
+   card(el('div',{class:'x3sl'},el('span',{class:'x3i gr',html:ic('sun')}),el('div',{},el('b',{},Lg('السطوع','Brightness')),br)),
+    row({t:Lg('السطوع التكيفي','Adaptive brightness'),sw:[S.adapt,v=>{S.adapt=v;keep()}],fn:()=>toast(Lg('يضبط السطوع حسب الإضاءة (محاكاة)','Adjusts to the light around you (simulation)'))})),
+   card(pickR(Lg('سلاسة الحركة','Motion smoothness'),'smooth23',[['high',Lg('عالية','High')],['std',Lg('قياسية','Standard')]],k=>{S.ref23=k==='high'?'120':'60';keep()}),
+    row({t:Lg('درع راحة العين','Eye comfort shield'),d:Lg('يقلل من الضوء الأزرق ويخفف إجهاد العين.','Cuts blue light and eases eye strain.'),sw:[S.eye,v=>{S.eye=v;keep();apply()}],fn:()=>toast(Lg('يضيف لوناً دافئاً للشاشة','Adds a warm tint to the screen'))}),
+    pickR(Lg('وضع الشاشة','Screen mode'),'scr23',[['vivid',Lg('جذاب','Vivid')],['natural',Lg('طبيعي','Natural')]])),
+   card(row({t:Lg('حجم الخط ونمطه','Font size and style'),fn:()=>push('font23')}),
+    row({t:Lg('تكبير الشاشة وتصغيرها','Screen zoom'),fn:()=>dlg(Lg('تكبير الشاشة وتصغيرها','Screen zoom'),[[92,Lg('صغير','Small')],[100,Lg('افتراضي','Default')],[108,Lg('كبير','Large')]],S.zoom23,k=>{S.zoom23=k;keep();applyN()})}),
+    pickR(Lg('دقة الشاشة','Screen resolution'),'res23',[['hd','HD+ (1560 × 720)'],['fhd','FHD+ (2340 × 1080)'],['qhd','QHD+ (3120 × 1440)']]),
+    pickR(Lg('معدل تحديث الشاشة','Refresh rate'),'ref23',[['120',Lg('120 هرتز','120 Hz')],['60',Lg('60 هرتز','60 Hz')]],k=>{S.smooth23=k==='120'?'high':'std';keep()})));
+  const x=more(sc,'display',rest,Lg('إعدادات إضافية','More settings'));if(x)sc.append(...x);
+ };
+ P23.font23=(sc,push,re)=>{sc.append(card(row({t:Lg('حجم الخط','Font size'),v:S.fs+'%',fn:()=>dlg(Lg('حجم الخط','Font size'),[[90,'90%'],[100,'100%'],[110,'110%'],[120,'120%']],S.fs,k=>{S.fs=k;keep();apply();re()})}),
+   row({t:Lg('نمط الخط','Font style'),v:S.font||'roboto',fn:()=>dlg(Lg('نمط الخط','Font style'),[['roboto','Roboto'],['noto','Noto'],['cairo','Cairo']],S.font||'roboto',k=>{set('font',k,true);re()})}),
+   row({t:Lg('خط عريض','Bold font'),sw:[!!S.bold,v=>set('bold',v,true)]})),el('p',{class:'x3sample'},Lg('نص تجريبي: أبجد هوز حطي كلمن.','Sample text: the quick brown fox.')))};
+ P23.wall=(sc,push,re,rest)=>{
+  const th=a=>el('span',{class:'x3th2',style:'background:'+a});
+  sc.append(el('div',{class:'x3pvs'},homePv(),lockPv()));
+  const gal=el('div',{class:'x3more'},...rest);gal.hidden=!open23.wall;
+  sc.append(card(row({t:Lg('خلفيات المعرض','Wallpaper gallery'),d:Lg('اختر من صورك أو من الخلفيات الجاهزة.','Pick from your photos or the built-in wallpapers.'),thumb:th('linear-gradient(180deg,#8fc3ea,#e9c58c 55%,#46603d 56%,#2b4a63)'),fn:()=>{open23.wall=!open23.wall;gal.hidden=!open23.wall;if(open23.wall)gal.scrollIntoView({behavior:'smooth',block:'start'})}}),
+   row({t:Lg('خدمات خلفية الشاشة','Wallpaper services'),d:S.feat23?Lg('الصور المميزة: تعمل','Featured images: on'):Lg('الصور المميزة','Featured images'),thumb:th('linear-gradient(180deg,#7b61f5,#a58bff 60%,#4b3fc7)'),fn:()=>dlg(Lg('الصور المميزة','Featured images'),[[1,Lg('تغيير الخلفية عند كل قفل','New wallpaper on every lock')],[0,Lg('إيقاف','Off')]],S.feat23?1:0,k=>{S.feat23=!!k;keep();re()})})),
+   gal,
+   card(row({t:Lg('ألوان النمط','Color palette'),d:Lg('اختر لوحة ألوان تناسبك.','Choose a palette that suits you.'),thumb:th('linear-gradient(90deg,#1fc8a9 33%,#3e91ff 33% 66%,#b04fd0 66%)'),fn:()=>dlg(Lg('ألوان النمط','Color palette'),[['#3e91ff',Lg('أزرق','Blue')],['#8b5cf6',Lg('بنفسجي','Violet')],['#ec4899',Lg('وردي','Pink')],['#f97316',Lg('برتقالي','Orange')],['#10b981',Lg('أخضر','Green')],['#ef4444',Lg('أحمر','Red')]],S.accent,k=>{S.autoAccent=false;set('accent',k,true)})})),
+   card(row({t:Lg('تغيير أيقونات التطبيقات','Change app icons'),d:Lg('خصص شكل أيقونات التطبيقات.','Customize the shape of app icons.'),icon:'grid',ibg:'#7b61f5',fn:()=>push('appear')})));
+ };
+ const _ls=lockScreen;lockScreen=function(){if(S.feat23){S.wall=((S.wall|0)+1)%WALLS.length;keep();apply()}return _ls.apply(this,arguments)};
+ P23.lockset=(sc,push,re,rest)=>{
+  const[t,d]=now();
+  const aodPv=pv('ad','Always On Display',()=>dlg(Lg('معاينة','Preview'),[[1,Lg('اقفل الشاشة الآن','Lock the screen now')]],0,()=>lockScreen()),el('b',{},t),el('small',{},d),el('i',{}));
+  sc.append(el('div',{class:'x3pvs'},aodPv,lockPv()));
+  const AOD=[['ring',Lg('حلقة مضيئة','Glowing ring')],['digital',Lg('رقمي','Digital')],['outline',Lg('محيط','Outline')],['analog',Lg('عقارب','Analog')]];
+  sc.append(card(row({t:Lg('نوع قفل الشاشة','Screen lock type'),v:S.pinOn?'PIN':Lg('سحب','Swipe'),fn:()=>dlg(Lg('نوع قفل الشاشة','Screen lock type'),[[1,'PIN ('+Lg('الحالي','current')+': '+S.pin+')'],[0,Lg('سحب','Swipe')]],S.pinOn?1:0,k=>{S.pinOn=!!k;keep();re()})}),
+     row({t:'Always On Display',d:Lg('عرض الساعة والإشعارات دائماً.','Always show the clock and notifications.'),icon:'clock',ibg:'#2f6cf6',sw:[!!S.aod,v=>{S.aod=v;keep()}],fn:()=>toast(Lg('تظهر بعد 7 ثوانٍ من قفل الشاشة','Appears 7 seconds after locking'))}),
+     row({t:Lg('إعدادات Always On Display','Always On Display settings'),fn:()=>dlg('Always On Display',AOD,S.aodStyle||'digital',k=>{S.aodStyle=k;keep();apply();re()})})),
+   card(row({t:Lg('خدمات شاشة القفل','Lock screen services'),d:Lg('المحتوى الذي يظهر على شاشة القفل.','Content shown on the lock screen.'),icon:'shield',ibg:'linear-gradient(135deg,#7b61f5,#4a3ad6)',fn:()=>dlg(Lg('خدمات شاشة القفل','Lock screen services'),[['on',Lg('الساعة والوسائط','Clock and media')],['off',Lg('الساعة فقط','Clock only')]],S.svc23,k=>{S.svc23=k;keep();document.getElementById('lock').classList.toggle('x3-nomedia',k==='off')})}),
+     row({t:Lg('معلومات على شاشة القفل','Lock screen information'),d:Lg('إظهار اختصارات التطبيقات والإشعارات.','Show app shortcuts and notifications.'),icon:'grid',ibg:'#3e91ff',fn:()=>dlg(Lg('معلومات على شاشة القفل','Lock screen information'),[[1,Lg('اختصارات وإشعارات','Shortcuts and notifications')],[0,Lg('إشعارات فقط','Notifications only')]],S.sc23?1:0,k=>{S.sc23=!!k;keep();document.getElementById('lock').classList.toggle('x3-noshort',!k)})})),
+   card(row({t:Lg('إلغاء القفل','Unlock'),d:Lg('اسحب لإلغاء القفل أو استخدم بصمة الإصبع.','Swipe to unlock or use your fingerprint.'),icon:'finger',cls:'x3fp',sw:[S.bio23,v=>{S.bio23=v;keep();if(S.sec22)S.sec22.bio=v;keep();document.getElementById('lock').classList.toggle('x3-nofp',!v)}]})));
+  const x=more(sc,'lockset',rest,Lg('إعدادات إضافية','More settings'));if(x)sc.append(...x);
+ };
+ {const lk=document.getElementById('lock');lk.classList.toggle('x3-nomedia',S.svc23==='off');lk.classList.toggle('x3-noshort',!S.sc23);lk.classList.toggle('x3-nofp',!S.bio23)}
+
+ /* ---------- hook: rebuild the base page, keeping the other modules' extra options ---------- */
+ const TITLE={sound:['الأصوات والاهتزاز','Sounds and vibration'],notif:['الإشعارات','Notifications'],display:['الشاشة','Display'],wall:['الخلفية والنمط','Wallpaper and style'],lockset:['شاشة القفل وAlways On Display','Lock screen and AOD'],sys23:['صوت النظام','System sound'],font23:['حجم الخط ونمطه','Font size and style']};
+ /* how many leading blocks of the old page are replaced by the new design */
+ const DROP={sound:2,display:2,notif:1,wall:0,lockset:1};
+ const scrolls={};
+ SETT.sys23=Lg('صوت النظام','System sound');SETT.font23=Lg('حجم الخط ونمطه','Font size and style');
+ window.SETX.push((p,sc,render,push,pop)=>{
+  if(!P23[p]||!U())return;
+  const re=()=>{const a=sc.closest('.app'),cur=a&&a.querySelector('.scroll');scrolls[p]=cur?cur.scrollTop:0;render();const n=a&&a.querySelector('.scroll');if(n)n.scrollTop=scrolls[p]};
+  const old=[...sc.children].filter(n=>!n.classList.contains('s21hd2')&&!n.classList.contains('ou-big')&&!n.classList.contains('big'));
+  const rest=old.slice(DROP[p]||0);old.forEach(n=>n.remove());
+  if(p==='sound'||p==='sys23'||p==='font23')rest.length=0;
+  sc.classList.add('x3p');
+  const hd=U().hd2(Lg(...TITLE[p]),pop);if(p==='lockset')hd.classList.add('long');sc.append(el('i',{class:'set21mark'}),hd);
+  try{P23[p](sc,push,re,rest)}catch(e){console.error('x3 page '+p,e);sc.append(...old)}
+  const app=()=>{const a=sc.closest('.app');if(a)a.classList.add('blue21')};app();setTimeout(app,0);
+ });
+ window.DX23={I,ic,card,row,dlg,sw};
+ applyN();try{renderStatus()}catch(e){}sched();
+})();
+</script>
+<script>
+/* ===== dev24 (still 0.6): Security · Battery and device care · Apps · General management · Accessibility (from the user's reference shots) ===== */
+(()=>{
+ if(window.__EDITION!=='a08'||!window.DX23)return;
+ const Lg=(a,e)=>(S.lang==='en'?e:a);
+ const U=()=>window.DX21&&DX21.ui;
+ const {I,ic,card,row,dlg}=DX23;
+ const keep=()=>save();
+ Object.assign(I,{ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  shok:'<path d="M12 3l7.5 3v5c0 5-3.200 8.400-7.500 10-4.300-1.600-7.500-5-7.500-10V6z"/><path d="M8.500 11.800l2.500 2.500 4.500-4.700"/>',
+  shgear:'<path d="M12 3l7.5 3v5c0 5-3.200 8.400-7.500 10-4.300-1.600-7.500-5-7.500-10V6z"/><circle cx="12" cy="11.500" r="2.600"/><path d="M12 7.500v1.400M12 14.100v1.400M8 11.500h1.400M14.600 11.500H16"/>',
+  shex:'<path d="M12 3l7.5 3v5c0 5-3.200 8.400-7.500 10-4.300-1.600-7.500-5-7.500-10V6z"/><path d="M12 8v5M12 16v.2"/>',
+  pin:'<path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/>',
+  user:'<circle cx="12" cy="8" r="3.500"/><path d="M5 20c.5-4.500 3.500-6 7-6s6.500 1.500 7 6z"/>',
+  share:'<circle cx="6" cy="12" r="2.500"/><circle cx="17" cy="6" r="2.500"/><circle cx="17" cy="18" r="2.500"/><path d="M8.300 10.900l6.400-3.800M8.300 13.100l6.400 3.800"/>',
+  plus:'<path d="M12 5v14M5 12h14" stroke-width="4"/>',
+  batt:'<rect x="7" y="5" width="10" height="16" rx="2.500"/><path d="M10 3h4M9.500 13h5"/>',
+  donut:'<path d="M12 4a8 8 0 1 0 8 8h-5a3 3 0 1 1-3-3z"/><path d="M15 3.800a8 8 0 0 1 5.200 5.200H15z"/>',
+  chip:'<rect x="4" y="7" width="16" height="9" rx="2"/><path d="M8 4.500V7M12 4.500V7M16 4.500V7M8 16v3.500M12 16v3.500M16 16v3.500"/>',
+  gauge:'<path d="M4 17a8.500 8.500 0 1 1 16 0M12 14l4-4.500"/><circle cx="12" cy="14.500" r="1.600"/>',
+  okc:'<circle cx="12" cy="12" r="8.500"/><path d="M8 12.500l2.800 2.800L16.500 9.500"/>',
+  upd:'<path d="M19 9a7.500 7.500 0 0 0-13.500-1M5 15a7.500 7.500 0 0 0 13.500 1M5 4v4.500h4.500M19 20v-4.500h-4.500"/>',
+  steth:'<path d="M6 4v6a4 4 0 0 0 8 0V4M10 14v2a4.500 4.500 0 0 0 9 0v-2"/><circle cx="19" cy="11.500" r="2.300"/>',
+  body:'<circle cx="12" cy="4.500" r="1.800"/><path d="M4.500 8.500l7.500 1.500 7.500-1.500M12 10v5M12 15l-3.500 6M12 15l3.500 6"/>',
+  spark:'<path d="M10 4l1.800 5.200L17 11l-5.200 1.800L10 18l-1.800-5.200L3 11l5.200-1.800zM18 3l.7 2.300L21 6l-2.300.7L18 9l-.7-2.300L15 6l2.300-.7zM18 15l.7 2.300L21 18l-2.300.7L18 21l-.7-2.300L15 18l2.300-.7z"/>',
+  eye:'<path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/>',
+  ear:'<path d="M6 9a6 6 0 0 1 12 0c0 3.500-3.500 4-3.500 7.500a4 4 0 0 1-6.500 3M9.500 9a2.500 2.500 0 0 1 5 0c0 1.500-2 2-2 3.500"/>',
+  hand:'<path d="M9 12V5.500a1.500 1.500 0 0 1 3 0V11l5 1.200c1.200.3 2 1.300 1.800 2.600L18 21h-7.500L6 14.500c-.8-1.300.8-2.500 2-1.500z"/>'});
+ const DFL={perm24:true,perf24:true,care24:true,mono24:false,bal24:50,hold24:'std',vflash24:false,asst24:false,mouse24:'std',timeout24:30,loc24:'always',enc24:false};
+ for(const k in DFL)if(S[k]===undefined)S[k]=DFL[k];
+ const R=o=>row({...o,icon:o.icon,ibg:o.ibg,cls:'x4ic '+(o.cls||'')});
+ const look=links=>el('div',{class:'x3c x3look'},el('h4',{},Lg('هل تبحث عن شيء آخر؟','Looking for something else?')),...links.map(([t,f])=>el('a',{role:'button',tabindex:0,onclick:f},t)));
+ const info=(t,lines)=>dlg(t,lines.map((l,i)=>[i,l]),null,()=>{});
+ const onoff=(t,key,re,after)=>dlg(t,[[1,Lg('تشغيل','On')],[0,Lg('إيقاف','Off')]],S[key]?1:0,k=>{S[key]=!!k;keep();if(after)after();re&&re()});
+ const orig={};
+ const ltr=t=>'\u2066'+t+'\u2069';
+
+ /* ---------- assistant menu + visual notifications ---------- */
+ const asst=()=>{const scr=document.getElementById('screen');let b=scr.querySelector('.x4asst');if(!S.asst24){b&&b.remove();return}if(b)return;
+  b=el('button',{class:'x4asst','aria-label':Lg('قائمة المساعد','Assistant menu'),html:ic('grid'),onclick:()=>dlg(Lg('قائمة المساعد','Assistant menu'),[['h',Lg('الرئيسية','Home')],['r',Lg('لوحة الإشعارات','Notification panel')],['l',Lg('قفل الشاشة','Lock screen')]],null,k=>{if(k==='h')goHome();if(k==='r')openPanel();if(k==='l')lockScreen()})});scr.append(b)};
+ const _pn=pushNotif;pushNotif=function(n){const r=_pn.apply(this,arguments);if(S.vflash24){const s=document.getElementById('screen');s.classList.remove('x4flash');void s.offsetWidth;s.classList.add('x4flash')}return r};
+
+ /* ---------- pages ---------- */
+ const P={};
+ P.sec22=(sc,push,re)=>{
+  const X=S.sec22=S.sec22||{bio:true,ind:true,blk:false,fmm:true};
+  const hero=el('div',{class:'x4hero'},el('span',{class:'x4ck',html:ic('ok')}),el('div',{class:'x4tx'},el('b',{},Lg('كل شيء يبدو جيداً','Everything looks good')),el('small',{},Lg('لا توجد مشاكل أمان حالياً.','No security issues right now.'))),
+   el('span',{class:'x4sh',html:'<svg viewBox="0 0 100 116"><path d="M50 3l44 14v36c0 31-18 50-44 60C24 103 6 84 6 53V17z" fill="#2487f5"/><rect x="31" y="52" width="38" height="31" rx="6" fill="#fff"/><path d="M38 53V43a12 12 0 0 1 24 0v10" fill="none" stroke="#fff" stroke-width="7"/><circle cx="50" cy="65" r="5" fill="#2487f5"/><rect x="47.500" y="66" width="5" height="10" rx="2" fill="#2487f5"/></svg>'}),
+   el('button',{class:'x4go',onclick:e=>{const b=e.currentTarget;b.disabled=true;b.textContent=Lg('جارٍ الفحص…','Scanning…');setTimeout(()=>{b.disabled=false;b.textContent=Lg('فحص الآن','Scan now');toast(Lg('اكتمل الفحص: لا توجد تهديدات (محاكاة)','Scan complete: no threats (simulation)'))},1600)}},Lg('فحص الآن','Scan now')));
+  const perms=()=>dlg(Lg('أذونات التطبيقات','App permissions'),[[0,Lg('الكاميرا: 6 تطبيقات','Camera: 6 apps')],[1,Lg('الميكروفون: 4 تطبيقات','Microphone: 4 apps')],[2,Lg('الموقع: 9 تطبيقات','Location: 9 apps')],[3,Lg('جهات الاتصال: 5 تطبيقات','Contacts: 5 apps')]],null,()=>{});
+  const LOC=[['always',Lg('مسموح دائماً','Always allowed')],['use',Lg('أثناء الاستخدام فقط','Only while in use')],['off',Lg('متوقف','Off')]];
+  sc.append(hero,
+   card(R({t:Lg('مستوى الأمان','Security level'),v:Lg('مستوى الأمان: جيد','Security level: good'),icon:'shok',ibg:'#2fbf55',fn:()=>info(Lg('مستوى الأمان','Security level'),[S.pinOn?Lg('قفل الشاشة: مفعّل','Screen lock: on'):Lg('قفل الشاشة: غير مفعّل','Screen lock: off'),Lg('تحديثات الأمان: ديسمبر 2026','Security updates: December 2026')])}),
+    R({t:Lg('قفل الشاشة','Screen lock'),d:(S.pinOn?'PIN':Lg('سحب','Swipe'))+(X.bio?Lg('، بصمة الإصبع',', fingerprint'):''),icon:'lock',ibg:'#6a4cf5',fn:()=>push('lockset')}),
+    R({t:Lg('الحماية والخصوصية','Protection and privacy'),d:Lg('الضبطيات المقترحة','Suggested settings'),icon:'shgear',ibg:'#3e7df8',fn:()=>push('prot24')}),
+    R({t:Lg('الموقع','Location'),v:(LOC.find(x=>x[0]===S.loc24)||LOC[0])[1],icon:'pin',ibg:'#3e7df8',fn:()=>dlg(Lg('الموقع','Location'),LOC,S.loc24,k=>{S.loc24=k;keep();re()})}),
+    R({t:Lg('الخصوصية','Privacy'),d:Lg('إدارة أذونات التطبيقات','Manage app permissions'),icon:'user',ibg:'#10b3c4',fn:perms})),
+   card(R({t:Lg('مركز الأمان','Security center'),d:Lg('مراقبة حالة أمان هاتفك','Watch your phone security status'),icon:'shex',ibg:'#1f66f5',fn:()=>info(Lg('مركز الأمان','Security center'),[Lg('لا توجد تهديدات','No threats'),Lg('آخر فحص: اليوم','Last scan: today')])}),
+    R({t:Lg('مشفّر البيانات','Data encryption'),d:Lg('حماية بياناتك باستخدام التشفير','Protect your data with encryption'),icon:'lock',ibg:'#7a5cf5',fn:()=>onoff(Lg('تشفير البيانات (محاكاة)','Data encryption (simulation)'),'enc24',re)}),
+    R({t:'Private Share',d:Lg('مشاركة ملفات بشكل آمن','Share files securely'),icon:'share',ibg:'#1f66f5',fn:()=>push('qshare')}),
+    R({t:Lg('الأدوات الطبية','Medical tools'),d:Lg('معلومات طبية طارئة','Emergency medical info'),icon:'plus',ibg:'#ee4b4f',fn:()=>push('med24')})),
+   el('p',{class:'x4note'},Lg('محاكاة: لا تحمي هذه الإعدادات بياناتك فعلياً.','Simulation: these settings do not actually protect your data.')));
+ };
+ P.prot24=(sc,push,re)=>{const X=S.sec22=S.sec22||{bio:true,ind:true,blk:false,fmm:true};
+  const T=(k,t,d)=>row({t,d,sw:[!!X[k],v=>{X[k]=v;keep()}]});
+  sc.append(card(T('bio',Lg('القفل الحيوي','Biometrics'),Lg('بصمة ووجه','Fingerprint and face')),T('blk','Auto Blocker',Lg('يمنع التطبيقات من مصادر غير معروفة','Blocks apps from unknown sources')),T('fmm','Find My Mobile',Lg('تحديد موقع الهاتف إذا ضاع','Locate the phone if lost')),T('ind',Lg('مؤشرات الكاميرا والميكروفون','Camera and mic indicators'),Lg('نقطة خضراء عند الاستخدام','A green dot while in use'))))};
+ P.med24=(sc)=>{const M=S.med24=S.med24||{n:'',b:'',a:'',c:''};
+  const f=(k,l)=>{const i=el('input',{value:M[k],'aria-label':l,dir:'auto',oninput:e=>{M[k]=e.target.value;keep()}});return el('label',{class:'x4f'},el('span',{},l),i)};
+  sc.append(card(f('n',Lg('الاسم','Name')),f('b',Lg('فصيلة الدم','Blood type')),f('a',Lg('الحساسية','Allergies')),f('c',Lg('رقم للطوارئ','Emergency contact'))),el('p',{class:'x4note'},Lg('تُحفظ على هذا الجهاز فقط.','Saved on this device only.')))};
+
+ const left=()=>{const h=Math.max(1,Math.round(S.bat*.55));const d=Math.floor(h/24);return d?Lg(d+' يوم و'+(h%24)+' ساعة',d+' d '+(h%24)+' h'):Lg(h+' ساعة',h+' h')};
+ P.care24=(sc,push,re)=>{
+  const C=2*Math.PI*44,pct=Math.round(S.bat);
+  const hero=el('div',{class:'x4hero care'},el('div',{class:'x4tx'},el('b',{},pct>=50?Lg('جيد جداً','Very good'):pct>=20?Lg('جيد','Good'):Lg('يحتاج شحن','Needs charging')),el('small',{},Lg('تبقى حوالي ','About ')+left()+Lg('',' left'))),
+   el('span',{class:'x4ring',html:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#14c05a" stroke-opacity=".18" stroke-width="8"/><circle cx="50" cy="50" r="44" fill="none" stroke="#14c05a" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}" transform="rotate(-90 50 50)"/><rect x="41" y="20" width="18" height="26" rx="3" fill="#14c05a"/><rect x="46" y="17" width="8" height="4" fill="#14c05a"/></svg><b>${pct}<small>%</small></b>`}),
+   el('button',{class:'x4go',onclick:e=>{const b=e.currentTarget;b.disabled=true;b.textContent=Lg('جارٍ التحسين…','Optimizing…');setTimeout(()=>{let n=0;running.filter(x=>x.id!=='settings').forEach(x=>{closeApp(x);n++});b.disabled=false;b.textContent=Lg('تحسين الآن','Optimize now');toast(Lg('تم التحسين، أُغلق '+n+' تطبيق في الخلفية','Done, closed '+n+' background apps'))},1500)}},Lg('تحسين الآن','Optimize now')));
+  sc.append(hero,
+   card(R({t:Lg('البطارية','Battery'),d:left()+Lg(' متبقية',' left'),icon:'batt',ibg:'#22bf5b',fn:()=>push('battery')}),
+    R({t:Lg('مكان التخزين','Storage'),d:Lg('المتاح: ','Free: ')+ltr('222.3 GB / 256 GB'),icon:'donut',ibg:'#2f74f6',fn:()=>push('stor')}),
+    R({t:Lg('الذاكرة','Memory'),d:ltr('4.5 GB / 12 GB'),icon:'chip',ibg:'#6a4cf5',fn:()=>info(Lg('الذاكرة','Memory'),[Lg('تطبيقات في الخلفية: ','Background apps: ')+running.filter(x=>x.id!=='settings').length,Lg('المتاح: 7.5 GB','Available: 7.5 GB')])}),
+    R({t:Lg('حماية الجهاز','Device protection'),d:Lg('لا توجد تهديدات','No threats'),icon:'shok',ibg:'#1f66f5',fn:()=>push('sec22')})),
+   card(row({t:Lg('وضع الطوارئ وتوفير الطاقة الأقصى','Emergency and maximum power saving'),d:Lg('شاشة سوداء بتطبيقات أساسية فقط','A black screen with essentials only'),fn:()=>dlg(Lg('تشغيل وضع الطوارئ؟','Turn on emergency mode?'),[['y',Lg('تشغيل','Turn on')]],null,()=>window.DX25&&DX25.emergency(true))})),
+   card(R({t:Lg('تحسين الأداء','Performance'),d:S.perf24?Lg('تحسين الأداء تلقائياً','Optimizes automatically'):Lg('متوقف','Off'),icon:'gauge',ibg:'#6a4cf5',fn:()=>onoff(Lg('تحسين الأداء تلقائياً','Auto optimize'),'perf24',re)}),
+    R({t:Lg('وضع العناية بالجهاز','Device care mode'),d:S.care24?Lg('أداء مثالي دائماً','Always at its best'):Lg('متوقف','Off'),icon:'okc',ibg:'#0fa9d0',fn:()=>onoff(Lg('وضع العناية بالجهاز','Device care mode'),'care24',re)})),
+   card(R({t:Lg('التحقق من وجود تحديثات','Check for updates'),d:Lg('آخر تحديث: 23 ديسمبر 2026','Last update: 23 December 2026'),icon:'upd',ibg:'#2f74f6',fn:()=>push('update')}),
+    R({t:Lg('تشخيص الجهاز','Device diagnostics'),d:Lg('حل المشاكل وتحسين الأداء','Fix problems and improve performance'),icon:'steth',ibg:'#7a5cf5',fn:()=>push('diag24')})));
+ };
+ P.diag24=(sc)=>{
+  const T=(t,f)=>row({t,fn:f});
+  sc.append(card(T(Lg('اختبار الاهتزاز','Vibration test'),()=>{const ok=navigator.vibrate&&navigator.vibrate([200,100,200]);toast(ok?Lg('المفروض الهاتف اهتز','The phone should have buzzed'):Lg('الاهتزاز غير مدعوم هنا','Vibration is not supported here'))}),
+   T(Lg('اختبار السماعة','Speaker test'),()=>{try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();g.gain.value=.1;o.frequency.value=660;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.6);toast(Lg('المفروض تسمع نغمة','You should hear a tone'))}catch(e){toast(Lg('الصوت غير مدعوم','Sound not supported'))}}),
+   T(Lg('اختبار الشاشة','Screen test'),()=>{const cs=['#f00','#0f0','#00f','#fff','#000'];let i=0;const o=el('div',{class:'x4scr',style:'background:'+cs[0],onclick:()=>{if(++i>=cs.length)o.remove();else o.style.background=cs[i]}});document.getElementById('screen').append(o)}),
+   T(Lg('حالة البطارية','Battery status'),()=>info(Lg('البطارية','Battery'),[Math.round(S.bat)+'%',S.charging?Lg('قيد الشحن','Charging'):Lg('لا يشحن','Not charging')]))))};
+
+ const SIZES={web:243,store:124,tube:201,msg:147,gal:96,cam:331,members:95};
+ const size=(id,i)=>SIZES[id]||(20+((id.charCodeAt(0)*37+id.length*91+i*13)%180));
+ let all=false;
+ P.apps24=(sc,push,re)=>{
+  const ids=Object.keys(APPS).sort((a,b)=>size(b,0)-size(a,0)),shown=all?ids:ids.slice(0,7);
+  const appRow=(id,i)=>{const a=APPS[id],ti=el('span',{class:'x4app',style:'background:'+a.g,html:svg(a.i)});
+   return row({t:a.n,d:ltr(size(id,0)+' MB'),thumb:ti,fn:()=>{if(window.DX25){DX25.info(id);push('ainfo24')}else openApp(id)}})};
+  const DEFA=[[Lg('المتصفح','Browser'),'web'],[Lg('الهاتف','Phone'),'phone'],[Lg('الرسائل','Messages'),'msg']].filter(x=>APPS[x[1]]);
+  sc.append(card(row({t:Lg('اختيار التطبيقات الافتراضية','Choose default apps'),d:Lg('اختر التطبيقات الافتراضية للمكالمات والرسائل وتصفح الويب وغيرها.','Defaults for calls, messages, web browsing and more.'),fn:()=>info(Lg('التطبيقات الافتراضية','Default apps'),DEFA.map(x=>x[0]+': '+APPS[x[1]].n))})),
+   card(row({t:Lg('ضبط تطبيقات Samsung','Samsung app settings'),d:Lg('تخصيص إعدادات التطبيقات الخاصة بـ Samsung.','Customize Samsung app settings.'),fn:()=>{const f=(S.folders||[]).find(f=>f.id==='f:oneui-samsung'),l=((f&&f.apps)||[]).filter(x=>APPS[x]);dlg(Lg('تطبيقات Samsung','Samsung apps'),l.map(x=>[x,APPS[x].n]),null,k=>openApp(k))}})),
+   el('div',{class:'x3c'},el('h4',{class:'x4h'},Lg('تطبيقاتي','My apps')+' ('+ids.length+')'),...shown.map(appRow),
+    el('button',{class:'x4all',onclick:()=>{all=!all;re()}},all?Lg('عرض أقل','Show less'):Lg('عرض كل التطبيقات','Show all apps'))),
+   card(R({t:Lg('إمكانية الوصول إلى التطبيقات','Special app access'),d:Lg('التطبيقات التي يمكنها استخدام البيانات في الخلفية.','Apps that may use data in the background.'),icon:'body',ibg:'#1f66f5',fn:()=>info(Lg('الوصول الخاص','Special access'),[Lg('استخدام البيانات في الخلفية: 4 تطبيقات','Background data: 4 apps'),Lg('العرض فوق التطبيقات: تطبيقان','Display over apps: 2 apps')])})));
+ };
+
+ P.gen24=(sc,push,re)=>{
+  const tz=-new Date().getTimezoneOffset()/60;
+  const nav=()=>dlg(Lg('شريط التنقل','Navigation bar'),[['buttons',Lg('أزرار','Buttons')],['gestures',Lg('إيماءات','Gestures')]],S.nav,k=>set('nav',k,true));
+  const TO=[[0,Lg('أبداً','Never')],[15,Lg('15 ثانية','15 seconds')],[30,Lg('30 ثانية','30 seconds')],[60,Lg('دقيقة','1 minute')],[600,Lg('10 دقائق','10 minutes')]];
+  sc.append(card(row({t:Lg('اللغة والمنطقة','Language and region'),d:Lg('العربية (مصر)، والإنجليزية (الولايات المتحدة)','Arabic (Egypt), English (United States)'),fn:()=>dlg(Lg('اللغة','Language'),[['ar','العربية'],['en','English']],S.lang||'ar',k=>{set('lang',k,true)})})),
+   card(row({t:Lg('إدخال النص','Text input'),d:Lg('لوحة المفاتيح على الشاشة، والصوت، وإعدادات الإدخال الأخرى.','On-screen keyboard, voice and other input settings.'),fn:()=>onoff(Lg('لوحة المفاتيح على الشاشة','On-screen keyboard'),'kbd')})),
+   card(row({t:Lg('التاريخ والوقت','Date and time'),fn:()=>info(Lg('التاريخ والوقت','Date and time'),[new Date().toLocaleString(S.lang==='en'?'en-GB':'ar-EG'),'UTC'+(tz>=0?'+':'')+tz+Lg(' (من جهازك)',' (from your device)')])})),
+   card(row({t:Lg('إعدادات لوحة مفاتيح Samsung','Samsung Keyboard settings'),v:Lg('العربية','Arabic'),fn:()=>onoff(Lg('لوحة المفاتيح على الشاشة','On-screen keyboard'),'kbd')}),
+    row({t:Lg('قائمة المفاتيح الافتراضية','Default keyboard list'),d:Lg('لوحة المفاتيح Samsung','Samsung Keyboard'),fn:()=>info(Lg('لوحات المفاتيح','Keyboards'),[Lg('لوحة المفاتيح Samsung (محاكاة)','Samsung Keyboard (simulation)'),Lg('لوحة مفاتيح الجهاز','Your device keyboard')])})),
+   card(row({t:Lg('الماوس ولوحة التتبع','Mouse and trackpad'),fn:()=>dlg(Lg('سرعة المؤشر','Pointer speed'),[['slow',Lg('بطيئة','Slow')],['std',Lg('متوسطة','Medium')],['fast',Lg('سريعة','Fast')]],S.mouse24,k=>{S.mouse24=k;keep()})})),
+   card(row({t:Lg('إعادة الضبط','Reset'),fn:()=>push('gen14')}),row({t:Lg('إعادة شاشة الإعداد الأول','Run first-time setup again'),d:Lg('اللغة والشبكة والقفل والشكل','Language, network, lock and look'),fn:()=>dlg(Lg('إعادة تشغيل الإعداد؟','Run setup again?'),[['y',Lg('نعم','Yes')]],null,()=>{S.setupDone=false;save();location.reload()})})),
+   look([[Lg('شريط التنقل','Navigation bar'),nav],[Lg('مدة مهلة الشاشة','Screen timeout'),()=>dlg(Lg('مدة مهلة الشاشة','Screen timeout'),TO,S.timeout24,k=>{S.timeout24=k;keep()})],
+    [Lg('حجم الخط ونمطه','Font size and style'),()=>push('font23')],[Lg('نقل البيانات إلى جهاز آخر','Transfer data to another device'),()=>push('sswitch')]]));
+ };
+
+ P.a11y24=(sc,push,re)=>{
+  const assist=()=>onoff(Lg('قائمة المساعد','Assistant menu'),'asst24',re,asst),mono=()=>onoff(Lg('صوت أحادي','Mono audio'),'mono24',re),flash=()=>onoff(Lg('إشعارات بصرية','Visual notifications'),'vflash24',re);
+  sc.append(card(R({t:Lg('موصى به لك','Recommended for you'),d:Lg('اكتشف الميزات المناسبة لاحتياجاتك.','Find features that suit your needs.'),icon:'body',ibg:'#3db93f',fn:()=>push('vis24')})),
+   card(R({t:Lg('المحسنات الذكية','Smart enhancements'),d:Lg('إعدادات الذكاء الاصطناعي لمساعدتك في الوصول.','AI settings that help with access.'),icon:'spark',ibg:'#1f55f0',fn:()=>info(Lg('المحسنات الذكية','Smart enhancements'),[Lg('المترجم وملخص الملاحظات (محاكاة) بعد تحديث بيتا 2','Translator and note summaries (simulation) after the Beta 2 update')])}),
+    R({t:Lg('التحسينات البصرية','Vision enhancements'),d:Lg('التكبير، وزيادة التباين، والألوان.','Zoom, contrast and colors.'),icon:'eye',ibg:'#6a4cf5',fn:()=>push('vis24')}),
+    R({t:Lg('السماعية','Hearing'),d:Lg('موازنة الصوت، ووظائف السمع الأخرى.','Sound balance and other hearing features.'),icon:'ear',ibg:'#1f66f5',fn:()=>push('hear24')}),
+    R({t:Lg('التفاعل والمهارات الحركية','Interaction and dexterity'),d:Lg('المساعد التفاعلي، والضغط، وسرعة التفاعل.','Assistant menu, press and hold, response speed.'),icon:'hand',ibg:'#3db93f',fn:()=>push('act24')})),
+   card(R({t:Lg('المزيد من الإعدادات','More settings'),d:Lg('الاختصارات، وإمكانية الوصول بالزر الجانبي.','Shortcuts and side button access.'),icon:'gear',ibg:'#6b7391',fn:()=>{const o=orig.a11y;if(o){o.__go=1;o.click();o.__go=0}}})),
+   card(row({t:Lg('الخدمات المثبتة','Installed services'),v:Lg('2 خدمة','2 services'),fn:()=>info(Lg('الخدمات المثبتة','Installed services'),[Lg('قارئ الشاشة','Screen reader'),Lg('قائمة المساعد','Assistant menu')])})),
+   look([[Lg('إشعارات بصرية','Visual notifications'),flash],[Lg('صوت أحادي','Mono audio'),mono],[Lg('قائمة المساعد','Assistant menu'),assist]]));
+ };
+ P.vis24=(sc,push,re)=>{sc.append(card(row({t:Lg('خط عريض','Bold font'),sw:[!!S.bold,v=>set('bold',v,true)]}),row({t:Lg('تباين عالي','High contrast'),sw:[!!S.hc,v=>set('hc',v,true)]}),row({t:Lg('تقليل الحركة','Reduce motion'),sw:[!!S.rm,v=>set('rm',v,true)]})),
+  card(row({t:Lg('حجم الخط ونمطه','Font size and style'),fn:()=>push('font23')})))};
+ P.hear24=(sc,push,re)=>{const b=el('input',{type:'range',min:0,max:100,value:S.bal24,class:'x3range','aria-label':Lg('موازنة الصوت','Sound balance'),style:'--p:'+S.bal24+'%',oninput:e=>{S.bal24=+e.target.value;e.target.style.setProperty('--p',S.bal24+'%');keep()}});
+  sc.append(card(row({t:Lg('صوت أحادي','Mono audio'),sw:[S.mono24,v=>{S.mono24=v;keep()}]}),el('div',{class:'x3sl'},el('div',{},el('b',{},Lg('موازنة الصوت (يسار / يمين)','Sound balance (left / right)')),b))),el('p',{class:'x4note'},Lg('محاكاة: تُحفظ القيم دون تغيير خرج الصوت.','Simulation: values are saved but do not change audio output.')))};
+ P.act24=(sc,push,re)=>{sc.append(card(row({t:Lg('قائمة المساعد','Assistant menu'),d:Lg('زر عائم للرئيسية ولوحة الإشعارات والقفل','A floating button for Home, notifications and lock'),sw:[S.asst24,v=>{S.asst24=v;keep();asst()}]}),
+  row({t:Lg('إشعارات بصرية','Visual notifications'),d:Lg('وميض الشاشة عند وصول إشعار','The screen flashes on a new notification'),sw:[S.vflash24,v=>{S.vflash24=v;keep()}]}),
+  row({t:Lg('مدة الضغط المطوّل','Touch and hold delay'),v:S.hold24==='long'?Lg('طويلة','Long'):Lg('عادية','Normal'),fn:()=>dlg(Lg('مدة الضغط المطوّل','Touch and hold delay'),[['std',Lg('عادية','Normal')],['long',Lg('طويلة','Long')]],S.hold24,k=>{S.hold24=k;keep();re()})})))};
+
+ const TITLE={sec22:['الأمان والخصوصية','Security and privacy'],prot24:['الحماية والخصوصية','Protection and privacy'],med24:['الأدوات الطبية','Medical tools'],care24:['البطارية والعناية بالجهاز','Battery and device care'],diag24:['تشخيص الجهاز','Diagnostics'],apps24:['التطبيقات','Apps'],gen24:['الإدارة العامة','General management'],a11y24:['إمكانية الوصول','Accessibility'],vis24:['التحسينات البصرية','Vision'],hear24:['السماعية','Hearing'],act24:['التفاعل والمهارات الحركية','Interaction']};
+ for(const k in TITLE)if(k!=='sec22')SETT[k]=Lg(...TITLE[k]);
+ SETT.battery=Lg('البطارية','Battery');SETT.gen14=Lg('إعادة الضبط والتخزين','Reset and storage');
+ const ROOT=[[/^(الأمان والخصوصية|Security and privacy)$/,'sec22','sec'],[/^(البطارية والعناية بالجهاز|Battery and device care)$/,'care24','care'],[/^(التطبيقات|Apps)$/,'apps24','apps'],[/^(الإدارة العامة|General management)$/,'gen24','gen'],[/^(سهولة الاستخدام|Accessibility)$/,'a11y24','a11y']];
+ window.SETX.push((p,sc,render,push,pop)=>{
+  if(p==='root'){let n=0;const t=setInterval(()=>{n++;
+    sc.querySelectorAll('.s21r,.row').forEach(r=>{if(r.__x4)return;const b=r.querySelector('b');if(!b)return;const m=ROOT.find(x=>x[0].test(b.textContent.trim()));if(!m)return;
+     r.__x4=1;orig[m[2]]=r;r.addEventListener('click',e=>{if(r.__go)return;e.stopImmediatePropagation();e.preventDefault();push(m[1])},true)});
+    if(n===12&&U()&&![...sc.querySelectorAll('.s21r b,.row b')].some(b=>/^(التطبيقات|Apps)$/.test(b.textContent.trim()))){
+     const g=U().gEl(U().rowEl({g:U().gl('grid','#fff'),bg:'#6366f1',t:Lg('التطبيقات','Apps'),s:Lg('التطبيقات الافتراضية','Default apps'),fn:()=>push('apps24')}));
+     const gm=[...sc.querySelectorAll('.s21r,.row')].find(x=>/^(الإدارة العامة|General management)$/.test((x.querySelector('b')||{}).textContent||''));
+     if(gm)gm.parentNode.before(g);else sc.append(g)}
+    if(n>30)clearInterval(t)},100);return}
+  if(p==='battery'){const trim=()=>{sc.querySelectorAll(':scope>.ou-big,:scope>.ou-care').forEach(x=>x.remove());const h=sc.querySelector('.s21hd2 h1');if(h)h.textContent=Lg('البطارية','Battery')};trim();[0,60,200,500].forEach(t=>setTimeout(trim,t));return}
+  if(!P[p]||!U())return;
+  const re=()=>{const a=sc.closest('.app'),cur=a&&a.querySelector('.scroll'),y=cur?cur.scrollTop:0;render();const nx=a&&a.querySelector('.scroll');if(nx)nx.scrollTop=y};
+  const hd=U().hd2(Lg(...TITLE[p]),pop,p==='apps24'?{kebab:1}:undefined);
+  sc.innerHTML='';sc.classList.add('x3p');sc.append(el('i',{class:'set21mark'}),hd);
+  try{P[p](sc,push,re)}catch(e){console.error('x4 page '+p,e)}
+  const app=()=>{const a=sc.closest('.app');if(a)a.classList.add('blue21')};app();setTimeout(app,0);
+ });
+ asst();
+})();
+</script>
+<script>
+/* ===== dev25 (still 0.6): wellbeing graphics · app info · emergency mode · real balance/timeout · about & backup ===== */
+(()=>{
+ if(window.__EDITION!=='a08'||!window.DX23)return;
+ const Lg=(a,e)=>(S.lang==='en'?e:a);
+ const U=()=>window.DX21&&DX21.ui;
+ const {I,ic,card,row,dlg}=DX23;
+ const scr=()=>document.getElementById('screen');
+ const day=(d=new Date())=>d.toISOString().slice(0,10);
+ const dur=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return '\u2068'+(h?h+Lg(' س ',' h ')+m+Lg(' د',' m'):m+Lg(' د',' min'))+'\u2069'};
+ const COL=['#3e7df8','#22bf5b','#f5a524','#ee4b7a','#8b5cf6'];
+ const info=(t,l)=>dlg(t,l.map((x,i)=>[i,x]),null,()=>{});
+
+ /* ---------- real sound balance + mono for the simulator's own sounds ---------- */
+ const buses=[];const tune=b=>{const on=S.bal24==null?50:S.bal24;b.p.pan.value=(on-50)/50;b.g.channelCountMode=S.mono24?'explicit':'max';if(S.mono24)b.g.channelCount=1};
+ ['AudioContext','webkitAudioContext'].forEach(n=>{const Base=window[n];if(!Base||!Base.prototype.createStereoPanner)return;
+  window[n]=class extends Base{get destination(){if(!this.__b){const g=this.createGain(),p=this.createStereoPanner();g.connect(p);p.connect(super.destination);this.__b={g,p};buses.push(this.__b);tune(this.__b)}return this.__b.g}}});
+ setInterval(()=>buses.forEach(tune),700);
+
+ /* ---------- real screen timeout ---------- */
+ if(!S.to25){S.to25=true;S.timeout24=600;save()}
+ let last=Date.now();['pointerdown','keydown','touchstart','wheel'].forEach(e=>addEventListener(e,()=>{last=Date.now()},{capture:true,passive:true}));
+ const AWAKE=/^(cam|video|tube|music|recorder|snake|flap|g2048|ttt|mem|paint|qr|clock|pomo)$/;
+ setInterval(()=>{const t=+S.timeout24;if(!t||document.hidden||locked||!S.setupDone){last=Date.now();return}
+  const v=document.getElementById('phone').dataset.view;if(v==='app'&&running.length&&AWAKE.test(running[running.length-1].id)){last=Date.now();return}
+  if(Date.now()-last>t*1000){last=Date.now();lockScreen()}},1000);
+
+ /* ---------- usage history + bedtime grayscale ---------- */
+ S.hist25=S.hist25||{};
+ const total=()=>Object.values(S.usage||{}).reduce((a,b)=>a+b,0);
+ const snap=()=>{if(S.usageDay){S.hist25[S.usageDay]=total();const k=Object.keys(S.hist25).sort();while(k.length>14)delete S.hist25[k.shift()]}};
+ setInterval(snap,5000);
+ const bed=()=>scr().classList.toggle('x5gray',!!S.bed25);
+
+ /* ---------- emergency mode / maximum power saving ---------- */
+ let ov=null,torch=false;
+ const phoneEl=document.getElementById('phone');
+ const setEmg=v=>{if(v){S.emg25={saver:!!S.saver};set('saver',true,true);[...running].forEach(closeApp);goHome()}else{const o=S.emg25;S.emg25=null;torch=false;set('saver',!!(o&&o.saver),true)}save();draw()};
+ const tile=(i,t,c,f)=>el('button',{class:'x5et',onclick:f},el('span',{style:'background:'+c,html:ic(i)}),el('b',{},t));
+ function draw(){
+  const show=!!S.emg25&&!locked&&phoneEl.dataset.view==='home';
+  if(!show){ov&&ov.remove();ov=null;return}
+  const stamp=Math.round(S.bat)+fmtTime(new Date())+torch+S.lang;
+  if(ov&&ov.__s===stamp)return;ov&&ov.remove();
+  const open=id=>APPS[id]?openApp(id):toast(Lg('غير متاح','Not available'));
+  ov=el('div',{class:'x5emg'},el('div',{class:'x5eh'},el('small',{},Lg('وضع الطوارئ','Emergency mode')),el('b',{},fmtTime(new Date())),el('small',{},Lg('البطارية ','Battery ')+Math.round(S.bat)+'%')),
+   el('div',{class:'x5eg'},tile('call',Lg('الهاتف','Phone'),'#22bf5b',()=>open('phone')),tile('msg',Lg('الرسائل','Messages'),'#3e7df8',()=>open('msg')),
+    tile('torch',torch?Lg('إطفاء','Torch off'):Lg('الكشاف','Torch'),'#f5a524',()=>{torch=!torch;draw()}),tile('globe',Lg('الإنترنت','Internet'),'#8b5cf6',()=>open('web')),
+    tile('plus',Lg('معلومات طبية','Medical info'),'#ee4b4f',()=>{const M=S.med24||{};info(Lg('معلومات طبية','Medical info'),[[Lg('الاسم','Name'),M.n],[Lg('فصيلة الدم','Blood type'),M.b],[Lg('الحساسية','Allergies'),M.a],[Lg('للطوارئ','Contact'),M.c]].map(x=>x[0]+': '+(x[1]||'—')))}),
+    tile('sos',Lg('اتصال طوارئ','Emergency call'),'#d92d32',()=>info(Lg('محاكاة','Simulation'),[Lg('هذا ليس اتصالاً حقيقياً. اطلب الطوارئ من هاتفك الأصلي.','This is not a real call. Use your actual phone for emergencies.')]))),
+   el('button',{class:'x5ex',onclick:()=>setEmg(false)},Lg('إيقاف وضع الطوارئ','Turn off emergency mode')),torch?el('div',{class:'x5torch',onclick:()=>{torch=false;draw()}}):null);
+  ov.__s=stamp;scr().append(ov)}
+ Object.assign(I,{call:'<path d="M6 4h4l1.500 4-2.500 1.700a11 11 0 0 0 4.800 4.800L15.500 12l4 1.500v4c0 1-1 2-2.500 2C10 19 5 14 4.500 7 4.500 5.500 5 4 6 4z"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/>',torch:'<path d="M7 3h10v4l-2.500 3v11h-5V10L7 7zM12 13v3"/>',globe:'<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17-5-5-5-12 0-17z"/>',sos:'<path d="M12 3l9.500 17h-19zM12 10v4M12 17v.2"/>'});
+ setInterval(draw,300);
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ou-sb');if(!b||!/وضع الطوارئ|Emergency mode/.test(b.textContent))return;e.stopImmediatePropagation();e.preventDefault();const m=b.closest('.ou-side');m&&m.remove();setEmg(true)},true);
+
+ /* ---------- pages ---------- */
+ const P={};let cur25='web',origWell=null;
+ P.well24=(sc,push,re)=>{
+  snap();const ent=Object.entries(S.usage||{}).filter(([i])=>APPS[i]).sort((a,b)=>b[1]-a[1]),tot=total();
+  const top=ent.slice(0,4),rest=tot-top.reduce((a,x)=>a+x[1],0);const parts=[...top.map(([i,v])=>[APPS[i].n,v]),...(rest>0?[[Lg('أخرى','Other'),rest]]:[])];
+  const C=2*Math.PI*42;let off=0;const segs=parts.map((x,i)=>{const len=C*x[1]/(tot||1),s=`<circle class="x5seg" cx="50" cy="50" r="42" fill="none" stroke="${COL[i]}" stroke-width="11" stroke-dasharray="${Math.max(0,len-1)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 50 50)"/>`;off+=len;return s}).join('');
+  const donut=el('div',{class:'x3c x5don'},el('div',{class:'x5ring'},el('span',{html:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="11"/>${segs}</svg>`}),el('div',{},el('b',{},dur(tot)),el('small',{},Lg('اليوم','Today')))),
+   el('div',{class:'x5leg'},...(parts.length?parts.map((x,i)=>el('span',{},el('i',{style:'background:'+COL[i]}),x[0]+' · '+dur(x[1]))):[el('span',{},Lg('استخدم تطبيقات ليظهر الرسم','Use some apps to fill the chart'))])));
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.now()-(6-i)*864e5);return[d,i===6?tot:(S.hist25[day(d)]||0)]});const mx=Math.max(60,...days.map(x=>x[1]));
+  const week=el('div',{class:'x3c'},el('h4',{class:'x4h'},Lg('آخر 7 أيام','Last 7 days')),el('div',{class:'x5week'},...days.map(([d,v],i)=>el('div',{class:i===6?'on':'',title:dur(v),onclick:()=>toast(dur(v))},el('i',{style:'height:'+Math.max(3,v/mx*100)+'%'}),el('small',{},d.toLocaleDateString(S.lang==='en'?'en-GB':'ar-EG',{weekday:'narrow'}))))),el('p',{class:'x4note'},Lg('يُسجَّل من داخل المحاكي فقط، من يوم التحديث.','Recorded inside the simulator only, from this update.')));
+  const ids=[...new Set([...ent.map(x=>x[0]),...Object.keys(S.limits),'msg','web','gal'])].filter(i=>APPS[i]&&!['settings','phone'].includes(i)).slice(0,6);
+  const OPT=[[0,Lg('بدون حد','No limit')],[1,Lg('دقيقة','1 min')],[15,Lg('15 دقيقة','15 min')],[30,Lg('30 دقيقة','30 min')],[60,Lg('ساعة','1 hour')]];
+  const timers=el('div',{class:'x3c'},el('h4',{class:'x4h'},Lg('مؤقتات التطبيقات','App timers')),...ids.map(i=>{const v=S.limits[i]||0,used=(S.usage||{})[i]||0;return row({t:APPS[i].n,d:v?dur(used)+' / '+dur(v*60):dur(used),thumb:el('span',{class:'x4app',style:'background:'+APPS[i].g,html:svg(APPS[i].i)}),fn:()=>dlg(APPS[i].n,OPT,v,k=>{if(k)S.limits[i]=k;else delete S.limits[i];save();re()})})}));
+  sc.append(donut,week,timers,
+   card(row({t:Lg('وضع النوم','Bedtime mode'),d:Lg('شاشة رمادية هادئة','A calm grayscale screen'),sw:[!!S.bed25,v=>{S.bed25=v;save();bed()}]}),
+    row({t:Lg('المزيد: وضع الأطفال والحدود','More: kids mode and limits'),fn:()=>openApp('well')})));
+ };
+ const PERMS=()=>[[Lg('الكاميرا','Camera'),'c'],[Lg('الميكروفون','Microphone'),'m'],[Lg('الموقع','Location'),'l'],[Lg('الإشعارات','Notifications'),'n']];
+ P.ainfo24=(sc,push,re)=>{
+  const id=cur25,a=APPS[id];if(!a)return;const pm=(S.perms25=S.perms25||{}),m=pm[id]=pm[id]||{n:true};
+  const base=20+((id.charCodeAt(0)*37+id.length*91)%180),cleared=(S.clr25||{})[id],data=cleared?0:(id.length*17)%90+4,cache=cleared?0:(id.charCodeAt(1)||9)%40+2,all=base+data+cache;
+  const off=(S.hidden||[]).includes(id),core=['settings','phone','msg'].includes(id);
+  const act=(i,t,f,dis)=>el('button',{class:'x5ab',disabled:dis?'':null,onclick:f},el('span',{html:ic(i)}),el('b',{},t));
+  Object.assign(I,{open:'<path d="M14 4h6v6M20 4l-8 8M19 14v5H5V5h5"/>',ban:'<circle cx="12" cy="12" r="8.500"/><path d="M6 6l12 12"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="2"/>'});
+  sc.append(el('div',{class:'x5ai'},el('span',{class:'x4app big',style:'background:'+a.g,html:svg(a.i)}),el('b',{},a.n),el('small',{},running.some(r=>r.id===id)?Lg('يعمل الآن','Running'):off?Lg('معطّل','Disabled'):Lg('مثبّت','Installed'))),
+   el('div',{class:'x3c x5acts'},act('open',Lg('فتح','Open'),()=>openApp(id),off),
+    act('ban',off?Lg('تمكين','Enable'):Lg('تعطيل','Disable'),()=>{S.hidden=off?S.hidden.filter(x=>x!==id):[...(S.hidden||[]),id];save();buildHome();re()},core),
+    act('stop',Lg('إيقاف إجباري','Force stop'),()=>{const r=running.find(x=>x.id===id);if(r&&id!=='settings'){closeApp(r);toast(Lg('تم إيقاف التطبيق','App stopped'));re()}else toast(Lg('التطبيق لا يعمل','Not running'))},id==='settings')),
+   el('div',{class:'x3c'},el('h4',{class:'x4h'},Lg('مكان التخزين','Storage')+' · \u2066'+all+' MB\u2069'),el('div',{class:'x5bar'},...[[base,0],[data,1],[cache,2]].map(x=>el('i',{style:`width:${x[0]/all*100}%;background:${COL[x[1]]}`}))),
+    el('div',{class:'x5leg'},...[Lg('التطبيق','App'),Lg('البيانات','Data'),Lg('المؤقت','Cache')].map((t,i)=>el('span',{},el('i',{style:'background:'+COL[i]}),t+' \u2066'+[base,data,cache][i]+' MB\u2069'))),
+    row({t:Lg('مسح الذاكرة المؤقتة','Clear cache'),d:Lg('لا يحذف بياناتك','Keeps your data'),fn:()=>{(S.clr25=S.clr25||{})[id]=true;save();re()}})),
+   el('div',{class:'x3c'},el('h4',{class:'x4h'},Lg('الأذونات','Permissions')),...PERMS().map(([t,k])=>row({t,sw:[!!m[k],v=>{m[k]=v;save()}]}))),
+   el('p',{class:'x4note'},Lg('التخزين والأذونات محاكاة.','Storage and permissions are simulated.')));
+ };
+ window.DX25={info:id=>{cur25=id},emergency:setEmg};
+
+ const TITLE={well24:['الرفاهية الرقمية','Digital Wellbeing'],ainfo24:['معلومات التطبيق','App info']};
+ for(const k in TITLE)SETT[k]=Lg(...TITLE[k]);
+ window.SETX.push((p,sc,render,push,pop)=>{
+  if(p==='root'){let n=0;const t=setInterval(()=>{n++;sc.querySelectorAll('.s21r,.row').forEach(r=>{if(r.__x5)return;const b=r.querySelector('b');if(!b||!/^(الرفاهية الرقمية|Digital Wellbeing)$/.test(b.textContent.trim()))return;r.__x5=1;r.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();push('well24')},true)});if(n>30)clearInterval(t)},100);return}
+  const re=()=>{const a=sc.closest('.app'),c=a&&a.querySelector('.scroll'),y=c?c.scrollTop:0;render();const x=a&&a.querySelector('.scroll');if(x)x.scrollTop=y};
+  if(p==='about'||p==='backup'){const add=()=>{if(sc.querySelector('.x5top'))return;const h=sc.querySelector('.s21hd2');
+    const top=p==='about'?el('div',{class:'x5top about'},el('span',{html:'<svg viewBox="0 0 80 150"><defs><linearGradient id="x5g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb4ff"/><stop offset=".5" stop-color="#6a5cf5"/><stop offset="1" stop-color="#201a5c"/></linearGradient></defs><rect x="3" y="3" width="74" height="144" rx="12" fill="#111" stroke="#9aa3b5" stroke-width="3"/><rect x="8" y="8" width="64" height="134" rx="8" fill="url(#x5g)"/><path d="M8 100C30 60 55 120 72 70v64a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" fill="#fff" opacity=".18"/><circle cx="40" cy="15" r="3" fill="#000"/></svg>'}),el('b',{},'Astra One'),el('small',{},Lg('إصدار التطبيق ','App version ')+window.APP_VER))
+     :el('div',{class:'x5top'},el('span',{class:'x5cloud',html:'<svg viewBox="0 0 120 80"><path d="M32 68a24 24 0 0 1-2-48 32 32 0 0 1 61 6 21 21 0 0 1-3 42z" fill="#2487f5"/><path d="M60 58V34M48 45l12-12 12 12" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>'}),el('b',{},Lg('احتفظ ببياناتك','Keep your data safe')),el('small',{},Lg('انسخ النص أدناه واحفظه في مكان آمن.','Copy the text below and keep it somewhere safe.')));
+    if(h)h.after(top);else sc.prepend(top);if(p==='backup')sc.classList.add('x5bk')};[0,80,300].forEach(t=>setTimeout(add,t));return}
+  if(!P[p]||!U())return;
+  const hd=U().hd2(Lg(...TITLE[p]),pop);sc.innerHTML='';sc.classList.add('x3p');sc.append(el('i',{class:'set21mark'}),hd);
+  try{P[p](sc,push,re)}catch(e){console.error('x5 page '+p,e)}
+  const app=()=>{const a=sc.closest('.app');if(a)a.classList.add('blue21')};app();setTimeout(app,0);
+ });
+ bed();
+})();
+</script>
+<script>
+/* ===== dev26 (still 0.6): faster start · English LTR · One UI order · motion · Now Bar timers · quick panel · photo draw + portrait ===== */
+(()=>{
+ if(window.__EDITION!=='a08')return;
+ const Lg=(a,e)=>(S.lang==='en'?e:a);
+ const phoneEl=document.getElementById('phone'),scr=document.getElementById('screen');
+
+ /* ---------- settings home in One UI order ---------- */
+ const ORDER=[[/One UI/],[/^(الاتصالات|Connections)$/,/^(الأجهزة المتصلة|Connected devices)$/],
+  [/^(الأوضاع والروتينات|Modes and Routines)$/,/^(الأصوات والاهتزاز|Sounds and vibration)$/,/^(الإشعارات|Notifications)$/],
+  [/^(الشاشة|Display)$/,/^(الخلفية والنمط|Wallpaper and style)$/,/^(الثيمات|Themes)$/,/^(شاشة القفل و AOD|Lock screen and AOD)$/,/^(استوديو التخصيص|Customization Studio)$/,/^(الشاشة الرئيسية|Home screen)$/],
+  [/^(الأمان والخصوصية|Security and privacy)$/,/^(الحسابات|Accounts)$/,/^(النسخ الاحتياطي|Backup)$/],
+  [/^(الميزات المتقدمة|Advanced features)$/,/^(الرفاهية الرقمية|Digital Wellbeing)$/],
+  [/^(البطارية والعناية بالجهاز|Battery and device care)$/,/^(التطبيقات|Apps)$/,/^(الإدارة العامة|General management)$/,/^(سهولة الاستخدام|Accessibility)$/],
+  [/^(تحديث البرنامج|Software update)$/,/^(نصائح|Tips)$/,/^(حول الهاتف|About phone)$/]];
+ window.SETX.push((p,sc)=>{if(p!=='root')return;
+  const run=()=>{const U=window.DX21&&DX21.ui;if(!U||!sc.isConnected)return;
+   const rows=[...sc.querySelectorAll('.s21r,.row')].filter(r=>!r.closest('.x6root,.s22deep')&&r.querySelector('b'));
+   const T=r=>r.querySelector('b').textContent.trim();if(rows.length<15)return;
+   const sig=rows.map(T).join('|');const old=sc.querySelector('.x6root');if(old&&old.__sig===sig)return;
+   const used=new Set(),box=el('div',{class:'x6root'});
+   const clone=r=>{used.add(r);const svgEl=r.querySelector('svg'),hold=svgEl&&svgEl.parentElement;let bg='';if(hold){const c=getComputedStyle(hold);bg=c.backgroundImage!=='none'?c.backgroundImage:c.backgroundColor}
+     const sub=r.querySelector('small'),o=U.rowEl({g:svgEl?svgEl.outerHTML:'',bg:bg||'#3e7df8',t:T(r),s:sub?sub.textContent:'',fn:()=>r.click()});o.__x4=o.__x5=1;return o};
+   ORDER.forEach(g=>{const l=g.map(re=>rows.find(r=>!used.has(r)&&re.test(T(r)))).filter(Boolean);if(l.length)box.append(U.gEl(...l.map(clone)))});
+   const left=rows.filter(r=>!used.has(r));if(left.length)box.append(U.gEl(...left.map(clone)));
+   box.__sig=sig;old&&old.remove();
+   const first=rows[0].closest('.s21g,.grp')||rows[0];first.before(box);
+   rows.forEach(r=>{const g=r.closest('.s21g,.grp');(g||r).classList.add('x6hide')})};
+  [1500,2300,3500].forEach(t=>setTimeout(run,t))});
+
+ /* ---------- Now Bar: running timers and stopwatch ---------- */
+ const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');let mine=false;
+ setInterval(()=>{if(!window.DX16||!DX16.live)return;let o=null;
+  const t=(S.tims||[]).filter(x=>x.end>Date.now()).sort((a,b)=>a.end-b.end)[0],c=window.__clk&&window.__clk();
+  if(c)o={title:mmss(c.left),sub:Lg('المؤقت','Timer'),prog:1-c.left/c.total};
+  else if(t){const left=(t.end-Date.now())/1000;o={title:mmss(left),sub:t.l,prog:1-left/(t.total*60)}}
+  else{try{if(sw0.run)o={title:mmss((performance.now()-sw0.start)/1000),sub:Lg('ساعة الإيقاف','Stopwatch'),prog:0}}catch(e){}}
+  if(o){mine=true;DX16.live.set('tmr',{k:'tmr',icon:'timer',col:'#f59e0b',open:'clock',...o})}else if(mine){mine=false;DX16.live.del('tmr')}},500);
+
+ /* ---------- swipe back to close with the edge (buttons mode too) ---------- */
+ let sx=null,sy=0;
+ scr.addEventListener('pointerdown',e=>{const r=scr.getBoundingClientRect(),x=e.clientX-r.left;sx=(S.nav!=='gestures'&&!locked&&phoneEl.dataset.view==='app'&&(x<14||x>r.width-14))?e.clientX:null;sy=e.clientY},true);
+ addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>70&&Math.abs(e.clientY-sy)<60)goBack();sx=null},true);
+
+ /* ---------- start splash ---------- */
+ const sp=document.getElementById('x6splash');if(sp){sp.classList.add('off');setTimeout(()=>sp.remove(),450)}
+})();
+</script>
+<script>
+/* ===== dev27 (still 0.6): home screen options · exports · animated tour · background pause ===== */
+(()=>{
+ if(window.__EDITION!=='a08'||!window.DX23)return;
+ const Lg=(a,e)=>(S.lang==='en'?e:a);
+ const U=()=>window.DX21&&DX21.ui;
+ const {card,row,dlg}=DX23;
+ const phoneEl=document.getElementById('phone'),scr=document.getElementById('screen');
+
+ /* pause decorative animations while the app is in the background */
+ document.addEventListener('visibilitychange',()=>scr.classList.toggle('x7pause',document.hidden));
+
+ /* ---------- home screen ---------- */
+ const H=S.home27=S.home27||{cols:4,size:'m',labels:true,wid:'two'};
+ const applyHome=()=>{const c=phoneEl.classList;c.toggle('x7g5',H.cols===5);c.toggle('x7g3',H.cols===3);c.toggle('x7sm',H.size==='s');c.toggle('x7lg',H.size==='l');c.toggle('x7nl',!H.labels);c.toggle('x7wbig',H.wid==='big');c.toggle('x7wsw',H.wid==='swap')};
+ applyHome();
+ const HP=(sc,push,re)=>{
+  const up=()=>{save();applyHome();re()};
+  const seg=(t,list,key)=>el('div',{class:'x3c'},el('h4',{class:'x4h'},t),el('div',{class:'x7seg'},...list.map(([k,n])=>el('button',{class:H[key]===k?'on':'',onclick:()=>{H[key]=k;up()}},n))));
+  const ids=['phone','msg','web','cam','gal','clock','music','settings','weather','cal','notes','calc','play','tube','recorder','paint','qr','well','pomo','unit'].filter(i=>APPS[i]).slice(0,H.cols*3);
+  const pv=el('div',{class:'x7pv',style:'background:'+(WALLS[S.wall]||WALLS[0])},el('div',{class:'x7pg',style:`grid-template-columns:repeat(${H.cols},1fr)`},...ids.map(i=>el('span',{},el('i',{class:H.size,style:'background:'+APPS[i].g,html:svg(APPS[i].i)}),H.labels?el('small',{},APPS[i].n):null))));
+  sc.append(pv,seg(Lg('حجم الشبكة (الصفحات التانية)','Grid (other pages)'),[[3,'3'],[4,'4'],[5,'5']],'cols'),seg(Lg('حجم الأيقونة','Icon size'),[['s',Lg('صغير','Small')],['m',Lg('متوسط','Medium')],['l',Lg('كبير','Large')]],'size'),
+   seg(Lg('الودجتات','Widgets'),[['two',Lg('اتنين','Two')],['big',Lg('واحد كبير','One large')],['swap',Lg('بدّل مكانهم','Swap')]],'wid'),
+   card(row({t:Lg('أسماء التطبيقات','App names'),sw:[H.labels,v=>{H.labels=v;up()}]}),
+    row({t:Lg('شكل الأيقونات','Icon shape'),fn:()=>dlg(Lg('شكل الأيقونات','Icon shape'),[['squircle',Lg('مستدير','Squircle')],['circle',Lg('دائري','Circle')],['square',Lg('مربع','Square')]],S.icons||'squircle',k=>{set('icons',k,true);re()})}),
+    row({t:Lg('جولة الجديد','What is new tour'),fn:()=>tour()})));
+ };
+
+ /* ---------- export notes and recordings ---------- */
+ const down=(name,blob)=>{const a=el('a',{href:URL.createObjectURL(blob),download:name});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
+ const expNotes=()=>{let n=[];try{n=JSON.parse(localStorage.getItem('oneui9notes')||'[]')}catch(e){}
+  if(!n.length)return toast(Lg('لا توجد ملاحظات محفوظة بعد','No saved notes yet'));
+  const txt=n.map(x=>'# '+(x.t||'')+'\n'+String(x.b||'').replace(/<[^>]+>/g,'')).join('\n\n');down('astra-notes.txt',new Blob(['\ufeff'+txt],{type:'text/plain'}));toast(Lg('جارٍ تجهيز الملف','Preparing the file'))};
+ const expRec=()=>{const l=(window.RECA||[]).filter(r=>r.src);if(!l.length)return toast(Lg('لا توجد تسجيلات بعد','No recordings yet'));
+  dlg(Lg('صدّر تسجيل','Export a recording'),l.slice(0,8).map((r,i)=>[i,r.name]),null,async i=>{try{const b=await(await fetch(l[i].src)).blob();down('astra-recording.'+(/wav/.test(b.type)?'wav':/mp4/.test(b.type)?'m4a':'webm'),b)}catch(e){toast(Lg('تعذر التصدير','Export failed'))}})};
+ const expPhoto=()=>{const src=PHOTOS.find(x=>/^data:image/.test(x));if(!src)return toast(Lg('صوّر أو ارسم صورة الأول','Take or draw a picture first'));fetch(src).then(r=>r.blob()).then(b=>down('astra-photo.'+(/png/.test(b.type)?'png':'jpg'),b))};
+
+ /* ---------- animated tour ---------- */
+ let ov=null;
+ const goSet=(re)=>{[...running].forEach(closeApp);goHome();openApp('settings');setTimeout(()=>{const r=[...document.querySelectorAll('.x6root .s21r,.x6root .row')].find(x=>re.test((x.querySelector('b')||{}).textContent||''));r&&r.click()},3800)};
+ const SL=[
+  ['#3b82f6','#8b5cf6','gear',['إعدادات بشكل جديد','Redesigned Settings'],['صفحات أنضف وترتيب أقرب لواجهة One UI.','Cleaner pages in a One UI style order.'],()=>{[...running].forEach(closeApp);goHome();openApp('settings')}],
+  ['#10b981','#0ea5e9','shield',['رفاهية رقمية برسوم','Wellbeing with charts'],['دايرة استخدام، ورسم أسبوعي، ومؤقتات.','A usage ring, weekly bars and timers.'],()=>goSet(/^(الرفاهية الرقمية|Digital Wellbeing)$/)],
+  ['#f59e0b','#ef4444','timer',['المؤقت في Now Bar','Timers in Now Bar'],['شغّل مؤقت وبصّ على شاشة القفل.','Start a timer and check the lock screen.'],()=>{[...running].forEach(closeApp);openApp('clock')}],
+  ['#ec4899','#8b5cf6','img',['الشاشة الرئيسية على مزاجك','Your home screen'],['الشبكة وحجم الأيقونات والودجتات.','Grid, icon size and widgets.'],()=>goSet(/^(الشاشة الرئيسية|Home screen)$/)]];
+ function tour(){
+  ov&&ov.remove();let i=0;
+  const close=()=>{S.tour07=1;save();ov.remove();ov=null};
+  const draw=()=>{const s=SL[i];ov.style.background=`linear-gradient(160deg,${s[0]},${s[1]})`;ov.innerHTML='';
+   ov.append(el('button',{class:'x7skip',onclick:close},Lg('تخطي','Skip')),el('div',{class:'x7art'},el('i'),el('i'),el('i'),el('span',{html:svg(APPS.settings&&s[2]==='gear'?APPS.settings.i:s[2])})),
+    el('h2',{},Lg(...s[3])),el('p',{},Lg(...s[4])),el('div',{class:'x7dots'},...SL.map((_,k)=>el('i',{class:k===i?'on':''}))),
+    el('div',{class:'x7btns'},el('button',{onclick:()=>{close();s[5]()}},Lg('جرّبها','Try it')),el('button',{class:'pri',onclick:()=>{if(++i>=SL.length)close();else draw()}},i===SL.length-1?Lg('يلا نبدأ','Get started'):Lg('التالي','Next'))))};
+  ov=el('div',{class:'x7tour'});scr.append(ov);draw()}
+ if(!S.tour07&&(!navigator.webdriver||S.tourForce)){const t=setInterval(()=>{if(S.setupDone&&S.unboxed&&!locked&&phoneEl.dataset.view==='home'&&(window.APP_VER===S.ou16ver)&&!document.querySelector('.setup,.s22wn,.ou-wn')){clearInterval(t);tour()}},1500)}
+ window.DX27={tour};
+
+ /* ---------- Settings pages ---------- */
+ SETT.home27=Lg('الشاشة الرئيسية','Home screen');
+ window.SETX.push((p,sc,render,push,pop)=>{
+  if(p==='root'){const add=()=>{if(sc.querySelector('.x7home'))return;const r=el('div',{class:'row x7home x6hide',onclick:()=>push('home27')},el('span',{html:svg('grid')}),el('div',{},el('b',{},Lg('الشاشة الرئيسية','Home screen')),el('small',{},Lg('الشبكة • الأيقونات • الودجتات','Grid • Icons • Widgets'))));r.__x4=r.__x5=1;sc.append(r)};setTimeout(add,1300);return}
+  if(p==='backup'){const add=()=>{if(sc.querySelector('.x7exp'))return;const c=el('div',{class:'x7exp'},el('b',{},Lg('صدّر ملفاتك','Export your files')),...[[Lg('الملاحظات (.txt)','Notes (.txt)'),expNotes],[Lg('تسجيل صوتي','A recording'),expRec],[Lg('آخر صورة','Latest picture'),expPhoto]].map(([n,f])=>el('button',{onclick:f},n)));sc.append(c)};[120,400].forEach(t=>setTimeout(add,t));return}
+  if(p!=='home27'||!U())return;
+  const re=()=>{const a=sc.closest('.app'),c=a&&a.querySelector('.scroll'),y=c?c.scrollTop:0;render();const x=a&&a.querySelector('.scroll');if(x)x.scrollTop=y};
+  const hd=U().hd2(Lg('الشاشة الرئيسية','Home screen'),pop);sc.innerHTML='';sc.classList.add('x3p');sc.append(el('i',{class:'set21mark'}),hd);HP(sc,push,re);
+  const app=()=>{const a=sc.closest('.app');if(a)a.classList.add('blue21')};app();setTimeout(app,0);
+ });
 })();
 </script>
 <script>
